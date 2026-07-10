@@ -3,7 +3,13 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>HENRY Calculator — 2026/27</title>
+<title>The HENRY Calculator — UK tax traps for high earners | 2026/27</title>
+<meta name="description" content="The complete UK tax calculator for high earners: the 60% trap, child benefit charge, £100k childcare cliff, bonus vs pension, carry forward and the annual allowance taper — ten tabs, one place. Free, 2026/27.">
+<link rel="canonical" href="https://notrichyet.co.uk/henry-calculator.html">
+<meta property="og:type" content="website">
+<meta property="og:title" content="The HENRY Calculator — UK tax traps for high earners | 2026/27">
+<meta property="og:description" content="Every high-earner tax threshold in one place: the 60% trap, HICBC, the childcare cliff, bonus vs pension, carry forward and the AA taper.">
+<meta property="og:url" content="https://notrichyet.co.uk/henry-calculator.html">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Lora:wght@400;500&family=DM+Sans:opsz,wght@9..40,300;9..40,400;9..40,500&display=swap" rel="stylesheet">
@@ -380,6 +386,7 @@ main{flex:1;display:flex;flex-direction:column;min-width:0;background:var(--crea
         <option value="plan1">Plan 1</option>
         <option value="plan2" selected>Plan 2</option>
         <option value="plan4">Plan 4</option>
+        <option value="plan5">Plan 5</option>
         <option value="postgrad">Postgrad only</option>
         <option value="plan2pg">Plan 2 + Postgrad</option>
         <option value="plan1pg">Plan 1 + Postgrad</option>
@@ -490,7 +497,7 @@ main{flex:1;display:flex;flex-direction:column;min-width:0;background:var(--crea
 
   <div class="aside-foot">
     Not financial advice. Verify all thresholds after each Budget.<br>
-    Rates and thresholds: last checked May 2026.
+    Rates and thresholds: last checked July 2026.
   </div>
 </aside>
 
@@ -734,7 +741,7 @@ main{flex:1;display:flex;flex-direction:column;min-width:0;background:var(--crea
 <script>
 // ═══════════════════════════════════════════════════════════════
 // TAX CONSTANTS — UPDATE ANNUALLY AFTER EACH BUDGET
-// Source: HMRC / gov.uk | Last verified: May 2026 (2026/27 year)
+// Source: HMRC / gov.uk | Last verified: July 2026 (2026/27 year)
 // ═══════════════════════════════════════════════════════════════
 const T = {
   pa:           12570,    // personal allowance
@@ -752,17 +759,18 @@ const T = {
   hicbc_start:  60000,    // child benefit charge starts
   hicbc_end:    80000,    // child benefit fully clawed back
   cc_threshold: 100000,   // childcare benefits threshold (each parent)
-  cb_eldest:    1331.20,  // £25.60/week × 52 — verify April 2025
-  cb_add:       881.40,   // £16.95/week × 52 — verify April 2025
+  cb_eldest:    1406.60,  // £27.05/week × 52 — 2026/27 rate from 6 April 2026
+  cb_add:       930.80,   // £17.90/week × 52 — 2026/27 rate from 6 April 2026
   tfc_bonus:    2000,     // tax-free childcare govt bonus per child/year
   hrs30_val:    6000,     // 30hr childcare approx annual value — varies
   pension_aa:   60000,   // annual allowance 2026/27 — verify post-Budget
   pension_aa_floor: 10000, // taper floor
   pension_access: 57,    // minimum pension access age (from 2028)
-  sl_plan1: 24990,       // Plan 1 repayment threshold — verify annually
-  sl_plan2: 27295,       // Plan 2 repayment threshold
-  sl_plan4: 31395,       // Plan 4 repayment threshold (Scotland)
-  sl_pg:    21000,       // Postgrad loan threshold
+  sl_plan1: 26900,       // Plan 1 repayment threshold 2026/27
+  sl_plan2: 29385,       // Plan 2 repayment threshold 2026/27
+  sl_plan4: 33795,       // Plan 4 repayment threshold 2026/27 (Scotland)
+  sl_plan5: 25000,       // Plan 5 repayment threshold (first repayments from April 2026)
+  sl_pg:    21000,       // Postgrad loan threshold (unchanged since 2016)
   sl_rate:  0.09,        // Plan 1/2/4 repayment rate
   sl_pg_rate: 0.06,      // Postgrad repayment rate
   aa_adj_threshold: 260000, // adjusted income above which taper starts
@@ -826,7 +834,7 @@ function getVarIncome() {
   const variance = (+($('var_variance')?.value)||20) / 100;
   const low   = base + carAnn + actual + expected * (1 - variance);
   const high  = base + carAnn + actual + expected * (1 + variance);
-  return {base, carAnn, actual, expected, total, low, high};
+  return {base, carAnn, actual, expected, total, low, high, variance};
 }
 
 function updateVarTotals() {
@@ -871,7 +879,7 @@ function renderVarCard(d) {
   function scenarioBadge(v, label) {
     const inTrap   = v > T.pa_taper && v <= T.pa_gone;
     const pastPA   = v > T.pa_gone;
-    const inCCZ    = v >= T.cc_threshold && d.childcare;
+    const inCCZ    = v > T.cc_threshold && d.childcare;
     const inHICBC  = v > T.hicbc_start && d.kids > 0;
     const worst    = inTrap||pastPA ? 'red' : inCCZ||inHICBC ? 'amber' : 'green';
     const note     = inTrap ? '60% trap' : pastPA ? 'No PA' : inCCZ ? 'Childcare cliff' : inHICBC ? 'HICBC' : 'Clear';
@@ -892,7 +900,7 @@ function renderVarCard(d) {
       <div><div style="font-size:10px;color:var(--faint);text-transform:uppercase;letter-spacing:.06em;margin-bottom:3px">Commission expected</div><div style="font-family:var(--serif);font-size:17px;font-weight:500;color:var(--muted)">${fmt(vi.expected)}</div></div>
       <div><div style="font-size:10px;color:var(--faint);text-transform:uppercase;letter-spacing:.06em;margin-bottom:3px">Projected total</div><div style="font-family:var(--serif);font-size:17px;font-weight:500">${fmt(vi.total)}</div></div>
     </div>
-    <div style="font-size:11px;font-weight:500;color:var(--muted);margin-bottom:6px">Threshold exposure (±${Math.round(variance*100)}% on expected commission)</div>
+    <div style="font-size:11px;font-weight:500;color:var(--muted);margin-bottom:6px">Threshold exposure (±${Math.round(vi.variance*100)}% on expected commission)</div>
     <div class="scenario-chips">
       ${scenarioBadge(vi.low,'Conservative')}
       ${scenarioBadge(vi.total,'Expected')}
@@ -996,6 +1004,7 @@ function calcSL(salary, plan) {
     plan1:    T.sl_plan1,
     plan2:    T.sl_plan2,
     plan4:    T.sl_plan4,
+    plan5:    T.sl_plan5,
     postgrad: T.sl_pg,
     plan2pg:  T.sl_plan2,
     plan1pg:  T.sl_plan1,
@@ -1009,7 +1018,7 @@ function calcSL(salary, plan) {
 }
 
 function slLabel(plan) {
-  const labels = { none:'None', plan1:'Plan 1', plan2:'Plan 2', plan4:'Plan 4',
+  const labels = { none:'None', plan1:'Plan 1', plan2:'Plan 2', plan4:'Plan 4', plan5:'Plan 5',
     postgrad:'Postgrad', plan2pg:'Plan 2 + Postgrad', plan1pg:'Plan 1 + Postgrad' };
   return labels[plan] || '';
 }
@@ -1018,19 +1027,22 @@ function slLabel(plan) {
 // Shows real monthly cost of a pension contribution after tax relief.
 // Assumes salary sacrifice (most common for HENRYs).
 function calcImpact(d, extraSac) {
-  // Current net take-home from salary
+  // NI and student loan are charged on cash pay (salary + bonus) after sacrifice
+  const niBase = Math.max(0, d.salary + d.bonus - d.sac);
+  const cash   = d.salary + d.bonus + d.rental + d.divs;
+
+  // Current net take-home
   const itNow  = calcIT(calcANI(d));
-  const niNow  = calcNI(d.salary);
-  const slNow  = calcSL(d.salary, d.loan);
-  const thNow  = d.salary - itNow - niNow - d.sac - slNow;
+  const niNow  = calcNI(niBase);
+  const slNow  = calcSL(niBase, d.loan);
+  const thNow  = cash - itNow - niNow - d.sac - slNow;
 
   // After extra sacrifice
-  const d2    = { ...d, sac: d.sac + extraSac, salary: d.salary };
-  const ani2  = calcANI(d2);
-  const it2   = calcIT(ani2);
-  const ni2   = calcNI(d2.salary - extraSac);
-  const sl2   = calcSL(d2.salary - extraSac, d.loan);
-  const th2   = d2.salary - extraSac - it2 - ni2 - d.sac - sl2;
+  const d2    = { ...d, sac: d.sac + extraSac };
+  const it2   = calcIT(calcANI(d2));
+  const ni2   = calcNI(Math.max(0, niBase - extraSac));
+  const sl2   = calcSL(Math.max(0, niBase - extraSac), d.loan);
+  const th2   = cash - it2 - ni2 - (d.sac + extraSac) - sl2;
 
   const annualDrop = Math.round(thNow - th2);
   const taxSaving  = Math.round((itNow - it2) + (niNow - ni2));
@@ -1396,7 +1408,8 @@ function update() {
   const ani = calcANI(d);
   const pa  = calcPA(ani);
   const it  = calcIT(ani);
-  const ni  = calcNI(d.salary);
+  // NI is charged on cash pay (salary + bonus) after salary sacrifice
+  const ni  = calcNI(Math.max(0, d.salary + d.bonus - d.sac));
   const mr  = marginalRate(ani);
 
   // Hero
@@ -1442,7 +1455,7 @@ function renderOverview(d, ani, pa, it, ni) {
       `Your ANI of ${fmt(ani)} is above £125,140 — your personal allowance is £0. You're paying 45% income tax from the first pound of earnings. The £125,140 threshold has been frozen since 2021.`
     );
   }
-  if (ani >= T.hicbc_start && d.kids > 0) {
+  if (ani > T.hicbc_start && d.kids > 0) {
     const cb  = cbEntitlement(d.kids);
     const clw = ani >= T.hicbc_end ? cb : (ani - T.hicbc_start) / (T.hicbc_end - T.hicbc_start) * cb;
     html += alert_('amber','👶',
@@ -1450,7 +1463,7 @@ function renderOverview(d, ani, pa, it, ni) {
       `HMRC is clawing back ${fmt(clw)} of your ${fmt(cb)} child benefit entitlement. See the Child Benefit tab for a full breakdown.`
     );
   }
-  if (ani >= T.cc_threshold && d.childcare) {
+  if (ani > T.cc_threshold && d.childcare) {
     html += alert_('red','🏫',
       'Childcare benefits at risk',
       `Your ANI of ${fmt(ani)} exceeds the £100,000 childcare threshold. You may be losing 30 hours free childcare and Tax-Free Childcare. See the Childcare tab for the full picture.`
@@ -1465,8 +1478,8 @@ function renderOverview(d, ani, pa, it, ni) {
   $('ov-alerts').innerHTML = html;
 
   // Metrics
-  const sl = calcSL(d.salary, d.loan);
-  const takeHome = Math.round(d.salary - it - ni - d.sac - sl);
+  const sl = calcSL(Math.max(0, d.salary + d.bonus - d.sac), d.loan);
+  const takeHome = Math.round(d.salary + d.bonus + d.rental + d.divs - it - ni - d.sac - sl);
   const yearsToAccess = Math.max(0, T.pension_access - d.age);
   const yearsToRetire = Math.max(1, d.retage - d.age);
   const margRateInclSL = sl > 0 ? marginalRate(ani) + Math.round(T.sl_rate * 100) : null;
@@ -1475,7 +1488,7 @@ function renderOverview(d, ani, pa, it, ni) {
     ${metric(fmt(ani),'Adjusted net income','After pension deductions')}
     ${metric(fmt(pa),'Personal allowance', pa<T.pa ? 'Down '+fmt(T.pa-pa):'Full allowance', pa<T.pa?'color:var(--red)':'')}
     ${metric(fmt(it),'Est. income tax', pct(Math.round(it/Math.max(ani,1)*100))+' effective rate')}
-    ${metric(fmt(ni),'Est. employee NI','On salary only')}
+    ${metric(fmt(ni),'Est. employee NI','On salary + bonus, after sacrifice')}
     ${sl>0 ? metric(fmt(sl),'Student loan ('+slLabel(d.loan)+')','Repayment this year — does not reduce ANI','color:var(--amber)') : ''}
     ${metric(fmt(takeHome),'Est. annual take-home','After IT, NI, pension'+(sl>0?', SL':'')+(d.sac>0?', sacrifice':''))}
     ${metric(fmt(Math.round(takeHome/12)),'Est. monthly take-home','÷ 12')}
@@ -1556,7 +1569,7 @@ function renderHICBC(d, ani) {
   const cbMonthly = fmt(Math.round(ent/12));
   const clwMonthly = fmt(Math.round(clw/12));
   let al = '';
-  if (ani < T.hicbc_start) {
+  if (ani <= T.hicbc_start) {
     const gap = T.hicbc_start - ani;
     al = alert_('green','✓',
       `Full child benefit retained — ${fmt(ent)}/year (${cbMonthly}/month)`,
@@ -1585,8 +1598,8 @@ function renderHICBC(d, ani) {
   `;
 
   // Detail
-  let cbRows = `<tr><td class="mu">Eldest child (£25.60/week)</td><td></td><td class="sf r">${fmt(T.cb_eldest)}</td></tr>`;
-  if (kids > 1) cbRows += `<tr><td class="mu">${kids-1} additional child${kids>2?'ren':''} (£16.95/week)</td><td></td><td class="sf r">${fmt((kids-1)*T.cb_add)}</td></tr>`;
+  let cbRows = `<tr><td class="mu">Eldest child (£27.05/week)</td><td></td><td class="sf r">${fmt(T.cb_eldest)}</td></tr>`;
+  if (kids > 1) cbRows += `<tr><td class="mu">${kids-1} additional child${kids>2?'ren':''} (£17.90/week)</td><td></td><td class="sf r">${fmt((kids-1)*T.cb_add)}</td></tr>`;
   cbRows += `<tr><td class="tot" style="border-top:1px solid var(--border);padding-top:10px">Total entitlement</td><td></td><td class="sf r tot" style="border-top:1px solid var(--border);padding-top:10px">${fmt(ent)}</td></tr>`;
   if (clw>0) cbRows += `<tr><td style="color:var(--red)">HICBC (${pct(clwPct)} clawed back)</td><td></td><td class="sf r neg">−${fmt(clw)}</td></tr>`;
   cbRows += `<tr><td class="tot" style="border-top:1px solid var(--border);padding-top:10px">Net benefit kept</td><td></td><td class="sf r tot" style="border-top:1px solid var(--border);padding-top:10px;color:${net>0?'var(--green)':'var(--red)'}">${fmt(net)}</td></tr>`;
@@ -1595,7 +1608,7 @@ function renderHICBC(d, ani) {
     <div class="card-head">How the charge is calculated</div>
     <p style="font-size:13px;color:var(--muted);margin-bottom:16px;line-height:1.6">For every £200 of ANI above £60,000, HMRC claws back 1% of child benefit. At £80,000 it's fully repaid. With multiple children, the hidden marginal cost of each extra £1,000 of income is substantial — and often surprises people.</p>
     <table class="dt"><thead><tr><th>Benefit</th><th></th><th style="text-align:right">Annual</th></tr></thead><tbody>${cbRows}</tbody></table>
-    <p style="font-size:11px;color:var(--faint);margin-top:12px">2025/26 rates shown — verify 2026/27 figures at gov.uk/child-benefit.</p>
+    <p style="font-size:11px;color:var(--faint);margin-top:12px">2026/27 rates from 6 April 2026: £27.05/week eldest, £17.90/week each additional child — verify at gov.uk/child-benefit.</p>
   `;
 }
 
@@ -1627,9 +1640,9 @@ function renderChildcare(d, ani) {
     const monthlyAtRisk = fmt(Math.round(totalAtRisk/12));
     al = alert_('red','⚠',
       `Over the childcare cliff — losing up to ${fmt(totalAtRisk)}/year (${monthlyAtRisk}/month)`,
-      `Your ANI is <strong>${fmt(pensionNeeded)}</strong> over £100,000. Unlike child benefit — which reduces gradually — this is an instant cliff edge. One pound over the line and everything stops.
+      `Your ANI is <strong>${fmt(toFix)}</strong> over £100,000. Unlike child benefit — which reduces gradually — this is an instant cliff edge. One pound over the line and everything stops.
       <br><br>What you are losing: 30 hours free childcare (≈${fmt(T.hrs30_val)}/year) plus Tax-Free Childcare top-ups (up to ${fmt(Math.max(kids,1)*T.tfc_bonus)}/year per child). That is <strong>${monthlyAtRisk}/month</strong> your household is not receiving.
-      <br><br><strong>The fix:</strong> A pension contribution of <strong>${fmt(pensionNeeded)}</strong> (${fmt(Math.round(pensionNeeded/12))}/month salary sacrifice) drops your ANI to exactly £100,000 — and in the taper zone, much of it would have gone to tax anyway, making this one of the most efficient contributions you can make.`
+      <br><br><strong>The fix:</strong> A pension contribution of <strong>${fmt(toFix)}</strong> (${fmt(Math.round(toFix/12))}/month salary sacrifice) drops your ANI to exactly £100,000 — and in the taper zone, much of it would have gone to tax anyway, making this one of the most efficient contributions you can make.`
     );
   }
   // Partner check
@@ -1692,22 +1705,17 @@ function renderBonus(d, ani) {
     return;
   }
 
-  // Tax on the payment being evaluated
-  // Base: income without this payment; With: income including this payment
-  const evalAmt2 = +($('bn_eval')?.value)||0;
-  const baseIncome = evalAmt2 > 0
-    ? calcANI({ ...d, bonus: 0 })   // bn_eval is additive on top of existing income
-    : calcANI({ ...d, bonus: 0 });
-  const withIncome = evalAmt2 > 0
-    ? baseIncome + evalAmt2          // add eval amount on top
-    : ani;                           // sidebar bonus already in ani
-  const aniNB   = baseIncome;
-  const itNB    = calcIT(aniNB);
-  const itWB    = calcIT(withIncome);
-  const extraIT = itWB - itNB;
-  const baseSalaryForNI = evalAmt2 > 0 ? d.salary : d.salary;
-  const extraNI = calcNI(baseSalaryForNI + bonus) - calcNI(baseSalaryForNI);
-  const extraSL = calcSL(d.salary + bonus, d.loan) - calcSL(d.salary, d.loan);
+  // Tax on the payment being evaluated.
+  // Base = income WITHOUT this payment. The in-tab field models an extra payment
+  // on top of everything in the sidebar; with no field value we evaluate the
+  // sidebar bonus itself.
+  const evalMode = evalAmt > 0;
+  const baseANI = evalMode ? calcANI(d) : calcANI({ ...d, bonus: 0 });
+  const extraIT = calcIT(baseANI + bonus) - calcIT(baseANI);
+  // NI and student loan are charged on cash pay after salary sacrifice
+  const niBase  = Math.max(0, d.salary + (evalMode ? d.bonus : 0) - d.sac);
+  const extraNI = calcNI(niBase + bonus) - calcNI(niBase);
+  const extraSL = calcSL(niBase + bonus, d.loan) - calcSL(niBase, d.loan);
   const totalTax = extraIT + extraNI + extraSL;
   const cashNet  = bonus - totalTax;
   const effRate  = Math.round((totalTax / bonus) * 100);
@@ -1747,6 +1755,7 @@ function renderBonus(d, ani) {
       <hr class="cmp-sep">
       <div class="cmp-row"><span>Income tax</span><span style="color:var(--red)">−${fmt(extraIT)}</span></div>
       <div class="cmp-row"><span>Employee NI</span><span style="color:var(--red)">−${fmt(extraNI)}</span></div>
+      ${extraSL>0?`<div class="cmp-row"><span>Student loan (${slLabel(d.loan)})</span><span style="color:var(--red)">−${fmt(extraSL)}</span></div>`:''}
       <hr class="cmp-sep">
       <div class="cmp-total"><span>You receive</span><span style="font-family:var(--serif)">${fmt(cashNet)}</span></div>
       <div style="font-size:12px;color:var(--red);margin-top:6px">${effRate}% lost to tax &amp; NI</div>
@@ -1899,6 +1908,17 @@ window.addEventListener('resize', () => { if ($('pane-chart').classList.contains
 update();
 </script>
 
+<script type="application/ld+json">
+{
+  "@context":"https://schema.org",
+  "@type":"WebApplication",
+  "name":"The HENRY Calculator",
+  "applicationCategory":"FinanceApplication",
+  "operatingSystem":"Any",
+  "offers":{"@type":"Offer","price":"0","priceCurrency":"GBP"},
+  "description":"A free UK tax calculator for high earners covering the 60% tax trap, High Income Child Benefit Charge, the £100,000 childcare cliff, bonus versus pension, pension carry forward and the annual allowance taper for the 2026/27 tax year."
+}
+</script>
 <script src="suggestions.js" defer></script>
 </body>
 </html>

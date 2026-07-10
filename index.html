@@ -156,17 +156,29 @@ footer a{color:var(--muted)}
       <h3>Thresholds move. So do the traps.</h3>
       <p>Tax years change, allowances get frozen, benefits get tweaked. Leave your email and I'll send the updated tools when the numbers shift. No spam, no sales pitch, just the new figures when they land.</p>
       <!-- EMAIL PROVIDER SLOT: replace action with your form endpoint (Buttondown, MailerLite, ConvertKit, Formspree) -->
-      <form class="capture-form" action="REPLACE_WITH_PROVIDER_ENDPOINT" method="post">
+      <form class="capture-form" id="capture-form" action="REPLACE_WITH_PROVIDER_ENDPOINT" method="post">
         <input type="email" name="email" placeholder="you@example.com" required aria-label="Email address">
         <button type="submit">Keep me updated</button>
       </form>
-      <div class="capture-note">One email per tax year, roughly. Unsubscribe anytime.</div>
+      <div class="capture-note" id="capture-note">One email per tax year, roughly. Unsubscribe anytime.</div>
+      <script>
+      // Until a real endpoint is wired in, don't let the form post to a dead URL.
+      (function(){
+        var f = document.getElementById('capture-form');
+        if (f.getAttribute('action').indexOf('REPLACE_WITH') === -1) return;
+        f.addEventListener('submit', function(e){
+          e.preventDefault();
+          document.getElementById('capture-note').textContent =
+            'Sign-up is being set up — check back in a day or two. Nothing was sent.';
+        });
+      })();
+      </script>
     </div>
   </section>
 
   <footer>
     <div class="foot-disclaimer"><strong>Not financial advice.</strong> Not Rich Yet provides free educational calculators based on published HMRC rules for the 2026/27 tax year (England, Wales and Northern Ireland). Figures are estimates and may not reflect your circumstances. Always check gov.uk or speak to a qualified, FCA-regulated adviser before acting.</div>
-    Not Rich Yet · For High Earners, Not Rich Yet · <a href="privacy.html">Privacy &amp; cookies</a> · Last reviewed June 2026
+    Not Rich Yet · For High Earners, Not Rich Yet · <a href="privacy.html">Privacy &amp; cookies</a> · Last reviewed July 2026
   </footer>
 
 </div>
