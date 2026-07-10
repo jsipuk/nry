@@ -1,0 +1,443 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>The Child Benefit Charge Calculator (HICBC) — 2026/27 | Not Rich Yet</title>
+<meta name="description" content="Earn over £60,000 with children? See exactly how much of your child benefit HMRC claws back through the High Income Child Benefit Charge, your real marginal rate in the taper, and the pension contribution that keeps the benefit. Free UK calculator, 2026/27.">
+<link rel="canonical" href="https://notrichyet.co.uk/child-benefit-calculator.html">
+<meta property="og:type" content="website">
+<meta property="og:title" content="The Child Benefit Charge Calculator (HICBC) — 2026/27">
+<meta property="og:description" content="Between £60,000 and £80,000, HMRC quietly takes child benefit back. See your charge, your real marginal rate, and how to keep the benefit.">
+<meta property="og:url" content="https://notrichyet.co.uk/child-benefit-calculator.html">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Lora:wght@400;500;600&family=DM+Sans:opsz,wght@9..40,300;9..40,400;9..40,500&display=swap" rel="stylesheet">
+<style>
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+:root{
+  --cream:#F7F5F0;--cream-dark:#EEEAE2;--surface:#FFFFFF;
+  --border:#E2DDD5;--border-light:#EDE9E2;
+  --text:#1A1814;--muted:#7A7570;--faint:#B0AAA4;
+  --amber:#B87514;--amber-bg:#FEF8EE;--amber-border:#F5D89A;
+  --red:#B03A2E;--red-bg:#FEF0EE;--red-border:#F5B4AD;
+  --green:#256B4A;--green-bg:#EEF8F3;--green-border:#9FD4BC;
+  --serif:'Lora',Georgia,serif;--sans:'DM Sans',-apple-system,sans-serif;
+  --radius:10px;--radius-lg:14px;
+}
+body{font-family:var(--sans);background:var(--cream);color:var(--text);font-size:15px;line-height:1.6;-webkit-font-smoothing:antialiased}
+.wrap{max-width:760px;margin:0 auto;padding:0 20px}
+
+header{padding:40px 0 26px;text-align:center}
+.eyebrow{display:inline-block;font-size:10px;font-weight:500;letter-spacing:0.1em;text-transform:uppercase;color:var(--muted);background:var(--surface);border:1px solid var(--border);padding:4px 11px;border-radius:5px;margin-bottom:18px}
+h1{font-family:var(--serif);font-weight:600;font-size:34px;letter-spacing:-0.8px;line-height:1.12;margin-bottom:12px}
+.lede{font-size:15px;color:var(--muted);max-width:540px;margin:0 auto;line-height:1.65}
+
+.inputs{background:var(--surface);border:1px solid var(--border);border-radius:var(--radius-lg);padding:22px 24px;margin-bottom:14px}
+.in-group{margin-bottom:18px}
+.in-group:last-child{margin-bottom:0}
+.in-group-label{font-size:10px;font-weight:500;letter-spacing:.07em;text-transform:uppercase;color:var(--faint);margin-bottom:12px}
+.inputs-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:14px}
+.field label{display:block;font-size:12px;font-weight:500;color:var(--muted);margin-bottom:5px}
+.field .hint{font-weight:400;color:var(--faint)}
+.prefix-wrap{position:relative}
+.prefix-wrap::before{content:'£';position:absolute;left:11px;top:50%;transform:translateY(-50%);color:var(--muted);font-size:14px;pointer-events:none;z-index:1}
+.prefix-wrap input{padding-left:27px !important}
+input[type=number]{width:100%;padding:10px 12px;border:1px solid var(--border);border-radius:8px;background:var(--cream);font-family:var(--sans);font-size:15px;color:var(--text);outline:none;transition:border-color .15s,background .15s;-moz-appearance:textfield;appearance:none}
+input[type=number]:focus{border-color:var(--text);background:var(--surface)}
+input[type=number]::-webkit-outer-spin-button,input[type=number]::-webkit-inner-spin-button{-webkit-appearance:none}
+
+.hero{background:var(--surface);border:1px solid var(--border);border-radius:var(--radius-lg);padding:26px 24px;margin-bottom:14px;border-left-width:4px;transition:border-color .25s}
+.hero.ok{border-left-color:var(--green)}
+.hero.warn{border-left-color:var(--amber)}
+.hero.danger{border-left-color:var(--red)}
+.hero-label{font-size:11px;font-weight:500;letter-spacing:0.07em;text-transform:uppercase;color:var(--muted);margin-bottom:8px}
+.hero-val{font-family:var(--serif);font-size:40px;font-weight:600;letter-spacing:-1.3px;line-height:1.06;margin-bottom:8px}
+.hero.ok .hero-val{color:var(--green)}
+.hero.warn .hero-val{color:var(--amber)}
+.hero.danger .hero-val{color:var(--red)}
+.hero-desc{font-size:14px;color:var(--muted);line-height:1.6}
+.hero-desc strong{color:var(--text);font-weight:500}
+
+.parents{background:var(--surface);border:1px solid var(--border);border-radius:var(--radius-lg);padding:18px 24px;margin-bottom:14px}
+.card-head{font-size:10px;font-weight:500;letter-spacing:.07em;text-transform:uppercase;color:var(--faint);margin-bottom:14px}
+.parent-row{display:flex;align-items:center;justify-content:space-between;padding:9px 0;border-bottom:1px solid var(--border-light);gap:10px;flex-wrap:wrap}
+.parent-row:last-child{border-bottom:none}
+.parent-name{font-size:14px;font-weight:500}
+.parent-ani{font-size:13px;color:var(--muted);font-variant-numeric:tabular-nums}
+.chip{font-size:11px;font-weight:500;padding:3px 10px;border-radius:20px}
+.chip.ok{background:var(--green-bg);color:var(--green);border:1px solid var(--green-border)}
+.chip.warn{background:var(--amber-bg);color:var(--amber);border:1px solid var(--amber-border)}
+.chip.over{background:var(--red-bg);color:var(--red);border:1px solid var(--red-border)}
+
+/* TAPER STRIP */
+.strip-card{background:var(--surface);border:1px solid var(--border);border-radius:var(--radius-lg);padding:22px 24px 18px;margin-bottom:14px}
+.strip{position:relative;height:34px;border-radius:6px;background:var(--cream-dark);display:flex;margin-top:34px}
+.strip-seg{height:100%}
+.strip-marker{position:absolute;top:-6px;bottom:-6px;width:2px;background:var(--text);z-index:3}
+.strip-marker::after{content:'';position:absolute;top:-5px;left:50%;transform:translateX(-50%);width:11px;height:11px;border-radius:50%;background:var(--text);border:2px solid var(--surface)}
+.strip-you{position:absolute;top:-26px;transform:translateX(-50%);font-size:11px;font-weight:500;white-space:nowrap;background:var(--text);color:var(--surface);padding:2px 7px;border-radius:4px;z-index:4}
+.strip-scale{display:flex;justify-content:space-between;margin-top:9px;font-size:10px;color:var(--faint)}
+.strip-legend{display:flex;gap:16px;flex-wrap:wrap;margin-top:14px;font-size:11px;color:var(--muted)}
+.strip-legend span{display:inline-flex;align-items:center;gap:6px}
+.dot{width:9px;height:9px;border-radius:2px;display:inline-block}
+
+.metrics{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px;margin-bottom:14px}
+.metric{background:var(--surface);border:1px solid var(--border);border-radius:var(--radius);padding:15px 16px}
+.metric-lbl{font-size:11px;font-weight:500;color:var(--muted);margin-bottom:6px}
+.metric-num{font-family:var(--serif);font-size:22px;font-weight:500;letter-spacing:-.5px;line-height:1}
+.metric-sub{font-size:11px;color:var(--faint);margin-top:5px}
+
+.breakdown{background:var(--surface);border:1px solid var(--border);border-radius:var(--radius-lg);padding:20px 24px;margin-bottom:14px}
+.breakdown.hide{display:none}
+.bd-row{display:flex;justify-content:space-between;align-items:baseline;padding:8px 0;font-size:14px;border-bottom:1px solid var(--border-light)}
+.bd-row .lbl{color:var(--muted)}
+.bd-row .lbl small{display:block;font-size:11px;color:var(--faint)}
+.bd-row .val{font-variant-numeric:tabular-nums;font-weight:500}
+.bd-row.total{border-bottom:none;border-top:2px solid var(--border);margin-top:4px;padding-top:12px;font-size:15px}
+.bd-row.total .val{font-family:var(--serif);font-size:20px;font-weight:600;color:var(--green)}
+.bd-row.total.lost .val{color:var(--red)}
+
+.escape{background:var(--green-bg);border:1px solid var(--green-border);border-radius:var(--radius-lg);padding:22px 24px;margin-bottom:14px}
+.escape.hide{display:none}
+.escape-head{font-size:10px;font-weight:500;letter-spacing:.07em;text-transform:uppercase;color:var(--green);margin-bottom:12px}
+.escape p{font-size:14px;color:var(--text);line-height:1.65;margin-bottom:10px}
+.escape p:last-child{margin-bottom:0}
+.escape strong{font-weight:600}
+.escape .big{font-family:var(--serif);color:var(--green);font-size:18px;font-weight:600}
+.escape .pnote{font-size:12.5px;color:var(--amber);margin-top:6px}
+
+.cta{background:var(--text);color:var(--cream);border-radius:var(--radius-lg);padding:24px;margin-bottom:14px;text-align:center}
+.cta h3{font-family:var(--serif);font-weight:500;font-size:19px;margin-bottom:6px;color:var(--surface)}
+.cta p{font-size:13px;color:#C9C3BA;margin-bottom:16px;max-width:460px;margin-left:auto;margin-right:auto}
+.cta-btns{display:flex;gap:10px;justify-content:center;flex-wrap:wrap}
+.btn{display:inline-block;padding:11px 20px;border-radius:8px;font-family:var(--sans);font-size:13px;font-weight:500;text-decoration:none;cursor:pointer;transition:opacity .15s}
+.btn:hover{opacity:.88}
+.btn-primary{background:var(--amber);color:#fff}
+.btn-ghost{background:transparent;color:var(--cream);border:1px solid #4A453E}
+
+.siblings{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:12px;margin-bottom:14px}
+.sib{background:var(--surface);border:1px solid var(--border);border-radius:var(--radius-lg);padding:18px 20px;text-decoration:none;color:inherit;transition:border-color .15s}
+.sib:hover{border-color:var(--text)}
+.sib .t{font-family:var(--serif);font-size:15px;font-weight:500;margin-bottom:3px}
+.sib .d{font-size:12.5px;color:var(--muted);line-height:1.5}
+
+.explain{margin-bottom:18px}
+.explain details{background:var(--surface);border:1px solid var(--border);border-radius:var(--radius);margin-bottom:8px;overflow:hidden}
+.explain summary{padding:14px 18px;font-size:14px;font-weight:500;cursor:pointer;list-style:none;display:flex;justify-content:space-between;align-items:center}
+.explain summary::-webkit-details-marker{display:none}
+.explain summary::after{content:'+';color:var(--faint);font-size:18px}
+.explain details[open] summary::after{content:'−'}
+.explain .body{padding:0 18px 16px;font-size:13.5px;color:var(--muted);line-height:1.65}
+.explain .body strong{color:var(--text);font-weight:500}
+
+.disclaimer{background:var(--surface);border:1px solid var(--border);border-radius:var(--radius);padding:14px 18px;margin-bottom:16px;font-size:11.5px;color:var(--muted);line-height:1.6;text-align:left}
+footer{padding:8px 0 48px;font-size:11.5px;color:var(--faint);line-height:1.6;text-align:center}
+footer a{color:var(--muted)}
+
+@media(max-width:560px){h1{font-size:26px}.hero-val{font-size:32px}}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <header>
+    <span class="eyebrow">UK · 2026/27 tax year</span>
+    <h1>The Child Benefit Charge Calculator</h1>
+    <p class="lede">Earn over £60,000 and HMRC starts taking your child benefit back — 1% for every £200, all of it gone at £80,000. See your charge, the marginal rate nobody warned you about, and the pension move that keeps the benefit.</p>
+  </header>
+
+  <div class="inputs">
+    <div class="in-group">
+      <div class="in-group-label">Your income</div>
+      <div class="inputs-grid">
+        <div class="field"><label for="salary">Annual salary</label><div class="prefix-wrap"><input type="number" id="salary" value="72000" min="0" step="1000"></div></div>
+        <div class="field"><label for="bonus">Bonus / one-off <span class="hint">optional</span></label><div class="prefix-wrap"><input type="number" id="bonus" value="0" min="0" step="500"></div></div>
+        <div class="field"><label for="pension">Pension already paid <span class="hint">salary sacrifice / gross</span></label><div class="prefix-wrap"><input type="number" id="pension" value="0" min="0" step="500"></div></div>
+      </div>
+    </div>
+    <div class="in-group">
+      <div class="in-group-label">Your household</div>
+      <div class="inputs-grid">
+        <div class="field"><label for="kids">Children you claim for</label><input type="number" id="kids" value="2" min="0" max="8" step="1"></div>
+        <div class="field"><label for="partner">Partner's adjusted income <span class="hint">blank if none</span></label><div class="prefix-wrap"><input type="number" id="partner" value="0" min="0" step="1000"></div></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="hero" id="hero">
+    <div class="hero-label" id="hero-label">Your position</div>
+    <div class="hero-val" id="hero-val">—</div>
+    <div class="hero-desc" id="hero-desc"></div>
+  </div>
+
+  <div class="parents" id="parents">
+    <div class="card-head">Who pays the charge — the higher earner, whoever claims</div>
+    <div id="parent-rows"></div>
+  </div>
+
+  <div class="strip-card">
+    <div class="card-head">The taper — assessed on the higher earner's adjusted net income</div>
+    <div class="strip" id="strip"></div>
+    <div class="strip-scale"><span>£0</span><span>£30k</span><span>£60k</span><span>£80k</span><span>£120k</span></div>
+    <div class="strip-legend">
+      <span><i class="dot" style="background:#D9E8DF"></i> Full benefit kept</span>
+      <span><i class="dot" style="background:#F5D89A"></i> Taper (£60,000–£80,000)</span>
+      <span><i class="dot" style="background:#F2C9C3"></i> Fully clawed back</span>
+    </div>
+  </div>
+
+  <div class="metrics" id="metrics"></div>
+
+  <div class="breakdown" id="breakdown">
+    <div class="card-head" id="bd-head">Your child benefit position this year</div>
+    <div id="bd-rows"></div>
+  </div>
+
+  <div class="escape" id="escape">
+    <div class="escape-head">Your escape route</div>
+    <div id="escape-body"></div>
+  </div>
+
+  <div class="cta">
+    <h3>Keeping the benefit usually costs less than losing it</h3>
+    <p>A pension contribution that clears the charge attracts higher-rate tax relief and hands back the benefit on top. Compare pension providers, or speak to a regulated adviser if your income is variable or close to a threshold.</p>
+    <div class="cta-btns">
+      <!-- AFFILIATE / LEAD-GEN SLOT: wire these href values to your chosen partner links -->
+      <a class="btn btn-primary" href="#" rel="sponsored nofollow">Compare SIPP providers</a>
+      <a class="btn btn-ghost" href="#" rel="sponsored nofollow">Find an FCA-regulated adviser</a>
+    </div>
+  </div>
+
+  <div class="siblings">
+    <a class="sib" href="tax-trap-calculator.html"><div class="t">The 60% Tax Trap →</div><div class="d">Over £100k the personal allowance disappears too. See that escape.</div></a>
+    <a class="sib" href="childcare-cliff-calculator.html"><div class="t">The £100k Childcare Cliff →</div><div class="d">One pound over £100k can cost every funded childcare hour.</div></a>
+    <a class="sib" href="henry-calculator.html"><div class="t">The full HENRY Calculator →</div><div class="d">Every high-earner threshold in one place, across ten tabs.</div></a>
+  </div>
+
+  <div class="explain">
+    <details>
+      <summary>How is the charge actually calculated?</summary>
+      <div class="body">The High Income Child Benefit Charge claws back <strong>1% of your child benefit for every £200</strong> of adjusted net income above £60,000. At £70,000 that is 50% of the benefit; at £80,000 or above it is all of it. The percentage is worked out on whole £200 steps, so £60,199 means no charge and £60,200 means 1%. The charge is paid by the higher earner through Self Assessment or, since 2025, through their PAYE tax code.</div>
+    </details>
+    <details>
+      <summary>Who pays it — me or my partner?</summary>
+      <div class="body">Always the <strong>higher earner</strong>, no matter who actually claims the benefit. It is judged on each partner's individual adjusted net income, not the household total — so a couple each earning £59,000 (£118,000 together) pays nothing, while a single earner on £81,000 loses the lot. If both of you are over £60,000, only the higher earner pays the charge.</div>
+    </details>
+    <details>
+      <summary>How does a pension contribution fix it?</summary>
+      <div class="body">The charge is based on <strong>adjusted net income</strong> — your income minus gross pension contributions and Gift Aid. Contributions bring your ANI down, and every £200 of reduction hands back 1% of the benefit. Bring ANI to £60,000 and the charge disappears entirely. Because the contribution also attracts income tax relief at your marginal rate, the combined effect means the real cost is often less than half the headline amount.</div>
+    </details>
+    <details>
+      <summary>Losing all of it — should I stop claiming?</summary>
+      <div class="body">You can opt out of the payments to avoid the charge, but it is almost always better to <strong>keep the claim open</strong> and simply stop payments (or pay the charge). The claim gives the at-home parent National Insurance credits towards the state pension and registers the child for a National Insurance number automatically at 16. Cancelling the claim entirely can quietly cost pension entitlement later.</div>
+    </details>
+  </div>
+
+  <div class="disclaimer">
+    <strong>Not financial advice.</strong> An educational estimate applying published HMRC rules for the 2026/27 tax year. Child benefit rates from 6 April 2026: £27.05/week for the eldest or only child, £17.90/week for each additional child; the charge applies to adjusted net income between £60,000 and £80,000. Child benefit is UK-wide. Figures are estimates, rounded, and may not reflect your full circumstances. Check gov.uk/child-benefit-tax-charge or speak to a qualified, FCA-regulated adviser before acting.
+  </div>
+
+  <footer>
+    2026/27 · Charge on ANI £60,000–£80,000 · £27.05 + £17.90/week rates · Reviewed July 2026 · Part of the <a href="index.html">Not Rich Yet</a> toolkit
+  </footer>
+
+</div>
+
+<script>
+// ─── ENGINE (shared with the trap, cliff and HENRY calculators) ───────────
+const T = {
+  pa:12570, basic_top:50270, higher_top:125140,
+  rate_basic:.20, rate_higher:.40, rate_add:.45,
+  ni_pt:12570, ni_uel:50270, ni_basic:.08, ni_higher:.02,
+  pa_taper:100000, pa_gone:125140, pension_aa:60000,
+  hicbc_start:60000, hicbc_end:80000,
+  cb_eldest:1406.60,  // £27.05/week × 52 — 2026/27
+  cb_add:930.80,      // £17.90/week × 52 — 2026/27
+};
+
+const fmt = n => '£' + Math.round(n).toLocaleString('en-GB');
+const $ = id => document.getElementById(id);
+
+function calcPA(ani){
+  if (ani >= T.pa_gone) return 0;
+  if (ani > T.pa_taper) return Math.max(0, T.pa - Math.floor((ani - T.pa_taper) / 2));
+  return T.pa;
+}
+function calcIT(ani){
+  const pa = calcPA(ani);
+  const higherStart = pa + (T.basic_top - T.pa); // fixed £37,700 band width
+  const inBasic  = Math.max(0, Math.min(ani, higherStart)  - pa);
+  const inHigher = Math.max(0, Math.min(ani, T.higher_top) - higherStart);
+  const inAdd    = Math.max(0, ani - T.higher_top);
+  return Math.round(inBasic * T.rate_basic + inHigher * T.rate_higher + inAdd * T.rate_add);
+}
+function marginalRate(ani){
+  const d = 200;
+  const itRate = (calcIT(ani + d) - calcIT(ani)) / d;
+  const niRate = ani < T.ni_uel ? T.ni_basic : T.ni_higher;
+  return Math.round((itRate + niRate) * 100);
+}
+
+function cbEntitlement(kids){
+  if (kids <= 0) return 0;
+  return T.cb_eldest + (kids - 1) * T.cb_add;
+}
+// Statutory formula: 1% of the benefit per whole £200 of ANI above £60,000
+function hicbcPct(ani){
+  if (ani <= T.hicbc_start) return 0;
+  return Math.min(100, Math.floor((ani - T.hicbc_start) / 200));
+}
+function hicbcCharge(ani, kids){
+  return Math.floor(cbEntitlement(kids) * hicbcPct(ani) / 100);
+}
+
+function update(){
+  const salary  = +$('salary').value || 0;
+  const bonus   = +$('bonus').value || 0;
+  const pension = +$('pension').value || 0;
+  const kids    = Math.max(0, Math.min(8, +$('kids').value || 0));
+  const partner = +$('partner').value || 0;
+
+  const yourANI = Math.max(0, salary + bonus - pension);
+  const partnerSet = partner > 0;
+  // The charge is assessed on the higher earner's ANI, whoever claims
+  const partnerHigher = partnerSet && partner > yourANI;
+  const assessedANI = partnerHigher ? partner : yourANI;
+  const who = partnerHigher ? 'your partner' : 'you';
+
+  const ent    = cbEntitlement(kids);
+  const pctClw = hicbcPct(assessedANI);
+  const charge = hicbcCharge(assessedANI, kids);
+  const net    = ent - charge;
+  const toClear = Math.max(0, assessedANI - T.hicbc_start);
+
+  // Marginal rate inside the taper: IT + NI plus the HICBC add-on
+  // (1% of entitlement per £200 = entitlement/200 as a percentage)
+  const hicbcMarg = kids > 0 ? ent / 200 : 0;
+  const inTaper = assessedANI > T.hicbc_start && assessedANI < T.hicbc_end;
+  const effMarg = Math.round(marginalRate(assessedANI) + (inTaper ? hicbcMarg : 0));
+
+  // Escape economics (assumes the higher earner contributes)
+  const itSaved  = calcIT(assessedANI) - calcIT(T.hicbc_start);
+  const regained = charge;
+  const netCost  = toClear - itSaved - regained;
+  const effRelief = toClear > 0 ? Math.round(((itSaved + regained) / toClear) * 100) : 0;
+
+  // ── HERO ──
+  const hero = $('hero');
+  if (kids === 0){
+    hero.className = 'hero';
+    $('hero-label').textContent = 'Add your children';
+    $('hero-val').textContent = 'How many do you claim for?';
+    $('hero-desc').innerHTML = 'Enter the number of children you claim child benefit for and I will show what the charge takes, and how to keep it.';
+  } else if (pctClw === 0){
+    const buffer = T.hicbc_start - assessedANI;
+    if (buffer < 5000){
+      hero.className = 'hero warn';
+      $('hero-label').textContent = 'Full benefit — but close to the line';
+      $('hero-val').textContent = fmt(buffer) + ' of headroom';
+      $('hero-desc').innerHTML = `You keep the full <strong>${fmt(ent)}/year</strong> (${fmt(Math.round(ent/12))}/month) for now — but the higher earner's ANI of <strong>${fmt(assessedANI)}</strong> is only ${fmt(buffer)} below £60,000. A pay rise or bonus of more than that starts the claw-back at 1% per £200.`;
+    } else {
+      hero.className = 'hero ok';
+      $('hero-label').textContent = 'No charge';
+      $('hero-val').textContent = fmt(ent) + ' a year, all yours';
+      $('hero-desc').innerHTML = `The higher earner's adjusted net income of <strong>${fmt(assessedANI)}</strong> is ${fmt(buffer)} below the £60,000 threshold, so your household keeps the full <strong>${fmt(ent)}/year</strong> (${fmt(Math.round(ent/12))}/month) with no charge. Keep this page for the year a pay rise changes that.`;
+    }
+  } else if (pctClw < 100){
+    hero.className = 'hero warn';
+    $('hero-label').textContent = 'In the taper — ' + pctClw + '% clawed back';
+    $('hero-val').textContent = fmt(charge) + ' a year taken back';
+    $('hero-desc').innerHTML = `With the higher earner's ANI at <strong>${fmt(assessedANI)}</strong>, HMRC reclaims <strong>${fmt(charge)}</strong> of your ${fmt(ent)} child benefit — ${fmt(Math.round(charge/12))} every month. In this band your true marginal rate is around <strong>${effMarg}%</strong> once the claw-back is counted. The good news: every £200 into a pension hands 1% straight back.`;
+  } else {
+    hero.className = 'hero danger';
+    $('hero-label').textContent = 'Fully clawed back';
+    $('hero-val').textContent = fmt(ent) + ' a year lost';
+    $('hero-desc').innerHTML = `The higher earner's ANI of <strong>${fmt(assessedANI)}</strong> is at or above £80,000, so the charge equals the entire <strong>${fmt(ent)}/year</strong> entitlement. You are handing back ${fmt(Math.round(ent/12))} a month. If you have opted out of payments, keep the claim itself open — it protects state pension credits (see below).`;
+  }
+
+  // ── PARENT ROWS ──
+  function chipFor(ani, isAssessed){
+    if (kids === 0) return '';
+    if (ani >= T.hicbc_end) return `<span class="chip over">${isAssessed ? 'Charge applies — 100%' : 'Over £80k'}</span>`;
+    if (ani > T.hicbc_start) return `<span class="chip warn">${isAssessed ? 'Charge applies — ' + pctClw + '%' : 'Over £60k'}</span>`;
+    return '<span class="chip ok">Under £60k</span>';
+  }
+  let rows = `<div class="parent-row"><span class="parent-name">You${partnerHigher ? '' : ' — higher earner'}</span><span class="parent-ani">${fmt(yourANI)} adjusted income</span>${chipFor(yourANI, !partnerHigher)}</div>`;
+  if (partnerSet){
+    rows += `<div class="parent-row"><span class="parent-name">Partner${partnerHigher ? ' — higher earner' : ''}</span><span class="parent-ani">${fmt(partner)} adjusted income</span>${chipFor(partner, partnerHigher)}</div>`;
+  } else {
+    rows += `<div class="parent-row"><span class="parent-name">Partner</span><span class="parent-ani">Not entered — charge assessed on your income</span></div>`;
+  }
+  $('parent-rows').innerHTML = rows;
+
+  // ── STRIP ──
+  const MAX = 120000;
+  const px = v => Math.min(100, (v / MAX) * 100);
+  const youPct = Math.min(98, px(assessedANI));
+  $('strip').innerHTML =
+    `<div class="strip-seg" style="width:${px(T.hicbc_start)}%;background:#D9E8DF;border-radius:6px 0 0 6px"></div>`+
+    `<div class="strip-seg" style="width:${px(T.hicbc_end)-px(T.hicbc_start)}%;background:#F5D89A"></div>`+
+    `<div class="strip-seg" style="flex:1;background:#F2C9C3"></div>`+
+    `<div class="strip-marker" style="left:${youPct}%"><span class="strip-you">${partnerHigher?'Partner':'You'} · ${fmt(assessedANI)}</span></div>`;
+
+  // ── METRICS ──
+  $('metrics').innerHTML =
+    metric(kids ? fmt(ent) : '—', 'Entitlement', kids ? kids + ' child' + (kids===1?'':'ren') + ' · ' + fmt(Math.round(ent/12)) + '/month' : 'Enter children above') +
+    metric(kids ? fmt(charge) : '—', 'Charge due', pctClw + '% clawed back', charge > 0 ? 'color:var(--red)' : '') +
+    metric(kids ? fmt(net) : '—', 'You keep', 'After the charge', net > 0 && kids ? 'color:var(--green)' : '') +
+    metric(kids && inTaper ? effMarg + '%' : '—', 'Marginal rate in taper', kids && inTaper ? 'IT + NI + claw-back' : 'Only applies £60k–£80k', kids && inTaper && effMarg >= 50 ? 'color:var(--red)' : '');
+
+  // ── BREAKDOWN ──
+  const bd = $('breakdown');
+  if (kids > 0){
+    bd.classList.remove('hide');
+    $('bd-head').textContent = charge > 0 ? 'What HMRC gives and takes back' : 'Your child benefit this year';
+    let r = bdRow('Eldest or only child', '£27.05 × 52 weeks', T.cb_eldest);
+    if (kids > 1) r += bdRow(`${kids-1} additional child${kids>2?'ren':''}`, '£17.90 × 52 weeks each', (kids-1)*T.cb_add);
+    if (charge > 0) r += `<div class="bd-row"><span class="lbl" style="color:var(--red)">High Income Child Benefit Charge<small>${pctClw}% — ANI ${fmt(assessedANI - T.hicbc_start)} over £60,000</small></span><span class="val" style="color:var(--red)">−${fmt(charge)}</span></div>`;
+    r += `<div class="bd-row total ${net <= 0 ? 'lost' : ''}"><span class="lbl">Net benefit kept per year</span><span class="val">${fmt(net)}</span></div>`;
+    $('bd-rows').innerHTML = r;
+  } else { bd.classList.add('hide'); }
+
+  // ── ESCAPE ──
+  const esc = $('escape');
+  if (kids > 0 && charge > 0){
+    esc.classList.remove('hide');
+    const aaWarn = toClear > T.pension_aa
+      ? `<p class="pnote"><strong>Heads up:</strong> ${fmt(toClear)} is above the £60,000 pension annual allowance — you may need carry-forward from earlier years, or to escape partially. The HENRY calculator models carry-forward.</p>` : '';
+    const whoNote = partnerHigher
+      ? `<p class="pnote">The charge sits with your partner as the higher earner — so the pension contribution has to be <strong>theirs</strong> to move the assessed income.</p>` : '';
+    $('escape-body').innerHTML =
+      `<p>A pension contribution of <span class="big">${fmt(toClear)}</span> (ideally salary sacrifice) brings ${who === 'you' ? 'your' : "your partner's"} adjusted net income to exactly £60,000 and clears the charge completely.</p>`+
+      `<p>The contribution attracts roughly <strong>${fmt(itSaved)}</strong> of income tax relief and hands back the <strong>${fmt(regained)}</strong> charge — a combined <strong>${effRelief}% effective relief</strong>. So ${fmt(toClear)} into the pension really costs about <span class="big">${fmt(netCost)}</span> in take-home pay.</p>`+
+      `<p>Can't clear it all? Every <strong>£200</strong> contributed still hands back <strong>1%</strong> of the benefit — partial escapes work pound for pound.</p>`+
+      whoNote + aaWarn;
+  } else { esc.classList.add('hide'); }
+}
+
+function bdRow(lbl, sub, val){
+  return `<div class="bd-row"><span class="lbl">${lbl}<small>${sub}</small></span><span class="val">${fmt(val)}</span></div>`;
+}
+function metric(val, lbl, sub, style=''){
+  return `<div class="metric"><div class="metric-lbl">${lbl}</div><div class="metric-num" style="${style}">${val}</div><div class="metric-sub">${sub}</div></div>`;
+}
+
+document.querySelectorAll('input').forEach(el => el.addEventListener('input', update));
+update();
+</script>
+
+<script type="application/ld+json">
+{
+  "@context":"https://schema.org",
+  "@type":"WebApplication",
+  "name":"The Child Benefit Charge Calculator",
+  "applicationCategory":"FinanceApplication",
+  "operatingSystem":"Any",
+  "offers":{"@type":"Offer","price":"0","priceCurrency":"GBP"},
+  "description":"A free UK calculator showing how much the High Income Child Benefit Charge costs between £60,000 and £80,000 of adjusted net income in the 2026/27 tax year, and the pension contribution that reduces or clears the charge."
+}
+</script>
+<script src="suggestions.js" defer></script>
+</body>
+</html>

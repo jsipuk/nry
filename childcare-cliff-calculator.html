@@ -103,7 +103,7 @@ input[type=number]::-webkit-outer-spin-button,input[type=number]::-webkit-inner-
 .btn-primary{background:var(--amber);color:#fff}
 .btn-ghost{background:transparent;color:var(--cream);border:1px solid #4A453E}
 
-.siblings{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-bottom:14px}
+.siblings{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:12px;margin-bottom:14px}
 .sib{background:var(--surface);border:1px solid var(--border);border-radius:var(--radius-lg);padding:18px 20px;text-decoration:none;color:inherit;transition:border-color .15s}
 .sib:hover{border-color:var(--text)}
 .sib .t{font-family:var(--serif);font-size:15px;font-weight:500;margin-bottom:3px}
@@ -189,6 +189,7 @@ footer a{color:var(--muted)}
 
   <div class="siblings">
     <a class="sib" href="tax-trap-calculator.html"><div class="t">The 60% Tax Trap →</div><div class="d">The same £100k line, costing you your Personal Allowance. See the escape.</div></a>
+    <a class="sib" href="child-benefit-calculator.html"><div class="t">The Child Benefit Charge →</div><div class="d">Over £60k, HMRC claws child benefit back too. See that charge.</div></a>
     <a class="sib" href="henry-calculator.html"><div class="t">The full HENRY Calculator →</div><div class="d">Every high-earner threshold in one place, across ten tabs.</div></a>
   </div>
 
