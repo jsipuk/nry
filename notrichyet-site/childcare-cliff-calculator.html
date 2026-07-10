@@ -1,0 +1,376 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>The £100k Childcare Cliff Calculator — 2026/27 | Not Rich Yet</title>
+<meta name="description" content="Earn near £100,000? See exactly what crossing the childcare cliff costs your family in funded hours and Tax-Free Childcare, and the pension contribution that keeps it. Free UK calculator, 2026/27.">
+<link rel="canonical" href="https://notrichyet.co.uk/childcare-cliff-calculator.html">
+<meta property="og:type" content="website">
+<meta property="og:title" content="The £100k Childcare Cliff Calculator — 2026/27">
+<meta property="og:description" content="One pound over £100,000 can cost a family tens of thousands in childcare. See your number, and how to keep it.">
+<meta property="og:url" content="https://notrichyet.co.uk/childcare-cliff-calculator.html">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Lora:wght@400;500;600&family=DM+Sans:opsz,wght@9..40,300;9..40,400;9..40,500&display=swap" rel="stylesheet">
+<style>
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+:root{
+  --cream:#F7F5F0;--cream-dark:#EEEAE2;--surface:#FFFFFF;
+  --border:#E2DDD5;--border-light:#EDE9E2;
+  --text:#1A1814;--muted:#7A7570;--faint:#B0AAA4;
+  --amber:#B87514;--amber-bg:#FEF8EE;--amber-border:#F5D89A;
+  --red:#B03A2E;--red-bg:#FEF0EE;--red-border:#F5B4AD;
+  --green:#256B4A;--green-bg:#EEF8F3;--green-border:#9FD4BC;
+  --serif:'Lora',Georgia,serif;--sans:'DM Sans',-apple-system,sans-serif;
+  --radius:10px;--radius-lg:14px;
+}
+body{font-family:var(--sans);background:var(--cream);color:var(--text);font-size:15px;line-height:1.6;-webkit-font-smoothing:antialiased}
+.wrap{max-width:760px;margin:0 auto;padding:0 20px}
+
+header{padding:40px 0 26px;text-align:center}
+.eyebrow{display:inline-block;font-size:10px;font-weight:500;letter-spacing:0.1em;text-transform:uppercase;color:var(--muted);background:var(--surface);border:1px solid var(--border);padding:4px 11px;border-radius:5px;margin-bottom:18px}
+h1{font-family:var(--serif);font-weight:600;font-size:34px;letter-spacing:-0.8px;line-height:1.12;margin-bottom:12px}
+.lede{font-size:15px;color:var(--muted);max-width:540px;margin:0 auto;line-height:1.65}
+
+.inputs{background:var(--surface);border:1px solid var(--border);border-radius:var(--radius-lg);padding:22px 24px;margin-bottom:14px}
+.in-group{margin-bottom:18px}
+.in-group:last-child{margin-bottom:0}
+.in-group-label{font-size:10px;font-weight:500;letter-spacing:.07em;text-transform:uppercase;color:var(--faint);margin-bottom:12px}
+.inputs-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:14px}
+.field label{display:block;font-size:12px;font-weight:500;color:var(--muted);margin-bottom:5px}
+.field .hint{font-weight:400;color:var(--faint)}
+.prefix-wrap{position:relative}
+.prefix-wrap::before{content:'£';position:absolute;left:11px;top:50%;transform:translateY(-50%);color:var(--muted);font-size:14px;pointer-events:none;z-index:1}
+.prefix-wrap input{padding-left:27px !important}
+input[type=number]{width:100%;padding:10px 12px;border:1px solid var(--border);border-radius:8px;background:var(--cream);font-family:var(--sans);font-size:15px;color:var(--text);outline:none;transition:border-color .15s,background .15s;-moz-appearance:textfield;appearance:none}
+input[type=number]:focus{border-color:var(--text);background:var(--surface)}
+input[type=number]::-webkit-outer-spin-button,input[type=number]::-webkit-inner-spin-button{-webkit-appearance:none}
+
+.hero{background:var(--surface);border:1px solid var(--border);border-radius:var(--radius-lg);padding:26px 24px;margin-bottom:14px;border-left-width:4px;transition:border-color .25s}
+.hero.ok{border-left-color:var(--green)}
+.hero.warn{border-left-color:var(--amber)}
+.hero.danger{border-left-color:var(--red)}
+.hero-label{font-size:11px;font-weight:500;letter-spacing:0.07em;text-transform:uppercase;color:var(--muted);margin-bottom:8px}
+.hero-val{font-family:var(--serif);font-size:40px;font-weight:600;letter-spacing:-1.3px;line-height:1.06;margin-bottom:8px}
+.hero.ok .hero-val{color:var(--green)}
+.hero.warn .hero-val{color:var(--amber)}
+.hero.danger .hero-val{color:var(--red)}
+.hero-desc{font-size:14px;color:var(--muted);line-height:1.6}
+.hero-desc strong{color:var(--text);font-weight:500}
+
+.parents{background:var(--surface);border:1px solid var(--border);border-radius:var(--radius-lg);padding:18px 24px;margin-bottom:14px}
+.card-head{font-size:10px;font-weight:500;letter-spacing:.07em;text-transform:uppercase;color:var(--faint);margin-bottom:14px}
+.parent-row{display:flex;align-items:center;justify-content:space-between;padding:9px 0;border-bottom:1px solid var(--border-light)}
+.parent-row:last-child{border-bottom:none}
+.parent-name{font-size:14px;font-weight:500}
+.parent-ani{font-size:13px;color:var(--muted);font-variant-numeric:tabular-nums}
+.chip{font-size:11px;font-weight:500;padding:3px 10px;border-radius:20px}
+.chip.ok{background:var(--green-bg);color:var(--green);border:1px solid var(--green-border)}
+.chip.over{background:var(--red-bg);color:var(--red);border:1px solid var(--red-border)}
+
+.metrics{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px;margin-bottom:14px}
+.metric{background:var(--surface);border:1px solid var(--border);border-radius:var(--radius);padding:15px 16px}
+.metric-lbl{font-size:11px;font-weight:500;color:var(--muted);margin-bottom:6px}
+.metric-num{font-family:var(--serif);font-size:22px;font-weight:500;letter-spacing:-.5px;line-height:1}
+.metric-sub{font-size:11px;color:var(--faint);margin-top:5px}
+
+.breakdown{background:var(--surface);border:1px solid var(--border);border-radius:var(--radius-lg);padding:20px 24px;margin-bottom:14px}
+.breakdown.hide{display:none}
+.bd-row{display:flex;justify-content:space-between;align-items:baseline;padding:8px 0;font-size:14px;border-bottom:1px solid var(--border-light)}
+.bd-row .lbl{color:var(--muted)}
+.bd-row .lbl small{display:block;font-size:11px;color:var(--faint)}
+.bd-row .val{font-variant-numeric:tabular-nums;font-weight:500}
+.bd-row.total{border-bottom:none;border-top:2px solid var(--border);margin-top:4px;padding-top:12px;font-size:15px}
+.bd-row.total .val{font-family:var(--serif);font-size:20px;font-weight:600;color:var(--red)}
+.bd-row.total.safe .val{color:var(--green)}
+
+.escape{background:var(--green-bg);border:1px solid var(--green-border);border-radius:var(--radius-lg);padding:22px 24px;margin-bottom:14px}
+.escape.hide{display:none}
+.escape-head{font-size:10px;font-weight:500;letter-spacing:.07em;text-transform:uppercase;color:var(--green);margin-bottom:12px}
+.escape p{font-size:14px;color:var(--text);line-height:1.65;margin-bottom:10px}
+.escape p:last-child{margin-bottom:0}
+.escape strong{font-weight:600}
+.escape .big{font-family:var(--serif);color:var(--green);font-size:18px;font-weight:600}
+.escape .pnote{font-size:12.5px;color:var(--amber);margin-top:6px}
+
+.cta{background:var(--text);color:var(--cream);border-radius:var(--radius-lg);padding:24px;margin-bottom:14px;text-align:center}
+.cta h3{font-family:var(--serif);font-weight:500;font-size:19px;margin-bottom:6px;color:var(--surface)}
+.cta p{font-size:13px;color:#C9C3BA;margin-bottom:16px;max-width:460px;margin-left:auto;margin-right:auto}
+.cta-btns{display:flex;gap:10px;justify-content:center;flex-wrap:wrap}
+.btn{display:inline-block;padding:11px 20px;border-radius:8px;font-family:var(--sans);font-size:13px;font-weight:500;text-decoration:none;cursor:pointer;transition:opacity .15s}
+.btn:hover{opacity:.88}
+.btn-primary{background:var(--amber);color:#fff}
+.btn-ghost{background:transparent;color:var(--cream);border:1px solid #4A453E}
+
+.siblings{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-bottom:14px}
+.sib{background:var(--surface);border:1px solid var(--border);border-radius:var(--radius-lg);padding:18px 20px;text-decoration:none;color:inherit;transition:border-color .15s}
+.sib:hover{border-color:var(--text)}
+.sib .t{font-family:var(--serif);font-size:15px;font-weight:500;margin-bottom:3px}
+.sib .d{font-size:12.5px;color:var(--muted);line-height:1.5}
+
+.explain{margin-bottom:18px}
+.explain details{background:var(--surface);border:1px solid var(--border);border-radius:var(--radius);margin-bottom:8px;overflow:hidden}
+.explain summary{padding:14px 18px;font-size:14px;font-weight:500;cursor:pointer;list-style:none;display:flex;justify-content:space-between;align-items:center}
+.explain summary::-webkit-details-marker{display:none}
+.explain summary::after{content:'+';color:var(--faint);font-size:18px}
+.explain details[open] summary::after{content:'−'}
+.explain .body{padding:0 18px 16px;font-size:13.5px;color:var(--muted);line-height:1.65}
+.explain .body strong{color:var(--text);font-weight:500}
+
+.disclaimer{background:var(--surface);border:1px solid var(--border);border-radius:var(--radius);padding:14px 18px;margin-bottom:16px;font-size:11.5px;color:var(--muted);line-height:1.6;text-align:left}
+footer{padding:8px 0 48px;font-size:11.5px;color:var(--faint);line-height:1.6;text-align:center}
+footer a{color:var(--muted)}
+
+@media(max-width:560px){h1{font-size:26px}.hero-val{font-size:32px}.siblings{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <header>
+    <span class="eyebrow">UK · England · 2026/27 tax year</span>
+    <h1>The £100k Childcare Cliff Calculator</h1>
+    <p class="lede">Cross £100,000 by a single pound and your family can lose every funded childcare hour and all of Tax-Free Childcare. See what it costs you, and the pension contribution that keeps it.</p>
+  </header>
+
+  <div class="inputs">
+    <div class="in-group">
+      <div class="in-group-label">Your income</div>
+      <div class="inputs-grid">
+        <div class="field"><label for="salary">Annual salary</label><div class="prefix-wrap"><input type="number" id="salary" value="105000" min="0" step="1000"></div></div>
+        <div class="field"><label for="bonus">Bonus / one-off <span class="hint">optional</span></label><div class="prefix-wrap"><input type="number" id="bonus" value="0" min="0" step="500"></div></div>
+        <div class="field"><label for="pension">Pension already paid <span class="hint">salary sacrifice / gross</span></label><div class="prefix-wrap"><input type="number" id="pension" value="0" min="0" step="500"></div></div>
+      </div>
+    </div>
+    <div class="in-group">
+      <div class="in-group-label">Your household</div>
+      <div class="inputs-grid">
+        <div class="field"><label for="partner">Partner's adjusted income <span class="hint">blank if single parent</span></label><div class="prefix-wrap"><input type="number" id="partner" value="0" min="0" step="1000"></div></div>
+        <div class="field"><label for="kidsU3">Children aged 9mo–2yr <span class="hint">in childcare</span></label><input type="number" id="kidsU3" value="1" min="0" max="6" step="1"></div>
+        <div class="field"><label for="kids34">Children aged 3–4 <span class="hint">in childcare</span></label><input type="number" id="kids34" value="0" min="0" max="6" step="1"></div>
+        <div class="field"><label for="hourly">Your childcare cost <span class="hint">per hour</span></label><div class="prefix-wrap"><input type="number" id="hourly" value="8" min="1" step="0.5"></div></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="hero" id="hero">
+    <div class="hero-label" id="hero-label">Your position</div>
+    <div class="hero-val" id="hero-val">—</div>
+    <div class="hero-desc" id="hero-desc"></div>
+  </div>
+
+  <div class="parents" id="parents">
+    <div class="card-head">The £100,000 test — applied to each parent</div>
+    <div id="parent-rows"></div>
+  </div>
+
+  <div class="metrics" id="metrics"></div>
+
+  <div class="breakdown" id="breakdown">
+    <div class="card-head" id="bd-head">What is at stake each year</div>
+    <div id="bd-rows"></div>
+  </div>
+
+  <div class="escape" id="escape">
+    <div class="escape-head">Your escape route</div>
+    <div id="escape-body"></div>
+  </div>
+
+  <div class="cta">
+    <h3>The numbers here are big enough to be worth getting right</h3>
+    <p>A modest pension move can reclaim thousands in childcare and reinstate your allowance. If your income is variable (bonuses, commission, RSUs) it pays to plan the timing. Compare pension providers, or speak to a regulated adviser.</p>
+    <div class="cta-btns">
+      <!-- AFFILIATE / LEAD-GEN SLOT: wire these href values to your chosen partner links -->
+      <a class="btn btn-primary" href="#" rel="sponsored nofollow">Compare SIPP providers</a>
+      <a class="btn btn-ghost" href="#" rel="sponsored nofollow">Find an FCA-regulated adviser</a>
+    </div>
+  </div>
+
+  <div class="siblings">
+    <a class="sib" href="tax-trap-calculator.html"><div class="t">The 60% Tax Trap →</div><div class="d">The same £100k line, costing you your Personal Allowance. See the escape.</div></a>
+    <a class="sib" href="henry-calculator.html"><div class="t">The full HENRY Calculator →</div><div class="d">Every high-earner threshold in one place, across ten tabs.</div></a>
+  </div>
+
+  <div class="explain">
+    <details>
+      <summary>Why does earning £1 more cost so much?</summary>
+      <div class="body">Funded childcare and Tax-Free Childcare are a <strong>cliff edge, not a taper</strong>. At £99,999 of adjusted net income you keep everything; at £100,001 you can lose all of it. Because funded childcare for a young child is worth several thousand pounds a year, a small pay rise that tips you over can leave your household thousands worse off overall. It is one of the sharpest cliff edges in the UK system.</div>
+    </details>
+    <details>
+      <summary>It is per parent, not per household?</summary>
+      <div class="body">Yes, and it catches people out. Each parent must independently be under £100,000. So two parents earning £99,000 each (£198,000 between them) keep full support, while a single earner on £101,000 loses it entirely. If one parent is over, lowering the other parent's income does not help — the over-threshold parent has to come down.</div>
+    </details>
+    <details>
+      <summary>How does a pension contribution fix it?</summary>
+      <div class="body">Eligibility is judged on <strong>adjusted net income</strong>, which is income minus gross pension contributions and Gift Aid. Paying into a pension lowers that figure. Bring it back under £100,000 and your childcare entitlement and Personal Allowance are both restored. Between £100,000 and £125,140 the contribution is also relieved at roughly 60%, so it is unusually cheap. There is normally a term's grace before entitlement actually stops, which is the window to act.</div>
+    </details>
+  </div>
+
+  <div class="disclaimer">
+    <strong>Not financial advice.</strong> An educational estimate based on published rules for the 2026/27 tax year. Funded hours shown are the England scheme (Scotland, Wales and Northern Ireland differ); Tax-Free Childcare is UK-wide. The cash value of a funded hour depends on your provider's rates and how many hours you use, so figures are indicative. Eligibility must be confirmed in advance with HMRC and both parents must be working and earning above the minimum. Check gov.uk or a qualified, FCA-regulated adviser before acting.
+  </div>
+
+  <footer>
+    2026/27 · £100,000 adjusted net income limit per parent · 30 funded hours over 38 weeks · Tax-Free Childcare up to £2,000/child · Reviewed June 2026 · Part of the <a href="index.html">Not Rich Yet</a> toolkit
+  </footer>
+
+</div>
+
+<script>
+// ─── ENGINE (shared with the trap and HENRY calculators) ──────────────────
+const T = {
+  pa:12570, basic_top:50270, higher_top:125140,
+  rate_basic:.20, rate_higher:.40, rate_add:.45,
+  pa_taper:100000, pa_gone:125140, pension_aa:60000,
+};
+const CC = { hoursU3:30, hours34lost:15, weeks:38, tfc:2000, limit:100000 };
+
+const fmt = n => '£' + Math.round(n).toLocaleString('en-GB');
+const $ = id => document.getElementById(id);
+
+function calcPA(ani){
+  if (ani >= T.pa_gone) return 0;
+  if (ani > T.pa_taper) return Math.max(0, T.pa - Math.floor((ani - T.pa_taper) / 2));
+  return T.pa;
+}
+function calcIT(ani){
+  const pa = calcPA(ani);
+  const higherStart = pa + (T.basic_top - T.pa);
+  const inBasic  = Math.max(0, Math.min(ani, higherStart)  - pa);
+  const inHigher = Math.max(0, Math.min(ani, T.higher_top) - higherStart);
+  const inAdd    = Math.max(0, ani - T.higher_top);
+  return Math.round(inBasic * T.rate_basic + inHigher * T.rate_higher + inAdd * T.rate_add);
+}
+
+function update(){
+  const salary  = +$('salary').value || 0;
+  const bonus   = +$('bonus').value || 0;
+  const pension = +$('pension').value || 0;
+  const partner = +$('partner').value || 0;
+  const kidsU3  = Math.max(0, +$('kidsU3').value || 0);
+  const kids34  = Math.max(0, +$('kids34').value || 0);
+  const hourly  = +$('hourly').value || 0;
+  const kids    = kidsU3 + kids34;
+
+  const yourANI = Math.max(0, salary + bonus - pension);
+  const youOver     = yourANI > CC.limit;
+  const partnerSet  = partner > 0;
+  const partnerOver = partnerSet && partner > CC.limit;
+  const householdLoses = youOver || partnerOver;
+
+  // Value at stake
+  const fundedU3 = kidsU3 * CC.hoursU3 * CC.weeks * hourly;       // lose all 30 hrs
+  const funded34 = kids34 * CC.hours34lost * CC.weeks * hourly;   // lose 15 of 30 hrs
+  const tfcLost  = kids * CC.tfc;
+  const totalAtRisk = fundedU3 + funded34 + tfcLost;
+
+  // Escape (your side)
+  const escapeAmt = Math.max(0, yourANI - CC.limit);
+  const taxSaved  = calcIT(yourANI) - calcIT(CC.limit);
+  const netCost   = escapeAmt - taxSaved;
+  const partnerEscape = partnerOver ? partner - CC.limit : 0;
+
+  // ── HERO ──
+  const hero = $('hero');
+  if (kids === 0){
+    hero.className = 'hero';
+    $('hero-label').textContent = 'Add your children';
+    $('hero-val').textContent = 'Tell me about the childcare';
+    $('hero-desc').innerHTML = 'Enter how many children you have in funded childcare above, and I will show what the £100,000 cliff puts at risk for your household.';
+  } else if (householdLoses){
+    hero.className = 'hero danger';
+    $('hero-label').textContent = 'Over the cliff';
+    $('hero-val').textContent = fmt(totalAtRisk) + ' a year at risk';
+    const who = youOver && partnerOver ? 'Both of you are' : (youOver ? 'You are' : 'Your partner is');
+    $('hero-desc').innerHTML = `${who} over the £100,000 line, so your household loses funded childcare and Tax-Free Childcare worth around <strong>${fmt(totalAtRisk)}</strong> this year. Because it is a cliff and not a taper, the pay that pushed you over is effectively taxed many times over once this loss is counted. The good news: it is reversible.`;
+  } else {
+    const yourBuffer = CC.limit - yourANI;
+    const partnerBuffer = partnerSet ? CC.limit - partner : Infinity;
+    const tight = Math.min(yourBuffer, partnerBuffer);
+    if (tight < 5000){
+      hero.className = 'hero warn';
+      $('hero-label').textContent = 'Eligible, but close to the edge';
+      $('hero-val').textContent = fmt(tight) + ' of headroom';
+      $('hero-desc').innerHTML = `You currently keep childcare support worth around <strong>${fmt(totalAtRisk)}</strong>. But the nearer parent is only <strong>${fmt(tight)}</strong> below £100,000 — a bonus, pay rise or commission of that much tips the household over a cliff and the whole lot stops. Worth watching before accepting extra income near this line.`;
+    } else {
+      hero.className = 'hero ok';
+      $('hero-label').textContent = 'Eligible';
+      $('hero-val').textContent = 'Support intact';
+      $('hero-desc').innerHTML = `Both parents are under £100,000, so your household keeps funded childcare and Tax-Free Childcare worth roughly <strong>${fmt(totalAtRisk)}</strong> a year. Keep this page for the year a bonus or pay rise pushes someone close to the line.`;
+    }
+  }
+
+  // ── PARENT ROWS ──
+  let rows = parentRow('You', yourANI, youOver);
+  if (partnerSet) rows += parentRow('Partner', partner, partnerOver);
+  else rows += `<div class="parent-row"><span class="parent-name">Partner</span><span class="parent-ani">Not entered — assuming single parent</span></div>`;
+  $('parent-rows').innerHTML = rows;
+
+  // ── METRICS ──
+  $('metrics').innerHTML =
+    metric(kids ? fmt(totalAtRisk) : '—', householdLoses ? 'Support lost' : 'Support at stake', 'Funded hours + Tax-Free Childcare', householdLoses ? 'color:var(--red)' : '') +
+    metric(kids ? fmt(fundedU3 + funded34) : '—', 'Funded hours value', kidsU3 && kids34 ? 'Under-3s lose all, 3–4s lose 15hrs' : (kidsU3 ? 'All 30 hrs for under-3s' : (kids34 ? '15 of 30 hrs for 3–4s' : '—')) ) +
+    metric(kids ? fmt(tfcLost) : '—', 'Tax-Free Childcare', kids + ' child' + (kids===1?'':'ren') + ' × £2,000') +
+    metric(escapeAmt > 0 ? fmt(escapeAmt) : (partnerOver ? fmt(partnerEscape) : '—'), 'Pension to fix', escapeAmt > 0 ? 'Brings your ANI to £100k' : (partnerOver ? "Partner's reduction needed" : 'Already clear'));
+
+  // ── BREAKDOWN ──
+  const bd = $('breakdown');
+  if (kids > 0){
+    bd.classList.remove('hide');
+    $('bd-head').textContent = householdLoses ? 'What you lose each year' : 'What you keep each year';
+    let r = '';
+    if (kidsU3) r += bdRow(`Funded hours, under-3s`, `${kidsU3} × 30 hrs × 38 wks × ${fmt(hourly)}`, fundedU3);
+    if (kids34) r += bdRow(`Funded hours, 3–4 year olds`, `${kids34} × 15 hrs lost × 38 wks × ${fmt(hourly)}`, funded34);
+    r += bdRow('Tax-Free Childcare top-up', `${kids} child${kids===1?'':'ren'} × £2,000 max`, tfcLost);
+    r += `<div class="bd-row total ${householdLoses?'':'safe'}"><span class="lbl">${householdLoses?'Total lost':'Total at stake'} per year</span><span class="val">${fmt(totalAtRisk)}</span></div>`;
+    $('bd-rows').innerHTML = r;
+  } else { bd.classList.add('hide'); }
+
+  // ── ESCAPE ──
+  const esc = $('escape');
+  if (kids > 0 && householdLoses && (youOver || partnerOver)){
+    esc.classList.remove('hide');
+    let body = '';
+    if (youOver){
+      const aaWarn = escapeAmt > T.pension_aa
+        ? `<p class="pnote"><strong>Heads up:</strong> ${fmt(escapeAmt)} is above the £60,000 annual allowance — you may need carry-forward from earlier years, or to escape partially. HENRY models carry-forward.</p>` : '';
+      body += `<p>Pay <span class="big">${fmt(escapeAmt)}</span> into your pension (salary sacrifice is cleanest) to bring your adjusted net income to exactly £100,000.</p>`+
+        `<p>That one move restores childcare worth about <strong>${fmt(totalAtRisk)}</strong>, reinstates your <strong>£12,570</strong> Personal Allowance, and the contribution itself attracts roughly <strong>${fmt(taxSaved)}</strong> of income tax relief. Net cost to your take-home is around <span class="big">${fmt(netCost)}</span> — so about ${fmt(netCost)} of pension saving unlocks ${fmt(totalAtRisk)} of childcare plus your allowance back.</p>`+
+        aaWarn;
+    }
+    if (partnerOver){
+      body += `<p class="pnote">Your partner's adjusted income is also over £100,000. Childcare needs <strong>both</strong> parents under the line, so they would need to reduce theirs by about <strong>${fmt(partnerEscape)}</strong> as well, through their own pension or salary sacrifice.</p>`;
+    }
+    $('escape-body').innerHTML = body;
+  } else { esc.classList.add('hide'); }
+}
+
+function parentRow(name, ani, over){
+  return `<div class="parent-row"><span class="parent-name">${name}</span><span class="parent-ani">${fmt(ani)} adjusted income</span><span class="chip ${over?'over':'ok'}">${over?'Over £100k':'Under £100k'}</span></div>`;
+}
+function bdRow(lbl, sub, val){
+  return `<div class="bd-row"><span class="lbl">${lbl}<small>${sub}</small></span><span class="val">${fmt(val)}</span></div>`;
+}
+function metric(val, lbl, sub, style=''){
+  return `<div class="metric"><div class="metric-lbl">${lbl}</div><div class="metric-num" style="${style}">${val}</div><div class="metric-sub">${sub}</div></div>`;
+}
+
+document.querySelectorAll('input').forEach(el => el.addEventListener('input', update));
+update();
+</script>
+
+<script type="application/ld+json">
+{
+  "@context":"https://schema.org",
+  "@type":"WebApplication",
+  "name":"The £100k Childcare Cliff Calculator",
+  "applicationCategory":"FinanceApplication",
+  "operatingSystem":"Any",
+  "offers":{"@type":"Offer","price":"0","priceCurrency":"GBP"},
+  "description":"A free UK calculator showing what crossing the £100,000 adjusted net income cliff costs a family in funded childcare hours and Tax-Free Childcare for 2026/27, and the pension contribution needed to keep eligibility."
+}
+</script>
+<script src="suggestions.js" defer></script>
+</body>
+</html>

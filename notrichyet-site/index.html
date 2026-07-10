@@ -1,0 +1,185 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Not Rich Yet — Free UK tax tools for high earners | 2026/27</title>
+<meta name="description" content="You earn six figures and somehow keep less of each pound. Free UK calculators for the 60% tax trap, child benefit charge and the £100k childcare cliff. Built for HENRYs (High Earners, Not Rich Yet).">
+<link rel="canonical" href="https://notrichyet.co.uk/">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Not Rich Yet — Free UK tax tools for high earners">
+<meta property="og:description" content="The 60% trap, the child benefit charge, the £100k childcare cliff. See the damage, and how to claw it back.">
+<meta property="og:url" content="https://notrichyet.co.uk/">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Lora:wght@400;500;600&family=DM+Sans:opsz,wght@9..40,300;9..40,400;9..40,500&display=swap" rel="stylesheet">
+<style>
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+:root{
+  --cream:#F7F5F0;--cream-dark:#EEEAE2;--surface:#FFFFFF;
+  --border:#E2DDD5;--border-light:#EDE9E2;
+  --text:#1A1814;--muted:#7A7570;--faint:#B0AAA4;
+  --amber:#B87514;--red:#B03A2E;--green:#256B4A;
+  --serif:'Lora',Georgia,serif;--sans:'DM Sans',-apple-system,sans-serif;
+  --radius:10px;--radius-lg:14px;
+}
+body{font-family:var(--sans);background:var(--cream);color:var(--text);font-size:15px;line-height:1.6;-webkit-font-smoothing:antialiased}
+.wrap{max-width:820px;margin:0 auto;padding:0 20px}
+a{color:inherit}
+
+/* NAV */
+nav{display:flex;align-items:center;justify-content:space-between;padding:20px 0;border-bottom:1px solid var(--border)}
+.brand{font-family:var(--serif);font-weight:600;font-size:19px;letter-spacing:-0.4px;text-decoration:none}
+.brand span{color:var(--amber)}
+.nav-links{display:flex;gap:22px;font-size:13px;font-weight:500}
+.nav-links a{color:var(--muted);text-decoration:none;transition:color .15s}
+.nav-links a:hover{color:var(--text)}
+
+/* HERO */
+header{padding:54px 0 40px;text-align:center}
+.eyebrow{display:inline-block;font-size:10px;font-weight:500;letter-spacing:0.1em;text-transform:uppercase;color:var(--muted);background:var(--surface);border:1px solid var(--border);padding:4px 11px;border-radius:5px;margin-bottom:20px}
+h1{font-family:var(--serif);font-weight:600;font-size:50px;letter-spacing:-1.5px;line-height:1.04;margin-bottom:18px}
+.hero-sub{font-size:16px;color:var(--muted);max-width:580px;margin:0 auto 26px;line-height:1.6}
+.hero-sub strong{color:var(--text);font-weight:500}
+.hero-btns{display:flex;gap:11px;justify-content:center;flex-wrap:wrap}
+.btn{display:inline-block;padding:13px 22px;border-radius:9px;font-family:var(--sans);font-size:14px;font-weight:500;text-decoration:none;cursor:pointer;transition:opacity .15s,background .15s}
+.btn-primary{background:var(--text);color:var(--cream)}
+.btn-primary:hover{opacity:.88}
+.btn-ghost{background:var(--surface);color:var(--text);border:1px solid var(--border)}
+.btn-ghost:hover{background:var(--cream-dark)}
+
+/* SECTION */
+.section{padding:34px 0;border-top:1px solid var(--border)}
+.section-label{font-size:10px;font-weight:500;letter-spacing:.09em;text-transform:uppercase;color:var(--faint);margin-bottom:18px}
+
+/* TOOL CARDS */
+.tools{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-bottom:14px}
+.tool-wide{display:block}
+.tool{display:flex;flex-direction:column;background:var(--surface);border:1px solid var(--border);border-radius:var(--radius-lg);padding:24px;text-decoration:none;transition:border-color .15s,transform .15s}
+.tool:hover{border-color:var(--text);transform:translateY(-2px)}
+.tool-tag{font-size:10px;font-weight:500;letter-spacing:.06em;text-transform:uppercase;color:var(--amber);margin-bottom:12px}
+.tool-tag.flag{color:var(--green)}
+.tool-title{font-family:var(--serif);font-size:21px;font-weight:600;letter-spacing:-0.4px;margin-bottom:8px;line-height:1.15}
+.tool-desc{font-size:13.5px;color:var(--muted);line-height:1.6;flex:1}
+.tool-go{font-size:13px;font-weight:500;color:var(--text);margin-top:16px}
+
+/* TRAPS LIST */
+.traps{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.trap{background:var(--surface);border:1px solid var(--border);border-radius:var(--radius);padding:16px 18px}
+.trap-name{font-size:14px;font-weight:500;margin-bottom:4px}
+.trap-band{font-size:12px;color:var(--muted)}
+.trap-band b{color:var(--red);font-weight:500}
+
+/* EMAIL */
+.capture{background:var(--surface);border:1px solid var(--border);border-radius:var(--radius-lg);padding:26px 28px;text-align:center}
+.capture h3{font-family:var(--serif);font-size:21px;font-weight:600;margin-bottom:8px}
+.capture p{font-size:13.5px;color:var(--muted);max-width:480px;margin:0 auto 18px;line-height:1.6}
+.capture-form{display:flex;gap:9px;max-width:420px;margin:0 auto;flex-wrap:wrap}
+.capture-form input{flex:1;min-width:200px;padding:12px 14px;border:1px solid var(--border);border-radius:8px;background:var(--cream);font-family:var(--sans);font-size:14px;color:var(--text);outline:none}
+.capture-form input:focus{border-color:var(--text);background:var(--surface)}
+.capture-form button{padding:12px 20px;border:none;border-radius:8px;background:var(--amber);color:#fff;font-family:var(--sans);font-size:14px;font-weight:500;cursor:pointer;transition:opacity .15s}
+.capture-form button:hover{opacity:.9}
+.capture-note{font-size:11px;color:var(--faint);margin-top:12px}
+
+/* FOOTER */
+footer{padding:30px 0 50px;border-top:1px solid var(--border);font-size:12px;color:var(--faint);line-height:1.7;text-align:center}
+footer a{color:var(--muted)}
+.foot-disclaimer{max-width:600px;margin:0 auto 14px;line-height:1.6}
+
+@media(max-width:620px){
+  h1{font-size:36px}
+  .tools,.traps{grid-template-columns:1fr}
+  .nav-links{gap:16px}
+}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <nav>
+    <a href="index.html" class="brand">Not Rich <span>Yet</span></a>
+    <div class="nav-links">
+      <a href="#tools">Tools</a>
+      <a href="#traps">The traps</a>
+      <a href="#updates">Updates</a>
+    </div>
+  </nav>
+
+  <header>
+    <span class="eyebrow">UK tax tools · 2026/27</span>
+    <h1>You earn a fortune.<br>You're not rich yet.</h1>
+    <p class="hero-sub">Somewhere past £100,000 you started keeping <strong>less</strong> of each extra pound, not more. That isn't bad luck. It's the 60% tax trap, the child benefit charge, and the £100k childcare cliff working exactly as designed. These free tools show you the damage, and the precise moves to claw it back.</p>
+    <div class="hero-btns">
+      <a href="tax-trap-calculator.html" class="btn btn-primary">Find your 60% trap →</a>
+      <a href="henry-calculator.html" class="btn btn-ghost">Open the full HENRY calculator</a>
+    </div>
+  </header>
+
+  <section class="section" id="tools">
+    <div class="section-label">The tools</div>
+    <div class="tools">
+      <a href="tax-trap-calculator.html" class="tool">
+        <div class="tool-tag">Start here</div>
+        <div class="tool-title">The 60% Tax Trap Escape Calculator</div>
+        <div class="tool-desc">Earn over £100,000? See exactly what the personal-allowance taper is costing you, and the precise pension contribution that escapes it. One number in, your whole position out.</div>
+        <div class="tool-go">Open calculator →</div>
+      </a>
+      <a href="childcare-cliff-calculator.html" class="tool">
+        <div class="tool-tag">Start here</div>
+        <div class="tool-title">The £100k Childcare Cliff Calculator</div>
+        <div class="tool-desc">A single pound over £100,000 can cost a family every funded childcare hour and all of Tax-Free Childcare. See what's at stake, and the pension move that keeps it.</div>
+        <div class="tool-go">Open calculator →</div>
+      </a>
+    </div>
+    <a href="henry-calculator.html" class="tool tool-wide">
+      <div class="tool-tag flag">The full picture</div>
+      <div class="tool-title">The HENRY Calculator</div>
+      <div class="tool-desc">The deep one. Ten tabs covering marginal rates, child benefit, the childcare cliff, bonus vs pension, pension carry-forward, the annual allowance taper, ISA vs pension and more. Built for variable and commission income too.</div>
+      <div class="tool-go">Open calculator →</div>
+    </a>
+  </section>
+
+  <section class="section" id="traps">
+    <div class="section-label">Why a six-figure salary feels like less than it is</div>
+    <div class="traps">
+      <div class="trap"><div class="trap-name">The 60% tax trap</div><div class="trap-band"><b>£100,000–£125,140</b> · personal allowance withdrawn</div></div>
+      <div class="trap"><div class="trap-name">High Income Child Benefit Charge</div><div class="trap-band"><b>£60,000–£80,000</b> · benefit clawed back</div></div>
+      <div class="trap"><div class="trap-name">The childcare cliff edge</div><div class="trap-band"><b>£100,000</b> · free hours and Tax-Free Childcare lost</div></div>
+      <div class="trap"><div class="trap-name">Pension annual allowance taper</div><div class="trap-band"><b>£260,000+</b> · how much you can pay in shrinks</div></div>
+      <div class="trap"><div class="trap-name">Frozen thresholds</div><div class="trap-band">fiscal drag pulling more in every year to 2028</div></div>
+      <div class="trap"><div class="trap-name">Bonus and commission spikes</div><div class="trap-band">one payment can tip you over a cliff for the year</div></div>
+    </div>
+  </section>
+
+  <section class="section" id="updates">
+    <div class="capture">
+      <h3>Thresholds move. So do the traps.</h3>
+      <p>Tax years change, allowances get frozen, benefits get tweaked. Leave your email and I'll send the updated tools when the numbers shift. No spam, no sales pitch, just the new figures when they land.</p>
+      <!-- EMAIL PROVIDER SLOT: replace action with your form endpoint (Buttondown, MailerLite, ConvertKit, Formspree) -->
+      <form class="capture-form" action="REPLACE_WITH_PROVIDER_ENDPOINT" method="post">
+        <input type="email" name="email" placeholder="you@example.com" required aria-label="Email address">
+        <button type="submit">Keep me updated</button>
+      </form>
+      <div class="capture-note">One email per tax year, roughly. Unsubscribe anytime.</div>
+    </div>
+  </section>
+
+  <footer>
+    <div class="foot-disclaimer"><strong>Not financial advice.</strong> Not Rich Yet provides free educational calculators based on published HMRC rules for the 2026/27 tax year (England, Wales and Northern Ireland). Figures are estimates and may not reflect your circumstances. Always check gov.uk or speak to a qualified, FCA-regulated adviser before acting.</div>
+    Not Rich Yet · For High Earners, Not Rich Yet · <a href="privacy.html">Privacy &amp; cookies</a> · Last reviewed June 2026
+  </footer>
+
+</div>
+
+<script type="application/ld+json">
+{
+  "@context":"https://schema.org",
+  "@type":"WebSite",
+  "name":"Not Rich Yet",
+  "url":"https://notrichyet.co.uk/",
+  "description":"Free UK tax calculators for high earners: the 60% tax trap, the High Income Child Benefit Charge and the £100,000 childcare cliff."
+}
+</script>
+<script src="suggestions.js" defer></script>
+</body>
+</html>

@@ -1,0 +1,1904 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>HENRY Calculator — 2026/27</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Lora:wght@400;500&family=DM+Sans:opsz,wght@9..40,300;9..40,400;9..40,500&display=swap" rel="stylesheet">
+<style>
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+
+:root{
+  --cream:#F7F5F0;
+  --cream-dark:#EEEAE2;
+  --surface:#FFFFFF;
+  --border:#E2DDD5;
+  --border-light:#EDE9E2;
+  --text:#1A1814;
+  --muted:#7A7570;
+  --faint:#B0AAA4;
+  --amber:#B87514;
+  --amber-bg:#FEF8EE;
+  --amber-border:#F5D89A;
+  --red:#B03A2E;
+  --red-bg:#FEF0EE;
+  --red-border:#F5B4AD;
+  --green:#256B4A;
+  --green-bg:#EEF8F3;
+  --green-border:#9FD4BC;
+  --blue:#1E4D8C;
+  --blue-bg:#EEF3FB;
+  --blue-border:#A0BCE8;
+  --sidebar:296px;
+  --serif:'Lora',Georgia,serif;
+  --sans:'DM Sans',-apple-system,sans-serif;
+  --radius:10px;
+  --radius-lg:14px;
+}
+
+body{font-family:var(--sans);background:var(--cream);color:var(--text);min-height:100vh;font-size:15px;line-height:1.6;-webkit-font-smoothing:antialiased}
+
+/* LAYOUT */
+.shell{display:flex;min-height:100vh}
+
+aside{
+  width:var(--sidebar);min-width:var(--sidebar);
+  background:var(--surface);
+  border-right:1px solid var(--border);
+  display:flex;flex-direction:column;
+  position:sticky;top:0;height:100vh;overflow-y:auto;
+}
+
+.aside-head{
+  padding:28px 22px 18px;
+  border-bottom:1px solid var(--border);
+  flex-shrink:0;
+}
+
+.logo{
+  font-family:var(--serif);
+  font-size:21px;font-weight:500;
+  letter-spacing:-0.3px;color:var(--text);
+  margin-bottom:6px;
+}
+
+.badge-year{
+  display:inline-block;
+  font-size:10px;font-weight:500;
+  letter-spacing:0.07em;text-transform:uppercase;
+  color:var(--muted);background:var(--cream);
+  border:1px solid var(--border);
+  padding:2px 8px;border-radius:4px;
+}
+
+.aside-body{padding:18px 22px;flex:1}
+
+.sect-label{
+  font-size:10px;font-weight:500;
+  letter-spacing:0.09em;text-transform:uppercase;
+  color:var(--faint);
+  margin-top:18px;margin-bottom:10px;
+  padding-top:18px;border-top:1px solid var(--border-light);
+}
+.sect-label:first-child{margin-top:0;padding-top:0;border-top:none}
+
+.field{margin-bottom:11px}
+.field label{
+  display:block;font-size:12px;font-weight:500;
+  color:var(--muted);margin-bottom:4px;
+}
+.prefix-wrap{position:relative}
+.prefix-wrap::before{
+  content:'£';position:absolute;left:10px;top:50%;
+  transform:translateY(-50%);color:var(--muted);
+  font-size:13px;pointer-events:none;z-index:1;
+}
+.prefix-wrap input{padding-left:26px !important}
+
+input[type=number],select{
+  width:100%;
+  padding:8px 11px;
+  border:1px solid var(--border);border-radius:8px;
+  background:var(--cream);
+  font-family:var(--sans);font-size:14px;color:var(--text);
+  outline:none;transition:border-color .15s,background .15s;
+  -moz-appearance:textfield;
+  appearance:none;
+}
+input[type=number]:focus,select:focus{
+  border-color:var(--text);background:var(--surface);
+}
+input[type=number]::-webkit-outer-spin-button,
+input[type=number]::-webkit-inner-spin-button{-webkit-appearance:none}
+select{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8'%3E%3Cpath d='M1 1l5 5 5-5' stroke='%237A7570' stroke-width='1.5' fill='none' stroke-linecap='round'/%3E%3C/svg%3E");background-repeat:no-repeat;background-position:right 12px center;padding-right:30px;cursor:pointer}
+
+.aside-foot{
+  padding:14px 22px;flex-shrink:0;
+  border-top:1px solid var(--border);
+  font-size:11px;color:var(--faint);line-height:1.5;
+}
+
+/* MAIN */
+main{flex:1;display:flex;flex-direction:column;min-width:0;background:var(--cream)}
+
+.main-top{
+  padding:28px 36px 0;
+  background:var(--surface);
+  border-bottom:1px solid var(--border);
+}
+
+.hero-row{
+  display:flex;align-items:flex-start;
+  gap:24px;margin-bottom:22px;
+  flex-wrap:wrap;
+}
+
+.hero-block{display:flex;flex-direction:column;gap:3px}
+
+.hero-label{
+  font-size:11px;font-weight:500;
+  letter-spacing:0.07em;text-transform:uppercase;
+  color:var(--muted);
+}
+
+.hero-val{
+  font-family:var(--serif);
+  font-size:46px;font-weight:500;
+  letter-spacing:-1.5px;line-height:1;
+  color:var(--text);
+  transition:color .3s;
+}
+
+.hero-sub{font-size:12px;color:var(--muted);margin-top:2px}
+
+.hero-sep{width:1px;background:var(--border);height:56px;align-self:center}
+
+/* TABS */
+.tabs{display:flex;gap:0;overflow-x:auto}
+.tab-btn{
+  padding:13px 18px;
+  font-family:var(--sans);font-size:13px;font-weight:500;
+  color:var(--muted);background:none;border:none;
+  border-bottom:2px solid transparent;
+  cursor:pointer;transition:color .15s,border-color .15s;
+  white-space:nowrap;margin-bottom:-1px;
+}
+.tab-btn:hover{color:var(--text)}
+.tab-btn.active{color:var(--text);border-bottom-color:var(--text)}
+
+/* CONTENT */
+.tab-pane{display:none;padding:28px 36px;flex:1}
+.tab-pane.active{display:block}
+
+/* METRIC GRID */
+.metrics{
+  display:grid;
+  grid-template-columns:repeat(auto-fit,minmax(160px,1fr));
+  gap:10px;margin-bottom:14px;
+}
+.metric{
+  background:var(--surface);border:1px solid var(--border);
+  border-radius:var(--radius);padding:14px 16px;
+}
+.metric-lbl{font-size:11px;font-weight:500;color:var(--muted);margin-bottom:5px;letter-spacing:.02em}
+.metric-num{
+  font-family:var(--serif);font-size:24px;font-weight:500;
+  letter-spacing:-.5px;line-height:1;color:var(--text);
+}
+.metric-sub{font-size:11px;color:var(--faint);margin-top:4px}
+
+/* CARD */
+.card{
+  background:var(--surface);border:1px solid var(--border);
+  border-radius:var(--radius-lg);padding:20px 22px;
+  margin-bottom:12px;
+}
+.card-head{
+  font-size:10px;font-weight:500;letter-spacing:.07em;
+  text-transform:uppercase;color:var(--faint);
+  margin-bottom:14px;
+}
+
+/* ALERTS */
+.alert{
+  display:flex;gap:12px;
+  padding:14px 16px;border-radius:var(--radius);
+  margin-bottom:12px;align-items:flex-start;
+}
+.alert.amber{background:var(--amber-bg);border:1px solid var(--amber-border)}
+.alert.red{background:var(--red-bg);border:1px solid var(--red-border)}
+.alert.green{background:var(--green-bg);border:1px solid var(--green-border)}
+.alert.blue{background:var(--blue-bg);border:1px solid var(--blue-border)}
+
+.alert-ico{font-size:16px;line-height:1.5;flex-shrink:0;width:20px;text-align:center}
+.alert-body{flex:1}
+.alert-title{font-size:14px;font-weight:500;margin-bottom:2px}
+.alert.amber .alert-title{color:var(--amber)}
+.alert.red .alert-title{color:var(--red)}
+.alert.green .alert-title{color:var(--green)}
+.alert.blue .alert-title{color:var(--blue)}
+.alert-desc{font-size:13px;color:var(--muted);line-height:1.55}
+
+/* THRESHOLD BAR */
+.tbar-outer{
+  height:7px;background:var(--cream-dark);
+  border-radius:4px;position:relative;overflow:visible;
+}
+.tbar-fill{
+  height:100%;border-radius:4px;
+  transition:width .5s cubic-bezier(.4,0,.2,1),background .4s;
+}
+.tbar-fill.ok{background:var(--green)}
+.tbar-fill.warn{background:var(--amber)}
+.tbar-fill.danger{background:var(--red)}
+
+.tbar-marks{position:relative;height:28px;margin-top:6px}
+.tbar-mark{
+  position:absolute;transform:translateX(-50%);
+  font-size:10px;color:var(--faint);text-align:center;
+  white-space:nowrap;
+}
+.tbar-mark::before{
+  content:'';display:block;width:1px;height:6px;
+  background:var(--border);margin:0 auto 3px;
+}
+
+/* TABLE */
+.dt{width:100%;border-collapse:collapse;font-size:13px}
+.dt th{
+  text-align:left;
+  font-size:10px;font-weight:500;letter-spacing:.06em;
+  text-transform:uppercase;color:var(--faint);
+  padding:0 10px 10px;border-bottom:1px solid var(--border);
+}
+.dt th:not(:first-child){text-align:right}
+.dt td{
+  padding:10px;border-bottom:1px solid var(--border-light);
+  color:var(--text);vertical-align:middle;
+}
+.dt tr:last-child td{border-bottom:none}
+.dt td.r{text-align:right}
+.dt td.mu{color:var(--muted);font-size:13px}
+.dt td.sf{font-family:var(--serif);font-weight:500}
+.dt td.pos{color:var(--green);font-weight:500}
+.dt td.neg{color:var(--red);font-weight:500}
+.dt td.tot{font-weight:500;font-size:14px}
+
+/* BADGE */
+.chip{
+  display:inline-block;padding:2px 9px;border-radius:4px;
+  font-size:11px;font-weight:500;
+}
+.chip.green{background:var(--green-bg);color:var(--green);border:1px solid var(--green-border)}
+.chip.red{background:var(--red-bg);color:var(--red);border:1px solid var(--red-border)}
+.chip.amber{background:var(--amber-bg);color:var(--amber);border:1px solid var(--amber-border)}
+
+/* COMPARISON */
+.compare{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:14px 0}
+.cmp{background:var(--surface);border:1px solid var(--border);border-radius:var(--radius-lg);padding:20px}
+.cmp.winner{background:var(--green-bg);border-color:var(--green-border)}
+.cmp-lbl{
+  font-size:10px;font-weight:500;letter-spacing:.07em;
+  text-transform:uppercase;color:var(--muted);margin-bottom:12px;
+}
+.cmp.winner .cmp-lbl{color:var(--green)}
+.cmp-big{font-family:var(--serif);font-size:30px;font-weight:500;letter-spacing:-.5px;line-height:1;margin-bottom:14px}
+.cmp-row{display:flex;justify-content:space-between;font-size:13px;margin-bottom:6px;color:var(--muted)}
+.cmp-sep{border:none;border-top:1px solid var(--border);margin:10px 0}
+.cmp.winner .cmp-sep{border-color:var(--green-border)}
+.cmp-total{display:flex;justify-content:space-between;font-size:15px;font-weight:500}
+
+/* CANVAS wrapper */
+.chart-wrap{position:relative;margin:8px 0;width:100%}
+.chart-wrap canvas{width:100% !important;display:block}
+
+/* ZONE GRID */
+.zones{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:10px;margin-top:12px}
+.zone-card{background:var(--surface);border:1px solid var(--border);border-radius:var(--radius);padding:12px 14px}
+.zone-band{font-size:11px;color:var(--muted);margin-bottom:4px}
+.zone-rate{font-family:var(--serif);font-size:22px;font-weight:500;letter-spacing:-.5px}
+.zone-desc{font-size:11px;color:var(--faint);margin-top:3px}
+.zone-card.trap{background:var(--red-bg);border-color:var(--red-border)}
+.zone-card.trap .zone-rate{color:var(--red)}
+.zone-card.trap .zone-band,.zone-card.trap .zone-desc{color:var(--red)}
+.pane-intro{font-size:13px;color:var(--muted);margin-bottom:20px;line-height:1.65;max-width:720px}
+.pane-inputs{background:var(--surface);border:1px solid var(--border);border-radius:var(--radius-lg);padding:18px 20px;margin-bottom:12px}
+
+/* RESPONSIVE */
+@media(max-width:760px){
+  .shell{flex-direction:column}
+  aside{width:100%;min-width:unset;height:auto;position:static;border-right:none;border-bottom:1px solid var(--border)}
+  .aside-body{display:grid;grid-template-columns:1fr 1fr;gap:0 20px}
+  .sect-label{margin-top:12px;padding-top:12px}
+  .main-top,.tab-pane{padding:20px 18px 0}
+  .tab-pane{padding:20px 18px}
+  .tabs{padding:0 18px}
+  .hero-val{font-size:34px}
+  .compare{grid-template-columns:1fr}
+  .hero-sep{display:none}
+}
+.privacy-bar{margin:14px 22px 0;padding:9px 12px;background:#EEEAE2;border:1px solid #E2DDD5;border-radius:8px;font-size:11.5px;color:#7A7570;line-height:1.5}
+
+/* VARIABLE INCOME MODE */
+.var-toggle-row{display:flex;align-items:center;justify-content:space-between;margin-bottom:10px}
+.var-toggle-row .sect-label{margin:0;padding:0;border:0}
+.tog-wrap{position:relative;width:36px;height:20px;cursor:pointer;flex-shrink:0}
+.tog-wrap input{opacity:0;position:absolute;width:0;height:0}
+.tog-slider{position:absolute;inset:0;background:var(--border);border-radius:10px;transition:.2s}
+.tog-slider::before{content:'';position:absolute;width:16px;height:16px;left:2px;top:2px;background:#fff;border-radius:50%;transition:.2s;box-shadow:0 1px 3px rgba(0,0,0,.15)}
+.tog-wrap input:checked ~ .tog-slider{background:var(--text)}
+.tog-wrap input:checked ~ .tog-slider::before{transform:translateX(16px)}
+.var-mode-badge{font-size:10px;color:var(--amber);font-weight:500;letter-spacing:.04em;text-transform:uppercase;margin-bottom:10px;display:none}
+.cm-table{width:100%;border-collapse:collapse;margin-bottom:10px;font-size:12px}
+.cm-table th{text-align:left;font-size:10px;font-weight:500;letter-spacing:.06em;text-transform:uppercase;color:var(--faint);padding:0 4px 7px}
+.cm-table td{padding:3px 4px;border-bottom:1px solid var(--border-light)}
+.cm-table tr:last-child td{border-bottom:none}
+.cm-table input[type=number]{width:100%;padding:5px 5px 5px 20px;font-size:12px;border:1px solid var(--border);border-radius:6px;background:var(--cream);color:var(--text);-moz-appearance:textfield}
+.cm-table input[type=number]:focus{border-color:var(--text);background:var(--surface);outline:none}
+.cm-table input::-webkit-outer-spin-button,.cm-table input::-webkit-inner-spin-button{-webkit-appearance:none}
+.cm-table select{width:100%;padding:5px 6px;font-size:11px;border:1px solid var(--border);border-radius:6px;background:var(--cream);color:var(--muted);cursor:pointer;outline:none}
+.cm-table .actual-row td{background:rgba(37,107,74,.03)}
+.var-totals{background:var(--cream-dark);border:1px solid var(--border);border-radius:8px;padding:10px 12px;margin-bottom:4px}
+.var-total-row{display:flex;justify-content:space-between;font-size:12px;color:var(--muted);margin-bottom:4px}
+.var-total-row:last-child{margin-bottom:0}
+.var-total-big{font-size:13px;font-weight:500;color:var(--text);padding-top:6px;border-top:1px solid var(--border);margin-top:4px}
+.var-banner{background:var(--blue-bg);border:1px solid var(--blue-border);border-radius:var(--radius-lg);padding:14px 18px;margin-bottom:12px;font-size:13px;color:var(--muted)}
+.var-banner strong{color:var(--text)}
+.scenario-chips{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}
+</style>
+</head>
+<body>
+
+<div class="shell">
+
+<!-- ══════════ SIDEBAR ══════════ -->
+<aside>
+  <div class="aside-head">
+    <div class="logo">HENRY Calculator</div>
+    <span class="badge-year">Tax year 2026/27</span>
+  </div>
+
+  <div class="privacy-bar">All calculations run entirely in your browser. No data is sent to any server, stored, or shared — ever.</div>
+  <div class="aside-body">
+
+    <div class="sect-label">Personal</div>
+
+    <div class="field">
+      <label>Your age</label>
+      <input type="number" id="i_age" value="35" min="18" max="75" placeholder="35">
+    </div>
+    <div class="field">
+      <label>Target retirement age</label>
+      <input type="number" id="i_retage" value="60" min="57" max="80" placeholder="60">
+    </div>
+    <div class="field">
+      <label>Student loan</label>
+      <select id="i_loan">
+        <option value="none">None</option>
+        <option value="plan1">Plan 1</option>
+        <option value="plan2" selected>Plan 2</option>
+        <option value="plan4">Plan 4</option>
+        <option value="postgrad">Postgrad only</option>
+        <option value="plan2pg">Plan 2 + Postgrad</option>
+        <option value="plan1pg">Plan 1 + Postgrad</option>
+      </select>
+    </div>
+    <div class="field">
+      <label>Partner's ANI <span class="lbl-period">annual</span></label>
+      <div class="prefix-wrap"><input type="number" id="i_partner" value="0" placeholder="0" min="0"></div>
+    </div>
+
+    <div class="var-toggle-row">
+      <div class="sect-label">Income</div>
+      <div style="display:flex;align-items:center;gap:7px">
+        <span style="font-size:11px;color:var(--faint)">+ commission?</span>
+        <label class="tog-wrap" title="Switch to variable income mode">
+        <input type="checkbox" id="var_toggle" onchange="toggleVarMode()">
+        <span class="tog-slider"></span>
+        </label>
+      </div>
+    </div>
+    <div class="var-mode-badge" id="var_badge">Variable income mode</div>
+
+    <div id="salary-field">
+      <div class="field">
+        <label>Gross salary <span class="lbl-period">annual</span></label>
+        <div class="prefix-wrap"><input type="number" id="i_salary" value="100000" placeholder="0" min="0"></div>
+      </div>
+    </div>
+
+    <div id="var-income-section" style="display:none">
+      <div class="field">
+        <label>Base salary <span class="lbl-period">annual</span></label>
+        <div class="prefix-wrap"><input type="number" id="i_base" value="0" placeholder="0" min="0" oninput="updateVarTotals()"></div>
+      </div>
+      <div class="field">
+        <label>Car allowance <span class="lbl-period">monthly</span></label>
+        <div class="prefix-wrap"><input type="number" id="i_car" value="0" placeholder="0" min="0" oninput="updateVarTotals()"></div>
+        <div class="field-hint" id="hint_car"></div>
+      </div>
+      <div class="sect-label" style="margin-top:16px;padding-top:16px;border-top:1px solid var(--border-light)">Commission — 2026/27</div>
+      <div style="display:flex;align-items:center;gap:8px;margin-bottom:10px">
+        <div style="font-size:11px;color:var(--muted);white-space:nowrap">Variance estimate</div>
+        <input type="number" id="var_variance" value="20" min="5" max="50" style="width:56px;padding:4px 8px;font-size:12px;border:1px solid var(--border);border-radius:6px;background:var(--cream);color:var(--text);text-align:center" oninput="updateVarTotals()">
+        <div style="font-size:11px;color:var(--muted)">% for range</div>
+      </div>
+      <div id="commission-table"></div>
+      <div class="var-totals" id="var-totals" style="display:none"></div>
+    </div>
+    <div class="field">
+      <label>Expected bonus <span class="lbl-period">annual</span></label>
+      <div class="prefix-wrap"><input type="number" id="i_bonus" value="0" placeholder="0" min="0"></div>
+    </div>
+    <div class="field">
+      <label>Rental income <span class="lbl-period">annual</span></label>
+      <div class="prefix-wrap"><input type="number" id="i_rental" value="0" placeholder="0" min="0"></div>
+    </div>
+    <div class="field">
+      <label>Dividend income <span class="lbl-period">annual</span></label>
+      <div class="prefix-wrap"><input type="number" id="i_divs" value="0" placeholder="0" min="0"></div>
+    </div>
+    <div class="field">
+      <label>Company car / BIK <span class="lbl-period">annual P11D value</span></label>
+      <div class="prefix-wrap"><input type="number" id="i_bik" value="0" placeholder="0" min="0"></div>
+    </div>
+
+    <div class="sect-label">Pension contributions</div>
+
+    <div class="field">
+      <label>Salary sacrifice <span class="lbl-period">annual total</span></label>
+      <div class="prefix-wrap"><input type="number" id="i_sacrifice" value="0" placeholder="0" min="0"></div>
+      <div class="field-hint" id="hint_sac"></div>
+      <div class="field-explain">Deducted before tax by your employer. Saves income tax <em>and</em> NI. Reduces ANI directly.</div>
+    </div>
+    <div class="field">
+      <label>Personal SIPP — net you pay <span class="lbl-period">annual total</span></label>
+      <div class="prefix-wrap"><input type="number" id="i_sipp" value="0" placeholder="0" min="0"></div>
+      <div class="field-hint" id="hint_sipp"></div>
+      <div class="field-explain">You pay net from your bank — HMRC adds 25% basic rate relief automatically. Enter what you actually pay; we gross it up.</div>
+    </div>
+
+    <div class="field">
+      <label>Employer pension contributions <span class="lbl-period">annual total</span></label>
+      <div class="prefix-wrap"><input type="number" id="i_emp" value="0" placeholder="0" min="0"></div>
+      <div class="field-hint" id="hint_emp"></div>
+    </div>
+
+    <div class="sect-label">Children &amp; childcare</div>
+
+    <div class="field">
+      <label>Number of children</label>
+      <select id="i_children">
+        <option value="0">None</option>
+        <option value="1">1 child</option>
+        <option value="2">2 children</option>
+        <option value="3">3 children</option>
+        <option value="4">4+ children</option>
+      </select>
+    </div>
+    <div class="field">
+      <label>Using childcare benefits?</label>
+      <select id="i_childcare">
+        <option value="no">No</option>
+        <option value="yes">Yes (30hrs / TFC)</option>
+      </select>
+    </div>
+
+  </div>
+
+  <div class="aside-foot">
+    Not financial advice. Verify all thresholds after each Budget.<br>
+    Rates and thresholds: last checked May 2026.
+  </div>
+</aside>
+
+<!-- ══════════ MAIN ══════════ -->
+<main>
+  <div class="main-top">
+    <div class="hero-row">
+      <div class="hero-block">
+        <span class="hero-label" title="Gross income minus pension contributions and Gift Aid. HMRC uses this to determine which thresholds apply to you.">Adjusted net income ⓘ</span>
+        <span class="hero-val" id="h_ani">£100,000</span>
+        <span class="hero-sub" id="h_ani_sub">After pension deductions</span>
+      </div>
+      <div class="hero-sep"></div>
+      <div class="hero-block">
+        <span class="hero-label">Marginal rate (IT&nbsp;+&nbsp;NI)</span>
+        <span class="hero-val" id="h_rate">52%</span>
+        <span class="hero-sub" id="h_rate_sub">Higher rate band</span>
+      </div>
+      <div class="hero-sep"></div>
+      <div class="hero-block">
+        <span class="hero-label">Personal allowance</span>
+        <span class="hero-val" id="h_pa">£12,570</span>
+        <span class="hero-sub" id="h_pa_sub">Full allowance</span>
+      </div>
+    </div>
+
+    <nav class="tabs">
+      <button class="tab-btn active" onclick="go('overview')">ANI Overview</button>
+      <button class="tab-btn" onclick="go('chart')">Marginal Rate</button>
+      <button class="tab-btn" onclick="go('hicbc')">Child Benefit</button>
+      <button class="tab-btn" onclick="go('childcare')">Childcare</button>
+      <button class="tab-btn" onclick="go('bonus')">Bonus / Commission</button>
+      <button class="tab-btn" onclick="go('carry')">Carry Forward</button>
+      <button class="tab-btn" onclick="go('taper')">AA Taper</button>
+      <button class="tab-btn" onclick="go('isa')">ISA vs Pension</button>
+      <button class="tab-btn" onclick="go('toolkit')">ANI Toolkit</button>
+      <button class="tab-btn" onclick="go('sa')">Self Assessment</button>
+    </nav>
+  </div>
+
+  <!-- TAB: OVERVIEW -->
+  <div id="pane-overview" class="tab-pane active">
+    <div id="var-income-card"></div>
+    <p class="pane-intro"><strong>Adjusted Net Income (ANI)</strong> is your gross income minus pension contributions and Gift Aid donations. It is the single number HMRC uses to determine which tax thresholds apply to you — personal allowance, child benefit, childcare, and more. It is not the same as your taxable income or your take-home pay.</p>
+    <div id="ov-alerts"></div>
+    <div class="metrics" id="ov-metrics"></div>
+    <div class="card">
+      <div class="card-head">Income threshold position</div>
+      <div class="tbar-outer"><div class="tbar-fill" id="tbar"></div></div>
+      <div class="tbar-marks" id="tbar-marks"></div>
+    </div>
+    <div class="card">
+      <div class="card-head">ANI breakdown</div>
+      <table class="dt" id="ov-breakdown"></table>
+    </div>
+    <div id="ov-impact"></div>
+  </div>
+
+  <!-- TAB: HICBC -->
+  <div id="pane-hicbc" class="tab-pane">
+    <div id="cb-alerts"></div>
+    <div class="metrics" id="cb-metrics"></div>
+    <div class="card" id="cb-card"></div>
+  </div>
+
+  <!-- TAB: CHILDCARE -->
+  <div id="pane-childcare" class="tab-pane">
+    <div id="cc-alerts"></div>
+    <div class="metrics" id="cc-metrics"></div>
+    <div class="card" id="cc-card"></div>
+  </div>
+
+  <!-- TAB: BONUS / COMMISSION -->
+  <div id="pane-bonus" class="tab-pane">
+    <p class="pane-intro">Works for any one-off payment — end-of-year bonus, monthly commission, or spot award. The question is always the same: take it as cash (and lose a large slice to tax), or sacrifice it to pension (and keep every penny growing tax-free).</p>
+    <div class="card" style="margin-bottom:12px" id="bn-eval-card">
+      <div class="card-head">Payment to evaluate</div>
+      <div style="display:grid;grid-template-columns:1fr 1fr;gap:14px;align-items:end">
+        <div class="field" style="margin-bottom:0">
+          <label id="bn-eval-label">Bonus / commission amount <span class="lbl-period">one-off payment</span></label>
+          <div class="prefix-wrap"><input type="number" id="bn_eval" value="0" placeholder="0" min="0" oninput="renderBonus(inp())"></div>
+        </div>
+        <div style="font-size:12px;color:var(--muted);padding-bottom:2px" id="bn-eval-note">
+          Enter any single payment to model. This does not affect your ANI calculation — it is for comparison only.
+        </div>
+      </div>
+    </div>
+    <div id="bn-alerts"></div>
+    <div class="compare" id="bn-compare"></div>
+    <div class="card" id="bn-card"></div>
+  </div>
+
+  <!-- TAB: CHART -->
+  <div id="pane-chart" class="tab-pane">
+    <p style="font-size:13px;color:var(--muted);margin-bottom:16px">The rate of income tax + NI on each additional £1 earned. Student loan repayments are not shown — if applicable, add ~9% to your band. The personal allowance taper creates the notorious trap between £100k–£125k — where your effective marginal rate exceeds that of the additional rate band above it.</p>
+    <div class="card" style="padding:24px 20px">
+      <div class="chart-wrap"><canvas id="margChart" height="300"></canvas></div>
+    </div>
+    <div class="zones" id="rate-zones"></div>
+  </div>
+
+  <!-- TAB: CARRY FORWARD -->
+  <div id="pane-carry" class="tab-pane">
+    <p class="pane-intro">You can carry forward up to 3 years of unused pension annual allowance — potentially letting you contribute far more than the standard £60,000 this year. This is especially powerful if you have recently moved into higher earnings and have years of low contributions behind you. Rules: you must exhaust this year's £60,000 first, you must have been an active pension scheme member in each carry-forward year, and your total contributions cannot exceed your earnings for the year.</p>
+    <div class="card">
+      <div class="card-head">Prior year pension contributions</div>
+      <table class="dt" style="margin-bottom:4px">
+        <thead><tr><th>Tax year</th><th>Annual allowance</th><th style="text-align:right">Total contributions (you + employer)</th><th style="text-align:right">Unused AA</th><th style="text-align:center">Member?</th></tr></thead>
+        <tbody>
+          <tr>
+            <td class="mu">2023/24</td>
+            <td>£60,000</td>
+            <td style="text-align:right"><div class="prefix-wrap" style="max-width:160px;margin-left:auto"><input type="number" id="cf1" value="0" placeholder="0" min="0" oninput="renderCarry()"></div></td>
+            <td class="sf r" id="cf1u">£60,000</td>
+            <td style="text-align:center"><input type="checkbox" id="cfm1" checked onchange="renderCarry()" style="width:16px;height:16px;cursor:pointer"></td>
+          </tr>
+          <tr>
+            <td class="mu">2024/25</td>
+            <td>£60,000</td>
+            <td style="text-align:right"><div class="prefix-wrap" style="max-width:160px;margin-left:auto"><input type="number" id="cf2" value="0" placeholder="0" min="0" oninput="renderCarry()"></div></td>
+            <td class="sf r" id="cf2u">£60,000</td>
+            <td style="text-align:center"><input type="checkbox" id="cfm2" checked onchange="renderCarry()" style="width:16px;height:16px;cursor:pointer"></td>
+          </tr>
+          <tr>
+            <td class="mu">2025/26</td>
+            <td>£60,000</td>
+            <td style="text-align:right"><div class="prefix-wrap" style="max-width:160px;margin-left:auto"><input type="number" id="cf3" value="0" placeholder="0" min="0" oninput="renderCarry()"></div></td>
+            <td class="sf r" id="cf3u">£60,000</td>
+            <td style="text-align:center"><input type="checkbox" id="cfm3" checked onchange="renderCarry()" style="width:16px;height:16px;cursor:pointer"></td>
+          </tr>
+        </tbody>
+      </table>
+      <p style="font-size:11px;color:var(--faint);margin-top:8px">Include all pension contributions: salary sacrifice + SIPP + employer contributions. Must have been an active scheme member to carry forward from that year.</p>
+    </div>
+    <div id="cf-results"></div>
+  </div>
+
+  <!-- TAB: TAPER -->
+  <div id="pane-taper" class="tab-pane">
+    <p class="pane-intro">Most people assume the pension annual allowance is always £60,000. It is not — if your adjusted income (salary + bonus + all pension contributions including employer's) exceeds £260,000, HMRC reduces your allowance by £1 for every £2 above that line, down to a floor of £10,000. Contributing above your tapered allowance triggers a tax charge at your marginal rate. Check your position below before making any large pension contributions.</p>
+    <div class="card" style="margin-bottom:12px">
+      <div class="card-head">Adjusted income calculation</div>
+      <p style="font-size:13px;color:var(--muted);margin-bottom:14px">The taper uses <em>adjusted income</em> (your income including employer pension contributions) — not ANI. Enter your employer's total pension contributions below.</p>
+      <div class="field" style="max-width:280px">
+        <label>Employer pension contributions (annual)</label>
+        <div class="prefix-wrap"><input type="number" id="tap_emp" value="0" placeholder="0" min="0" oninput="renderTaper()"></div>
+      </div>
+    </div>
+    <div id="tap-results"></div>
+  </div>
+
+  <!-- TAB: TOOLKIT -->
+  <div id="pane-toolkit" class="tab-pane">
+    <p class="pane-intro">Pension is the most powerful ANI lever — but not the only one. Every reduction below reduces your adjusted net income £-for-£, just like pension contributions. Stack them to hit a target threshold.</p>
+    <div class="card" style="margin-bottom:12px">
+      <div class="card-head">Additional ANI reduction levers</div>
+      <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:14px">
+        <div>
+          <div style="font-size:12px;font-weight:500;color:var(--muted);margin-bottom:8px">Gift Aid</div>
+          <div class="field"><label>Annual donations (what you pay)</label><div class="prefix-wrap"><input type="number" id="tk_gift" value="0" placeholder="0" min="0" oninput="renderToolkit()"></div></div>
+          <div style="font-size:11px;color:var(--faint)">HMRC grosses up your donation by 25% — and you reduce ANI by the gross amount.</div>
+        </div>
+        <div>
+          <div style="font-size:12px;font-weight:500;color:var(--muted);margin-bottom:8px">EV salary sacrifice</div>
+          <div class="field"><label>Monthly gross sacrifice</label><div class="prefix-wrap"><input type="number" id="tk_ev_sac" value="0" placeholder="0" min="0" oninput="renderToolkit()"></div></div>
+          <div class="field"><label>Car P11D value</label><div class="prefix-wrap"><input type="number" id="tk_ev_p11d" value="0" placeholder="0" min="0" oninput="renderToolkit()"></div></div>
+          <div style="font-size:11px;color:var(--faint)">2% BIK adds back to ANI. Net reduction = (sacrifice × 12) − (P11D × 2%).</div>
+        </div>
+        <div>
+          <div style="font-size:12px;font-weight:500;color:var(--muted);margin-bottom:8px">Cycle to Work</div>
+          <div class="field"><label>Annual scheme value</label><div class="prefix-wrap"><input type="number" id="tk_cycle" value="0" placeholder="0" min="0" oninput="renderToolkit()"></div></div>
+          <div style="font-size:11px;color:var(--faint)">Capped at £5,000 (enhanced scheme). Reduces salary and ANI.</div>
+        </div>
+      </div>
+    </div>
+    <div id="tk-results"></div>
+  </div>
+
+  <!-- TAB: ISA VS PENSION -->
+  <div id="pane-isa" class="tab-pane">
+    <p class="pane-intro">Pension and ISA are both tax-efficient — but in opposite ways. Pension: HMRC tops up every contribution (basic rate taxpayer puts in £800, £1,000 enters the pension). Higher rate taxpayers get even more. ISA: no upfront boost, but everything inside grows and withdraws completely tax-free, with no lock-in. The right answer depends on your marginal rate now versus what you expect in retirement — and how much you value accessibility.</p>
+    <div class="card" style="margin-bottom:12px">
+      <div class="card-head">Comparison inputs</div>
+      <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:14px">
+        <div class="field"><label>Annual gross income to compare</label><div class="prefix-wrap"><input type="number" id="isa_amt" value="10000" placeholder="0" min="0" oninput="renderISA()"></div></div>
+        <div style="font-size:12px;color:var(--muted);padding:8px 0 4px;grid-column:1/-1">Age and retirement age from sidebar. Comparison uses your current marginal rate — update sidebar inputs to change it.</div>
+        <div class="field"><label>Tax rate in retirement</label>
+          <select id="isa_rrate" onchange="renderISA()">
+            <option value="0">0% (no income)</option>
+            <option value="0.20" selected>20% (basic rate)</option>
+            <option value="0.40">40% (higher rate)</option>
+          </select>
+        </div>
+        <div class="field"><label>Annual growth rate</label>
+          <select id="isa_growth" onchange="renderISA()">
+            <option value="0.05">5% (conservative)</option>
+            <option value="0.07" selected>7% (moderate)</option>
+            <option value="0.10">10% (optimistic)</option>
+          </select>
+        </div>
+      </div>
+    </div>
+    <div id="isa-results"></div>
+  </div>
+
+  <!-- TAB: SELF ASSESSMENT -->
+  <div id="pane-sa" class="tab-pane">
+    <p class="pane-intro">HMRC doesn't always tell you that you need to file a Self Assessment tax return — but the penalties for missing the deadline are real (£100 immediately, rising to £900+ after 12 months). Answer the questions below to check your position.</p>
+    <div class="card" style="margin-bottom:12px">
+      <div class="card-head">Additional checks</div>
+      <div style="display:grid;gap:12px">
+        <label style="display:flex;align-items:flex-start;gap:12px;cursor:pointer;font-size:14px">
+          <input type="checkbox" id="sa_selfempl" onchange="renderSA()" style="width:16px;height:16px;margin-top:2px;cursor:pointer;flex-shrink:0">
+          <span>I have self-employment income over £1,000</span>
+        </label>
+        <label style="display:flex;align-items:flex-start;gap:12px;cursor:pointer;font-size:14px">
+          <input type="checkbox" id="sa_foreign" onchange="renderSA()" style="width:16px;height:16px;margin-top:2px;cursor:pointer;flex-shrink:0">
+          <span>I have foreign income (overseas salary, rental, investments)</span>
+        </label>
+        <label style="display:flex;align-items:flex-start;gap:12px;cursor:pointer;font-size:14px">
+          <input type="checkbox" id="sa_cgt" onchange="renderSA()" style="width:16px;height:16px;margin-top:2px;cursor:pointer;flex-shrink:0">
+          <span>I sold assets with capital gains over £3,000 this year (shares, property, crypto)</span>
+        </label>
+        <label style="display:flex;align-items:flex-start;gap:12px;cursor:pointer;font-size:14px">
+          <input type="checkbox" id="sa_cb" onchange="renderSA()" style="width:16px;height:16px;margin-top:2px;cursor:pointer;flex-shrink:0">
+          <span>My household received Child Benefit</span>
+        </label>
+        <label style="display:flex;align-items:flex-start;gap:12px;cursor:pointer;font-size:14px">
+          <input type="checkbox" id="sa_untaxed" onchange="renderSA()" style="width:16px;height:16px;margin-top:2px;cursor:pointer;flex-shrink:0">
+          <span>I have untaxed income over £2,500 (not already covered above)</span>
+        </label>
+      </div>
+    </div>
+    <div id="sa-results"></div>
+  </div>
+
+</main>
+
+</div>
+
+<script>
+// ═══════════════════════════════════════════════════════════════
+// TAX CONSTANTS — UPDATE ANNUALLY AFTER EACH BUDGET
+// Source: HMRC / gov.uk | Last verified: May 2026 (2026/27 year)
+// ═══════════════════════════════════════════════════════════════
+const T = {
+  pa:           12570,    // personal allowance
+  basic_top:    50270,    // basic rate ceiling
+  higher_top:   125140,   // higher rate ceiling / PA fully gone
+  rate_basic:   0.20,
+  rate_higher:  0.40,
+  rate_add:     0.45,
+  ni_pt:        12570,    // NI primary threshold
+  ni_uel:       50270,    // NI upper earnings limit
+  ni_basic:     0.08,     // employee NI below UEL
+  ni_higher:    0.02,     // employee NI above UEL
+  pa_taper:     100000,   // PA taper start
+  pa_gone:      125140,   // PA fully gone
+  hicbc_start:  60000,    // child benefit charge starts
+  hicbc_end:    80000,    // child benefit fully clawed back
+  cc_threshold: 100000,   // childcare benefits threshold (each parent)
+  cb_eldest:    1331.20,  // £25.60/week × 52 — verify April 2025
+  cb_add:       881.40,   // £16.95/week × 52 — verify April 2025
+  tfc_bonus:    2000,     // tax-free childcare govt bonus per child/year
+  hrs30_val:    6000,     // 30hr childcare approx annual value — varies
+  pension_aa:   60000,   // annual allowance 2026/27 — verify post-Budget
+  pension_aa_floor: 10000, // taper floor
+  pension_access: 57,    // minimum pension access age (from 2028)
+  sl_plan1: 24990,       // Plan 1 repayment threshold — verify annually
+  sl_plan2: 27295,       // Plan 2 repayment threshold
+  sl_plan4: 31395,       // Plan 4 repayment threshold (Scotland)
+  sl_pg:    21000,       // Postgrad loan threshold
+  sl_rate:  0.09,        // Plan 1/2/4 repayment rate
+  sl_pg_rate: 0.06,      // Postgrad repayment rate
+  aa_adj_threshold: 260000, // adjusted income above which taper starts
+  aa_thresh_income: 200000, // threshold income (below = no taper regardless)
+  cf_aa_y1: 60000,  // 2023/24 AA
+  cf_aa_y2: 60000,  // 2024/25 AA
+  cf_aa_y3: 60000,  // 2025/26 AA
+  isa_annual: 20000, // ISA annual allowance
+  div_allowance: 500, // dividend allowance 2026/27 — verify
+  cgt_exempt: 3000,  // CGT annual exempt amount — verify
+};
+// ═══════════════════════════════════════════════════════════════
+
+const $ = id => document.getElementById(id);
+
+
+// ─── VARIABLE INCOME MODE ─────────────────────────────────────
+function getTaxMonths() {
+  const now = new Date();
+  const tyStart = now.getMonth() >= 3 ? now.getFullYear() : now.getFullYear() - 1;
+  const months = [];
+  for (let i = 0; i < 12; i++) {
+    const d = new Date(tyStart, 3 + i, 1);
+    const past = d < new Date(now.getFullYear(), now.getMonth(), 1);
+    const lbl = d.toLocaleDateString('en-GB', {month:'short', year:'numeric'});
+    months.push({lbl, past, i});
+  }
+  return months;
+}
+
+function buildCommissionTable() {
+  const months = getTaxMonths();
+  let html = '<table class="cm-table"><thead><tr><th>Month</th><th style="text-align:right">Amount</th><th>Status</th></tr></thead><tbody>';
+  months.forEach(m => {
+    html += `<tr class="${m.past?'actual-row':''}">
+      <td class="mu" style="white-space:nowrap">${m.lbl}</td>
+      <td><div class="prefix-wrap"><input type="number" id="cm_${m.i}" value="0" placeholder="0" min="0" oninput="updateVarTotals()"></div></td>
+      <td><select id="cms_${m.i}" onchange="updateVarTotals()">
+        <option value="actual"${m.past?' selected':''}>Actual</option>
+        <option value="expected"${!m.past?' selected':''}>Expected</option>
+      </select></td>
+    </tr>`;
+  });
+  html += '</tbody></table>';
+  $('commission-table').innerHTML = html;
+}
+
+function getVarIncome() {
+  const base   = +($('i_base').value)||0;
+  const car    = +($('i_car').value)||0;
+  const carAnn = car * 12;
+  let actual = 0, expected = 0;
+  for (let i = 0; i < 12; i++) {
+    const el = $('cm_'+i);
+    if (!el) continue;
+    const v = +el.value||0;
+    if ($('cms_'+i)?.value === 'actual') actual += v;
+    else expected += v;
+  }
+  const total = base + carAnn + actual + expected;
+  const variance = (+($('var_variance')?.value)||20) / 100;
+  const low   = base + carAnn + actual + expected * (1 - variance);
+  const high  = base + carAnn + actual + expected * (1 + variance);
+  return {base, carAnn, actual, expected, total, low, high};
+}
+
+function updateVarTotals() {
+  const vi = getVarIncome();
+  if ($('hint_car') && vi.carAnn > 0)
+    $('hint_car').textContent = '= ' + fmt(vi.carAnn) + ' / year';
+
+  const tot = $('var-totals');
+  if (tot) {
+    tot.style.display = 'block';
+    tot.innerHTML = `
+      <div class="var-total-row"><span>Base salary</span><span>${fmt(vi.base)}</span></div>
+      ${vi.carAnn>0?`<div class="var-total-row"><span>Car allowance</span><span>${fmt(vi.carAnn)}</span></div>`:''}
+      <div class="var-total-row"><span>Commission — actual</span><span style="color:var(--green)">${fmt(vi.actual)}</span></div>
+      <div class="var-total-row"><span>Commission — expected</span><span style="color:var(--muted)">${fmt(vi.expected)}</span></div>
+      <div class="var-total-row var-total-big"><span>Projected full year</span><span>${fmt(vi.total)}</span></div>`;
+  }
+  update();
+}
+
+function toggleVarMode() {
+  const on = $('var_toggle').checked;
+  $('salary-field').style.display     = on ? 'none' : 'block';
+  $('var-income-section').style.display = on ? 'block' : 'none';
+  $('var_badge').style.display         = on ? 'block' : 'none';
+  if (on) {
+    buildCommissionTable();
+    const cur = +($('i_salary').value)||0;
+    if (!+$('i_base').value) $('i_base').value = cur;
+    updateVarTotals();
+  } else {
+    $('var-income-card').innerHTML = '';
+    update();
+  }
+}
+
+function renderVarCard(d) {
+  const card = $('var-income-card');
+  if (!$('var_toggle')?.checked || !card) { card && (card.innerHTML=''); return; }
+  const vi = getVarIncome();
+
+  function scenarioBadge(v, label) {
+    const inTrap   = v > T.pa_taper && v <= T.pa_gone;
+    const pastPA   = v > T.pa_gone;
+    const inCCZ    = v >= T.cc_threshold && d.childcare;
+    const inHICBC  = v > T.hicbc_start && d.kids > 0;
+    const worst    = inTrap||pastPA ? 'red' : inCCZ||inHICBC ? 'amber' : 'green';
+    const note     = inTrap ? '60% trap' : pastPA ? 'No PA' : inCCZ ? 'Childcare cliff' : inHICBC ? 'HICBC' : 'Clear';
+    return `<span class="chip ${worst}" title="${label}: ${fmt(v)}">${label}: ${fmt(v)} — ${note}</span>`;
+  }
+
+  const actualsOnly = vi.base + vi.carAnn + vi.actual;
+  const actPct = vi.total > 0 ? Math.round((vi.actual/(vi.actual+vi.expected||1))*100) : 0;
+
+  card.innerHTML = `<div class="var-banner">
+    <div style="display:flex;justify-content:space-between;align-items:baseline;margin-bottom:10px">
+      <strong>Variable income projection — 2026/27</strong>
+      <span style="font-size:11px;color:var(--faint)">${actPct}% confirmed</span>
+    </div>
+    <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(110px,1fr));gap:8px;margin-bottom:12px">
+      <div><div style="font-size:10px;color:var(--faint);text-transform:uppercase;letter-spacing:.06em;margin-bottom:3px">Base + car</div><div style="font-family:var(--serif);font-size:17px;font-weight:500">${fmt(vi.base+vi.carAnn)}</div></div>
+      <div><div style="font-size:10px;color:var(--faint);text-transform:uppercase;letter-spacing:.06em;margin-bottom:3px">Commission actual</div><div style="font-family:var(--serif);font-size:17px;font-weight:500;color:var(--green)">${fmt(vi.actual)}</div></div>
+      <div><div style="font-size:10px;color:var(--faint);text-transform:uppercase;letter-spacing:.06em;margin-bottom:3px">Commission expected</div><div style="font-family:var(--serif);font-size:17px;font-weight:500;color:var(--muted)">${fmt(vi.expected)}</div></div>
+      <div><div style="font-size:10px;color:var(--faint);text-transform:uppercase;letter-spacing:.06em;margin-bottom:3px">Projected total</div><div style="font-family:var(--serif);font-size:17px;font-weight:500">${fmt(vi.total)}</div></div>
+    </div>
+    <div style="font-size:11px;font-weight:500;color:var(--muted);margin-bottom:6px">Threshold exposure (±${Math.round(variance*100)}% on expected commission)</div>
+    <div class="scenario-chips">
+      ${scenarioBadge(vi.low,'Conservative')}
+      ${scenarioBadge(vi.total,'Expected')}
+      ${scenarioBadge(vi.high,'Optimistic')}
+    </div>
+    ${vi.low < T.pa_taper && vi.high > T.pa_taper ? `<p style="font-size:12px;color:var(--amber);margin-top:10px;font-weight:500">⚠ Your commission range straddles the £100,000 trap. Consider increasing pension sacrifice in high-commission months to stay below it.</p>` : ''}
+    ${vi.low < T.cc_threshold && vi.high > T.cc_threshold && d.childcare ? `<p style="font-size:12px;color:var(--red);margin-top:8px;font-weight:500">⚠ Commission variance could push you over the childcare cliff. One good month could cost you ${fmt(T.hrs30_val + Math.max(d.kids,1)*T.tfc_bonus)} in childcare benefits.</p>` : ''}
+    <p style="font-size:11px;color:var(--faint);margin-top:10px">All tabs use the projected total. Update actuals each month as commission is paid.</p>
+  </div>`;
+}
+
+function updateHints() {
+  const pairs = [
+    ['i_sacrifice','hint_sac'],
+    ['i_sipp','hint_sipp'],
+    ['i_emp','hint_emp'],
+  ];
+  pairs.forEach(([inId, hintId]) => {
+    const el = $(hintId);
+    if (!el) return;
+    const v = +($( inId).value)||0;
+    el.textContent = v > 0 ? '= £' + Math.round(v/12).toLocaleString('en-GB') + ' / month' : '';
+  });
+}
+const fmt = n => '£' + Math.round(n).toLocaleString('en-GB');
+const pct = n => Math.round(n) + '%';
+
+function inp() {
+  const varOn = $('var_toggle')?.checked;
+  const salary = varOn ? getVarIncome().total : (+($('i_salary').value)||0);
+  return {
+    salary,
+    bonus:    +($('i_bonus').value)    || 0,
+    rental:   +($('i_rental').value)   || 0,
+    divs:     +($('i_divs').value)     || 0,
+    bik:      +($('i_bik').value)      || 0,
+    sac:      +($('i_sacrifice').value)|| 0,
+    sipp:     +($('i_sipp').value)     || 0,
+    kids:     +($('i_children').value) || 0,
+    childcare: $('i_childcare').value === 'yes',
+    age:      +($('i_age').value)     || 35,
+    retage:   +($('i_retage').value)  || 60,
+    loan:     $('i_loan').value,
+    partner:  +($('i_partner').value) || 0,
+  };
+}
+
+function sippGross(netSipp) { return netSipp * 1.25; }
+
+function calcANI(d) {
+  const gross = d.salary + d.bonus + d.rental + d.divs + d.bik;
+  return Math.max(0, gross - d.sac - sippGross(d.sipp));
+}
+
+function calcPA(ani) {
+  if (ani >= T.pa_gone) return 0;
+  if (ani > T.pa_taper) return Math.max(0, T.pa - Math.floor((ani - T.pa_taper) / 2));
+  return T.pa;
+}
+
+function calcIT(ani) {
+  const pa = calcPA(ani);
+  // Basic-rate band keeps its fixed £37,700 width on top of whatever PA remains, so
+  // as the allowance tapers away the 40% threshold moves DOWN with it. This taxes the
+  // withdrawn allowance at 40% and produces the true 60% trap between £100k and £125,140.
+  const higherStart = pa + (T.basic_top - T.pa);
+  const inBasic  = Math.max(0, Math.min(ani, higherStart)  - pa);
+  const inHigher = Math.max(0, Math.min(ani, T.higher_top) - higherStart);
+  const inAdd    = Math.max(0, ani - T.higher_top);
+  return Math.round(inBasic * T.rate_basic + inHigher * T.rate_higher + inAdd * T.rate_add);
+}
+
+function calcNI(salary) {
+  if (salary <= T.ni_pt) return 0;
+  const low  = (Math.min(salary, T.ni_uel) - T.ni_pt) * T.ni_basic;
+  const high = Math.max(0, salary - T.ni_uel) * T.ni_higher;
+  return Math.round(low + high);
+}
+
+function marginalRate(ani) {
+  // Numerical derivation — accurate across all bands and the taper
+  const d = 200;
+  const t1 = calcIT(ani);
+  const t2 = calcIT(ani + d);
+  const itRate = (t2 - t1) / d;
+  const niRate = ani < T.ni_uel ? T.ni_basic : T.ni_higher;
+  return Math.round((itRate + niRate) * 100);
+}
+
+function cbEntitlement(kids) {
+  if (kids === 0) return 0;
+  return T.cb_eldest + Math.max(0, kids - 1) * T.cb_add;
+}
+
+
+// ─── STUDENT LOAN REPAYMENT ──────────────────────────────────
+function calcSL(salary, plan) {
+  if (!plan || plan === 'none') return 0;
+  let r = 0;
+  const thresholds = {
+    plan1:    T.sl_plan1,
+    plan2:    T.sl_plan2,
+    plan4:    T.sl_plan4,
+    postgrad: T.sl_pg,
+    plan2pg:  T.sl_plan2,
+    plan1pg:  T.sl_plan1,
+  };
+  const base = thresholds[plan] || T.sl_plan2;
+  r += Math.max(0, salary - base) * T.sl_rate;
+  if (plan === 'postgrad') r = Math.max(0, salary - T.sl_pg) * T.sl_pg_rate;
+  if (plan === 'plan2pg' || plan === 'plan1pg')
+    r += Math.max(0, salary - T.sl_pg) * T.sl_pg_rate;
+  return Math.round(r);
+}
+
+function slLabel(plan) {
+  const labels = { none:'None', plan1:'Plan 1', plan2:'Plan 2', plan4:'Plan 4',
+    postgrad:'Postgrad', plan2pg:'Plan 2 + Postgrad', plan1pg:'Plan 1 + Postgrad' };
+  return labels[plan] || '';
+}
+
+// ─── PENSION TAKE-HOME IMPACT ────────────────────────────────
+// Shows real monthly cost of a pension contribution after tax relief.
+// Assumes salary sacrifice (most common for HENRYs).
+function calcImpact(d, extraSac) {
+  // Current net take-home from salary
+  const itNow  = calcIT(calcANI(d));
+  const niNow  = calcNI(d.salary);
+  const slNow  = calcSL(d.salary, d.loan);
+  const thNow  = d.salary - itNow - niNow - d.sac - slNow;
+
+  // After extra sacrifice
+  const d2    = { ...d, sac: d.sac + extraSac, salary: d.salary };
+  const ani2  = calcANI(d2);
+  const it2   = calcIT(ani2);
+  const ni2   = calcNI(d2.salary - extraSac);
+  const sl2   = calcSL(d2.salary - extraSac, d.loan);
+  const th2   = d2.salary - extraSac - it2 - ni2 - d.sac - sl2;
+
+  const annualDrop = Math.round(thNow - th2);
+  const taxSaving  = Math.round((itNow - it2) + (niNow - ni2));
+  const realCost   = extraSac - taxSaving; // net cost to take-home
+  const totalContr = d.sac + sippGross(d.sipp) + extraSac;
+  const aaRemain   = Math.max(0, T.pension_aa - totalContr);
+  const aaOver     = totalContr > T.pension_aa;
+
+  return { annualDrop, taxSaving, realCost, totalContr, aaRemain, aaOver,
+           monthlyDrop: Math.round(annualDrop / 12) };
+}
+
+function renderImpactCard(d, extraSac, reason) {
+  if (extraSac <= 0) return '';
+  const im = calcImpact(d, extraSac);
+  const costPer100 = extraSac > 0 ? Math.round((im.realCost / extraSac) * 100) : 0;
+  const aaWarn = im.aaOver
+    ? `<div style="color:var(--red);font-size:12px;margin-top:8px">⚠ This contribution would exceed the £${T.pension_aa.toLocaleString()} annual allowance. Excess contributions attract a tax charge. Consider spreading across carry-forward years.</div>`
+    : im.aaRemain < extraSac
+      ? `<div style="color:var(--amber);font-size:12px;margin-top:8px">⚠ Only ${fmt(im.aaRemain)} annual allowance remaining (using current salary sacrifice + SIPP). Check carry-forward allowance for unused prior-year allowances.</div>`
+      : `<div style="color:var(--green);font-size:12px;margin-top:8px">✓ ${fmt(im.aaRemain)} annual allowance remaining after this contribution.</div>`;
+
+  return `<div class="card" style="border-color:var(--border)">
+    <div class="card-head">Pension opportunity cost — ${reason}</div>
+    <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px;margin-bottom:14px">
+      <div class="metric">
+        <div class="metric-lbl">Monthly take-home drop</div>
+        <div class="metric-num" style="color:var(--amber)">−${fmt(im.monthlyDrop)}</div>
+        <div class="metric-sub">per month, after tax relief</div>
+      </div>
+      <div class="metric">
+        <div class="metric-lbl">Annual tax saving</div>
+        <div class="metric-num" style="color:var(--green)">${fmt(im.taxSaving)}</div>
+        <div class="metric-sub">IT + NI you no longer pay</div>
+      </div>
+      <div class="metric">
+        <div class="metric-lbl">Real cost per £100 contributed</div>
+        <div class="metric-num">${fmt(costPer100)}</div>
+        <div class="metric-sub">your actual take-home cost</div>
+      </div>
+      <div class="metric">
+        <div class="metric-lbl">Annual allowance used</div>
+        <div class="metric-num" style="${im.aaOver?'color:var(--red)':''}">${fmt(im.totalContr)}</div>
+        <div class="metric-sub">of ${fmt(T.pension_aa)} limit</div>
+      </div>
+    </div>
+    <p style="font-size:13px;color:var(--muted);line-height:1.55">You contribute ${fmt(extraSac)}/year (${fmt(Math.round(extraSac/12))}/month gross). HMRC funds ${fmt(im.taxSaving)} of that via tax relief — so your take-home only falls by ${fmt(im.realCost)}/year. Every £100 into pension costs you just ${fmt(costPer100)} from your pocket.</p>
+    ${aaWarn}
+    <p style="font-size:11px;color:var(--faint);margin-top:8px">Assumes salary sacrifice. Employer NI saving (≈13.8%) not included — ask your employer if they pass this on. Annual allowance includes salary sacrifice + SIPP only; add employer contributions to check accurately. Not financial advice.</p>
+  </div>`;
+}
+
+
+// ─── CARRY FORWARD ───────────────────────────────────────────
+function renderCarry() {
+  const d = inp();
+  const yrs = [
+    { aa: T.cf_aa_y1, v: +($('cf1').value)||0, mem: $('cfm1').checked, el: 'cf1u', label:'2023/24' },
+    { aa: T.cf_aa_y2, v: +($('cf2').value)||0, mem: $('cfm2').checked, el: 'cf2u', label:'2024/25' },
+    { aa: T.cf_aa_y3, v: +($('cf3').value)||0, mem: $('cfm3').checked, el: 'cf3u', label:'2025/26' },
+  ];
+  let totalCF = 0;
+  yrs.forEach(y => {
+    const unused = y.mem ? Math.max(0, y.aa - y.v) : 0;
+    $(y.el).textContent = y.mem ? fmt(unused) : '—';
+    $(y.el).style.color = unused > 0 ? 'var(--green)' : 'var(--muted)';
+    totalCF += unused;
+  });
+  const curContribs = d.sac + sippGross(d.sipp) + (+($('i_emp').value)||0);
+  const totalAvail  = T.pension_aa + totalCF;
+  const remaining   = Math.max(0, totalAvail - curContribs);
+  const curAARemain = Math.max(0, T.pension_aa - curContribs);
+
+  let alert = '';
+  if (remaining > T.pension_aa) {
+    alert = `<div class="alert green"><div class="alert-ico">💡</div><div class="alert-body"><div class="alert-title">Significant carry forward available</div><div class="alert-desc">You can contribute up to ${fmt(remaining)} more this year (after current contributions). This could be an exceptional opportunity — especially if you recently moved into higher earnings. Consider a one-off SIPP lump sum before 5 April.</div></div></div>`;
+  } else if (remaining > 0) {
+    alert = `<div class="alert blue"><div class="alert-ico">ℹ</div><div class="alert-body"><div class="alert-title">${fmt(remaining)} remaining this year</div><div class="alert-desc">You have some carry forward available. Must use current year's £${T.pension_aa.toLocaleString()} allowance first.</div></div></div>`;
+  } else {
+    alert = `<div class="alert amber"><div class="alert-ico">⚠</div><div class="alert-body"><div class="alert-title">Annual allowance fully used</div><div class="alert-desc">Your current contributions of ${fmt(curContribs)} meet or exceed the total available allowance. Further contributions will attract a tax charge on the excess.</div></div></div>`;
+  }
+
+  $('cf-results').innerHTML = alert + `
+    <div class="metrics">
+      ${metric(fmt(T.pension_aa),"This year's allowance","2026/27 standard")}
+      ${metric(fmt(totalCF),'Carry forward available','From prior 3 years','color:var(--green)')}
+      ${metric(fmt(totalAvail),'Total available this year','')}
+      ${metric(fmt(curContribs),'Already contributed','Salary sacrifice + SIPP + employer')}
+    </div>
+    <div class="card">
+      <div class="card-head">How carry forward works in order</div>
+      <table class="dt">
+        <thead><tr><th>Step</th><th style="text-align:right">Allowance</th><th style="text-align:right">After current contributions</th></tr></thead>
+        <tbody>
+          <tr><td class="mu">1. Use current year first (2026/27)</td><td class="sf r">${fmt(T.pension_aa)}</td><td class="sf r" style="color:${curAARemain>0?'var(--green)':'var(--red)'}">${curAARemain>0?fmt(curAARemain)+' remaining':'Fully used'}</td></tr>
+          ${yrs.map((y,i)=>{
+            const unused = y.mem ? Math.max(0,y.aa-y.v) : 0;
+            return `<tr><td class="mu">${i+2}. Carry from ${y.label} ${y.mem?'':'(not a member)'}</td><td class="sf r">${y.mem?fmt(unused):'—'}</td><td class="sf r" style="color:${unused>0?'var(--green)':'var(--muted)'}">${y.mem&&unused>0?fmt(unused)+' available':'—'}</td></tr>`;
+          }).join('')}
+          <tr><td class="tot" style="border-top:1px solid var(--border);padding-top:10px">Total available</td><td class="sf r tot" style="border-top:1px solid var(--border);padding-top:10px">${fmt(totalAvail)}</td><td class="sf r tot" style="border-top:1px solid var(--border);padding-top:10px;color:${remaining>0?'var(--green)':'var(--red)'}">${fmt(remaining)} remaining</td></tr>
+        </tbody>
+      </table>
+      <p style="font-size:11px;color:var(--faint);margin-top:10px">The £60,000 AA applies from 2023/24 onwards. If you were earning less than your AA in any year, your usable allowance for that year is capped at your earnings. Carry forward requires HMRC pension scheme membership each year. Verify with a financial adviser for large contributions.</p>
+    </div>`;
+}
+
+// ─── TAPERED ANNUAL ALLOWANCE ────────────────────────────────
+function renderTaper() {
+  const d = inp();
+  const emp = +($('tap_emp').value)||0;
+  const gross = d.salary + d.bonus + d.rental + d.divs + d.bik;
+  // Threshold income: gross minus employee pension (sacrifice reduces gross pay)
+  const threshIncome = gross - d.sac;
+  // Adjusted income: threshold income + all pension contributions
+  const adjIncome = threshIncome + d.sac + sippGross(d.sipp) + emp;
+  const tapersAtAll = threshIncome > T.aa_thresh_income && adjIncome > T.aa_adj_threshold;
+  const taperedAA = tapersAtAll
+    ? Math.max(T.pension_aa_floor, T.pension_aa - Math.floor((adjIncome - T.aa_adj_threshold) / 2))
+    : T.pension_aa;
+  const reduction = T.pension_aa - taperedAA;
+  const curContribs = d.sac + sippGross(d.sipp) + emp;
+  const remaining = Math.max(0, taperedAA - curContribs);
+
+  let alert = '';
+  if (!tapersAtAll) {
+    const gapToTaper = T.aa_adj_threshold - adjIncome;
+    alert = `<div class="alert green"><div class="alert-ico">✓</div><div class="alert-body"><div class="alert-title">No taper applies — full £60,000 AA</div><div class="alert-desc">Your adjusted income of ${fmt(adjIncome)} is ${fmt(gapToTaper)} below the £260,000 taper threshold. Standard annual allowance applies.</div></div></div>`;
+  } else if (taperedAA <= T.pension_aa_floor) {
+    alert = `<div class="alert red"><div class="alert-ico">⚠</div><div class="alert-body"><div class="alert-title">Maximum taper — AA reduced to £10,000</div><div class="alert-desc">Your adjusted income of ${fmt(adjIncome)} means your annual pension allowance is at its minimum floor of £10,000. Contributions above this attract a tax charge at your marginal rate. Carry forward (where available) is also tapered.</div></div></div>`;
+  } else {
+    alert = `<div class="alert amber"><div class="alert-ico">⚠</div><div class="alert-body"><div class="alert-title">Taper applies — AA reduced to ${fmt(taperedAA)}</div><div class="alert-desc">Your adjusted income of ${fmt(adjIncome)} triggers a £${reduction.toLocaleString()} reduction in your annual pension allowance. Don't assume the standard £60,000 applies — contributions above ${fmt(taperedAA)} will be charged at your marginal rate.</div></div></div>`;
+  }
+
+  $('tap-results').innerHTML = alert + `
+    <div class="metrics">
+      ${metric(fmt(threshIncome),'Threshold income','Gross minus employee sacrifice')}
+      ${metric(fmt(adjIncome),'Adjusted income','Includes all pension contributions')}
+      ${metric(fmt(taperedAA),'Your annual allowance',tapersAtAll?'Tapered':'Standard',tapersAtAll&&taperedAA<=T.pension_aa_floor?'color:var(--red)':tapersAtAll?'color:var(--amber)':'')}
+      ${metric(remaining>0?fmt(remaining):'Fully used','Remaining this year','After current contributions')}
+    </div>
+    <div class="card">
+      <div class="card-head">Taper calculation</div>
+      <table class="dt">
+        <thead><tr><th>Step</th><th style="text-align:right">Amount</th></tr></thead>
+        <tbody>
+          <tr><td class="mu">Gross income (salary + bonus + other)</td><td class="sf r">${fmt(gross)}</td></tr>
+          ${d.sac>0?`<tr><td class="mu" style="color:var(--green)">Less: salary sacrifice</td><td class="sf r pos">−${fmt(d.sac)}</td></tr>`:''}
+          <tr><td class="tot" style="border-top:1px solid var(--border);padding-top:8px">Threshold income</td><td class="sf r tot" style="border-top:1px solid var(--border);padding-top:8px">${fmt(threshIncome)}</td></tr>
+          ${d.sac>0?`<tr><td class="mu">Add back: salary sacrifice</td><td class="sf r">${fmt(d.sac)}</td></tr>`:''}
+          ${sippGross(d.sipp)>0?`<tr><td class="mu">Add: SIPP gross</td><td class="sf r">${fmt(sippGross(d.sipp))}</td></tr>`:''}
+          ${emp>0?`<tr><td class="mu">Add: employer contributions</td><td class="sf r">${fmt(emp)}</td></tr>`:''}
+          <tr><td class="tot" style="border-top:1px solid var(--border);padding-top:8px">Adjusted income</td><td class="sf r tot" style="border-top:1px solid var(--border);padding-top:8px">${fmt(adjIncome)}</td></tr>
+          <tr><td class="mu" style="padding-top:8px">Taper threshold</td><td class="sf r" style="padding-top:8px">£260,000</td></tr>
+          ${tapersAtAll?`<tr><td class="mu">Excess above threshold</td><td class="sf r">${fmt(adjIncome-T.aa_adj_threshold)}</td></tr>
+          <tr><td class="mu">Reduction (÷ 2)</td><td class="sf r neg">−${fmt(reduction)}</td></tr>`:''}
+          <tr><td class="tot" style="border-top:1px solid var(--border);padding-top:8px">Your annual allowance</td><td class="sf r tot" style="border-top:1px solid var(--border);padding-top:8px;color:${tapersAtAll?'var(--amber)':'var(--green)'}">${fmt(taperedAA)}</td></tr>
+        </tbody>
+      </table>
+      <p style="font-size:11px;color:var(--faint);margin-top:10px">Threshold income > £200k AND adjusted income > £260k triggers the taper. If threshold income ≤ £200k, no taper applies regardless of adjusted income. Verify thresholds at gov.uk/guidance/pension-schemes-work-out-your-tapered-annual-allowance</p>
+    </div>`;
+}
+
+// ─── ANI TOOLKIT ─────────────────────────────────────────────
+function renderToolkit() {
+  const d = inp();
+  const baseANI = calcANI(d);
+
+  const giftNet  = +($('tk_gift').value)||0;
+  const giftGross = giftNet * 1.25;
+  const evSacMo  = +($('tk_ev_sac').value)||0;
+  const evP11D   = +($('tk_ev_p11d').value)||0;
+  const evAnnual = evSacMo * 12;
+  const evBIK    = evP11D * 0.02;
+  const evNet    = Math.max(0, evAnnual - evBIK);
+  const cycle    = Math.min(+($('tk_cycle').value)||0, 5000);
+
+  const totalExtra = giftGross + evNet + cycle;
+  const newANI = Math.max(0, baseANI - totalExtra);
+
+  const crossed = thresholdsCrossed(baseANI, newANI);
+
+  const rows = [];
+  if (d.sac > 0)      rows.push(['Salary sacrifice (pension)', fmt(d.sac), 'Already in sidebar']);
+  if (sippGross(d.sipp) > 0) rows.push(['Personal SIPP (gross)', fmt(sippGross(d.sipp)), 'Already in sidebar']);
+  if (giftGross > 0)  rows.push(['Gift Aid (grossed up)', fmt(giftGross), `You paid ${fmt(giftNet)}, charity received ${fmt(giftGross)}`]);
+  if (evNet > 0)      rows.push(['EV salary sacrifice (net)', fmt(evNet), `${fmt(evAnnual)} sacrifice − ${fmt(evBIK)} BIK`]);
+  if (cycle > 0)      rows.push(['Cycle to Work', fmt(cycle), 'Capped at £5,000']);
+
+  const existingReduction = d.sac + sippGross(d.sipp);
+  const allReductions = existingReduction + totalExtra;
+
+  $('tk-results').innerHTML = `
+    <div class="metrics">
+      ${metric(fmt(baseANI),'Current ANI','From sidebar inputs')}
+      ${metric(fmt(totalExtra),'Additional reductions','From toolkit levers','color:var(--green)')}
+      ${metric(fmt(newANI),'Optimised ANI','After all reductions',newANI < baseANI?'color:var(--green)':'')}
+      ${metric(fmt(allReductions),'Total ANI reduction','All levers combined','color:var(--green)')}
+    </div>
+    ${crossed}
+    <div class="card">
+      <div class="card-head">All ANI reduction levers</div>
+      <table class="dt">
+        <thead><tr><th>Lever</th><th style="text-align:right">ANI reduction</th><th>Note</th></tr></thead>
+        <tbody>
+          ${rows.length ? rows.map(r=>`<tr><td class="mu">${r[0]}</td><td class="sf r pos">${r[1]}</td><td class="mu" style="font-size:12px">${r[2]}</td></tr>`).join('') : '<tr><td colspan="3" style="color:var(--faint);font-style:italic;font-size:13px">No reductions entered yet — add pension contributions in the sidebar, or use the levers above.</td></tr>'}
+          ${rows.length?`<tr><td class="tot" style="border-top:1px solid var(--border);padding-top:8px">Total reduction</td><td class="sf r tot pos" style="border-top:1px solid var(--border);padding-top:8px">${fmt(allReductions)}</td><td></td></tr>`:''}
+        </tbody>
+      </table>
+      <p style="font-size:11px;color:var(--faint);margin-top:10px">Gift Aid: basic rate tax relief is added at source by HMRC. Higher rate taxpayers can claim additional relief via self-assessment (this further reduces tax owed but doesn't change ANI). EV BIK at 2% applies until at least 2027/28. Verify Cycle to Work limits with your employer. Not financial advice.</p>
+    </div>`;
+}
+
+function thresholdsCrossed(before, after) {
+  const checks = [
+    { v: T.hicbc_start, lbl: '£60,000 — child benefit charge' },
+    { v: T.hicbc_end,   lbl: '£80,000 — full HICBC claw-back' },
+    { v: T.cc_threshold, lbl: '£100,000 — childcare cliff (30hrs + TFC)' },
+    { v: T.pa_taper,    lbl: '£100,000 — 60% tax trap begins' },
+    { v: T.higher_top,  lbl: '£125,140 — personal allowance fully gone' },
+  ];
+  const crossed = checks.filter(c => before > c.v && after <= c.v);
+  if (!crossed.length) return '';
+  return `<div class="alert green"><div class="alert-ico">🎯</div><div class="alert-body"><div class="alert-title">Threshold${crossed.length>1?'s':''} crossed with these reductions</div><div class="alert-desc">${crossed.map(c=>'✓ Below '+c.lbl).join('<br>')}</div></div></div>`;
+}
+
+// ─── ISA VS PENSION ──────────────────────────────────────────
+function renderISA() {
+  const d = inp();
+  const ani = calcANI(d);
+  const mr = marginalRate(ani) / 100;
+  const amt   = +($('isa_amt').value)||10000;
+  const age   = d.age || 35;
+  const ret   = d.retage || 60;
+  const rrate = +($('isa_rrate').value)||0.20;
+  const gr    = +($('isa_growth').value)||0.07;
+  const years = Math.max(1, ret - age);
+
+  // How much goes in after paying income tax + NI on the gross amount
+  const netAvail = amt * (1 - mr);
+
+  // ISA: invest net amount, grow tax-free
+  const isaFinal  = netAvail * Math.pow(1 + gr, years);
+  const isaNet    = isaFinal; // all tax-free
+
+  // Pension (salary sacrifice): full gross amount goes in, no tax/NI paid
+  const pensFinal = amt * Math.pow(1 + gr, years);
+  const tfls      = pensFinal * 0.25;
+  const taxable   = pensFinal * 0.75;
+  const pensNet   = tfls + taxable * (1 - rrate);
+
+  const winner = pensNet > isaNet ? 'pension' : 'isa';
+  const diff   = Math.abs(pensNet - isaNet);
+  const isaAllowanceMonths = Math.floor(T.isa_annual / 12);
+
+  let alert = '';
+  if (winner === 'pension') {
+    alert = `<div class="alert green"><div class="alert-ico">🏆</div><div class="alert-body"><div class="alert-title">Pension wins by ${fmt(diff)}</div><div class="alert-desc">Salary sacrifice avoids income tax and NI entirely — your full ${fmt(amt)} grows from day one, versus ${fmt(Math.round(netAvail))} in an ISA. The 25% tax-free lump sum adds further advantage. At your numbers, pension delivers ${fmt(pensNet)} vs ISA's ${fmt(isaNet)} at retirement.</div></div></div>`;
+  } else {
+    alert = `<div class="alert blue"><div class="alert-ico">ℹ</div><div class="alert-body"><div class="alert-title">ISA wins by ${fmt(diff)} at these inputs</div><div class="alert-desc">This usually occurs when retirement tax rates are high or the time horizon is short. ISA also offers full accessibility — no lock-in until 57 — which has real value for early retirement or flexibility.</div></div></div>`;
+  }
+
+  // Build year-by-year table (every 5 years)
+  let tableRows = '';
+  for (let y = 5; y <= years; y += 5) {
+    const pv = Math.round(amt * Math.pow(1+gr, y));
+    const iv = Math.round(netAvail * Math.pow(1+gr, y));
+    tableRows += `<tr><td class="mu">Year ${y} (age ${age+y})</td><td class="sf r" style="color:var(--green)">${fmt(pv)}</td><td class="sf r">${fmt(iv)}</td></tr>`;
+  }
+  tableRows += `<tr><td class="tot" style="border-top:1px solid var(--border);padding-top:8px">At retirement (age ${ret})</td><td class="sf r tot" style="border-top:1px solid var(--border);padding-top:8px;color:var(--green)">${fmt(pensFinal)}</td><td class="sf r tot" style="border-top:1px solid var(--border);padding-top:8px">${fmt(isaFinal)}</td></tr>`;
+
+  $('isa-results').innerHTML = alert + `
+    <div class="metrics">
+      ${metric(fmt(amt),'Gross income compared','Before tax')}
+      ${metric(fmt(Math.round(netAvail)),'Net after tax/NI','What goes into ISA')}
+      ${metric(fmt(pensNet),'Pension outcome','At retirement, after tax','color:var(--green)')}
+      ${metric(fmt(isaNet),'ISA outcome','At retirement, tax-free')}
+    </div>
+    <div class="compare">
+      <div class="cmp winner">
+        <div class="cmp-lbl">Pension (salary sacrifice)</div>
+        <div style="font-size:11px;color:var(--green);margin-bottom:6px">Gross amount invested — no income tax or NI</div>
+        <div class="cmp-big" style="color:var(--green)">${fmt(amt)}</div>
+        <hr class="cmp-sep">
+        <div class="cmp-row"><span>Grows at ${Math.round(gr*100)}%/yr for ${years} yrs</span><span style="color:var(--green)">${fmt(pensFinal)}</span></div>
+        <div class="cmp-row"><span>25% tax-free lump sum</span><span style="color:var(--green)">${fmt(Math.round(tfls))}</span></div>
+        <div class="cmp-row"><span>75% taxed at ${Math.round(rrate*100)}%</span><span>${fmt(Math.round(taxable*(1-rrate)))}</span></div>
+        <hr class="cmp-sep">
+        <div class="cmp-total"><span>Net at retirement</span><span style="font-family:var(--serif);color:var(--green)">${fmt(Math.round(pensNet))}</span></div>
+      </div>
+      <div class="cmp">
+        <div class="cmp-lbl">ISA</div>
+        <div style="font-size:11px;color:var(--muted);margin-bottom:6px">Net after ${Math.round(mr*100)}% marginal rate — this is what goes in</div>
+        <div class="cmp-big">${fmt(Math.round(netAvail))}</div>
+        <hr class="cmp-sep">
+        <div class="cmp-row"><span>Grows at ${Math.round(gr*100)}%/yr for ${years} yrs</span><span>${fmt(Math.round(isaFinal))}</span></div>
+        <div class="cmp-row"><span>Tax on withdrawal</span><span style="color:var(--green)">£0</span></div>
+        <div class="cmp-row"><span>Full accessibility from day 1</span><span style="color:var(--green)">✓</span></div>
+        <hr class="cmp-sep">
+        <div class="cmp-total"><span>Net at retirement</span><span style="font-family:var(--serif)">${fmt(Math.round(isaNet))}</span></div>
+      </div>
+    </div>
+    <div class="card">
+      <div class="card-head">Pot growth over time</div>
+      <table class="dt">
+        <thead><tr><th>Year</th><th style="text-align:right">Pension pot</th><th style="text-align:right">ISA pot</th></tr></thead>
+        <tbody>${tableRows}</tbody>
+      </table>
+      <p style="font-size:11px;color:var(--faint);margin-top:10px"><strong>Rate used:</strong> ${Math.round(mr*100)}% marginal rate (income tax + NI from your sidebar inputs) — change your salary or pension contributions to see how it affects this comparison. ISA annual allowance: £${T.isa_annual.toLocaleString()}/year (£${isaAllowanceMonths.toLocaleString()}/month). Pension accessible from age 57 (2028 onwards). ISA accessible any time. Growth assumes ${Math.round(gr*100)}%/year, no fees, no inflation adjustment. Pension inheritance rules changing April 2027. Not financial advice.</p>
+    </div>`;
+}
+
+// ─── SELF ASSESSMENT ─────────────────────────────────────────
+function renderSA() {
+  const d   = inp();
+  const ani = calcANI(d);
+  const reasons = [];
+
+  if (ani > 100000)          reasons.push({ r:'ANI over £100,000', detail:'Anyone with adjusted net income above £100,000 must file — PAYE cannot handle the personal allowance taper.' });
+  if (d.rental > 0)          reasons.push({ r:'Rental income', detail:'Property income must be declared via Self Assessment, even if tax is already collected through PAYE.' });
+  if (d.divs > T.div_allowance) reasons.push({ r:'Dividends over £'+T.div_allowance, detail:'Dividend income above the £'+T.div_allowance+' allowance must be declared. Rates: 8.75% basic, 33.75% higher, 39.35% additional.' });
+  if ($('sa_selfempl').checked) reasons.push({ r:'Self-employment income > £1,000', detail:'All self-employment profit must be declared, with expenses deducted. Class 4 NI also due.' });
+  if ($('sa_foreign').checked)  reasons.push({ r:'Foreign income', detail:'Foreign salary, rental, dividends, or savings income must be declared. Double tax treaties may apply.' });
+  if ($('sa_cgt').checked)      reasons.push({ r:'Capital gains over £'+T.cgt_exempt.toLocaleString(), detail:'Gains from shares, property, crypto etc. above the £'+T.cgt_exempt.toLocaleString()+' exempt amount. Rates: 18% basic, 24% higher (residential property same).' });
+  if ($('sa_cb').checked && ani > T.hicbc_start) reasons.push({ r:'Child benefit received (HICBC applies)', detail:'With ANI above £60,000 and child benefit received, you must declare and pay the High Income Child Benefit Charge.' });
+  if ($('sa_untaxed').checked)  reasons.push({ r:'Other untaxed income > £2,500', detail:'Any income not taxed at source and above £2,500 requires Self Assessment.' });
+
+  const mustFile = reasons.length > 0;
+
+  let html = '';
+  if (mustFile) {
+    html += `<div class="alert red"><div class="alert-ico">⚠</div><div class="alert-body"><div class="alert-title">You need to file a Self Assessment return</div><div class="alert-desc">${reasons.length} reason${reasons.length>1?'s':''} identified based on your inputs.</div></div></div>`;
+  } else {
+    html += `<div class="alert green"><div class="alert-ico">✓</div><div class="alert-body"><div class="alert-title">Based on your inputs, Self Assessment may not be required</div><div class="alert-desc">But check if HMRC has sent you a notice to file — once issued, you must submit even if no tax is owed. Tick any boxes above that apply to you.</div></div></div>`;
+  }
+
+  if (reasons.length) {
+    html += `<div class="card"><div class="card-head">Reasons to file</div>
+      <table class="dt"><thead><tr><th>Trigger</th><th>What it means</th></tr></thead><tbody>
+      ${reasons.map(r=>`<tr><td style="font-weight:500;white-space:nowrap">${r.r}</td><td class="mu" style="font-size:12px">${r.detail}</td></tr>`).join('')}
+      </tbody></table></div>`;
+  }
+
+  html += `<div class="card"><div class="card-head">Key deadlines — 2025/26 tax year</div>
+    <table class="dt">
+      <thead><tr><th>Deadline</th><th>What</th><th>Penalty if missed</th></tr></thead>
+      <tbody>
+        <tr><td style="font-weight:500;color:var(--amber)">5 Oct 2026</td><td class="mu">Register for Self Assessment (if new)</td><td class="mu" style="font-size:12px">Penalty for late registration</td></tr>
+        <tr><td style="font-weight:500">31 Oct 2026</td><td class="mu">Paper return deadline</td><td class="mu" style="font-size:12px">£100 immediately</td></tr>
+        <tr><td style="font-weight:500;color:var(--red)">31 Jan 2027</td><td class="mu">Online return + tax payment due</td><td class="mu" style="font-size:12px">£100 + 5% on unpaid tax after 30 days</td></tr>
+        <tr><td style="font-weight:500">31 Jul 2027</td><td class="mu">Second payment on account (if applicable)</td><td class="mu" style="font-size:12px">Interest on late payment</td></tr>
+      </tbody>
+    </table>
+    <p style="font-size:11px;color:var(--faint);margin-top:10px">Penalties escalate: £10/day after 3 months, £300 or 5% of tax after 6 months, same again at 12 months. File even if you owe nothing — the penalty clock still runs. Register at gov.uk/log-in-file-self-assessment-tax-return</p>
+  </div>`;
+
+  $('sa-results').innerHTML = html;
+}
+
+// ─── MASTER UPDATE ───────────────────────────────────────────
+function update() {
+  updateHints();
+  const d   = inp();
+  const ani = calcANI(d);
+  const pa  = calcPA(ani);
+  const it  = calcIT(ani);
+  const ni  = calcNI(d.salary);
+  const mr  = marginalRate(ani);
+
+  // Hero
+  $('h_ani').textContent = fmt(ani);
+  $('h_pa').textContent  = fmt(pa);
+  $('h_rate').textContent = pct(mr);
+  $('h_pa_sub').textContent  = pa < T.pa ? `Reduced from ${fmt(T.pa)}` : 'Full allowance';
+  $('h_rate_sub').textContent = mr >= 55 ? '⚠ 60% trap zone' : mr >= 42 ? 'Higher rate band' : 'Basic rate band';
+  $('h_rate').style.color = mr >= 55 ? 'var(--red)' : mr >= 42 ? 'var(--amber)' : 'var(--green)';
+  $('h_pa').style.color   = pa < T.pa ? 'var(--red)' : 'var(--text)';
+
+  renderOverview(d, ani, pa, it, ni);
+  renderHICBC(d, ani);
+  renderChildcare(d, ani);
+  renderBonus(d, ani);
+  renderSA();
+  if ($('pane-chart').classList.contains('active')) renderChart(ani);
+  if ($('pane-carry').classList.contains('active')) renderCarry();
+  if ($('pane-taper').classList.contains('active')) renderTaper();
+  if ($('pane-toolkit').classList.contains('active')) renderToolkit();
+  if ($('pane-isa').classList.contains('active')) renderISA();
+}
+
+// ─── TAB 1: ANI OVERVIEW ─────────────────────────────────────
+function renderOverview(d, ani, pa, it, ni) {
+  renderVarCard(d);
+  const gross = d.salary + d.bonus + d.rental + d.divs + d.bik;
+  const sg    = sippGross(d.sipp);
+
+  // Alerts
+  let html = '';
+  if (ani > T.pa_taper && ani <= T.pa_gone) {
+    const over = ani - T.pa_taper;
+    html += alert_('red','⚠',
+      'You\'re in the 60% tax trap',
+      `Every £1 earned between £100,000 and £125,140 costs you around 60p to the taxman — because income tax at 40% combines with the personal allowance taper (effectively an extra 20%). Your PA has been cut by ${fmt(Math.min(over/2,T.pa))} to ${fmt(pa)}.
+      <br><br>The personal allowance has been <strong>frozen since 2021</strong>. As wages rise with inflation, more people are pulled into this trap every year — without a single act of parliament.
+      <br><br>💡 A pension contribution of just <strong>${fmt(over)}</strong> brings your ANI to exactly £100,000 and escapes the trap entirely.`
+    );
+  } else if (ani > T.pa_gone) {
+    html += alert_('amber','⚠',
+      'Personal allowance fully withdrawn',
+      `Your ANI of ${fmt(ani)} is above £125,140 — your personal allowance is £0. You're paying 45% income tax from the first pound of earnings. The £125,140 threshold has been frozen since 2021.`
+    );
+  }
+  if (ani >= T.hicbc_start && d.kids > 0) {
+    const cb  = cbEntitlement(d.kids);
+    const clw = ani >= T.hicbc_end ? cb : (ani - T.hicbc_start) / (T.hicbc_end - T.hicbc_start) * cb;
+    html += alert_('amber','👶',
+      'Child benefit charge applies',
+      `HMRC is clawing back ${fmt(clw)} of your ${fmt(cb)} child benefit entitlement. See the Child Benefit tab for a full breakdown.`
+    );
+  }
+  if (ani >= T.cc_threshold && d.childcare) {
+    html += alert_('red','🏫',
+      'Childcare benefits at risk',
+      `Your ANI of ${fmt(ani)} exceeds the £100,000 childcare threshold. You may be losing 30 hours free childcare and Tax-Free Childcare. See the Childcare tab for the full picture.`
+    );
+  }
+  if (!html) {
+    html = alert_('green','✓',
+      'No major threshold issues',
+      `Your ANI of ${fmt(ani)} doesn't trigger any of the key tax traps. Add income, remove pension contributions, or add children in the sidebar to model different scenarios.`
+    );
+  }
+  $('ov-alerts').innerHTML = html;
+
+  // Metrics
+  const sl = calcSL(d.salary, d.loan);
+  const takeHome = Math.round(d.salary - it - ni - d.sac - sl);
+  const yearsToAccess = Math.max(0, T.pension_access - d.age);
+  const yearsToRetire = Math.max(1, d.retage - d.age);
+  const margRateInclSL = sl > 0 ? marginalRate(ani) + Math.round(T.sl_rate * 100) : null;
+
+  $('ov-metrics').innerHTML = `
+    ${metric(fmt(ani),'Adjusted net income','After pension deductions')}
+    ${metric(fmt(pa),'Personal allowance', pa<T.pa ? 'Down '+fmt(T.pa-pa):'Full allowance', pa<T.pa?'color:var(--red)':'')}
+    ${metric(fmt(it),'Est. income tax', pct(Math.round(it/Math.max(ani,1)*100))+' effective rate')}
+    ${metric(fmt(ni),'Est. employee NI','On salary only')}
+    ${sl>0 ? metric(fmt(sl),'Student loan ('+slLabel(d.loan)+')','Repayment this year — does not reduce ANI','color:var(--amber)') : ''}
+    ${metric(fmt(takeHome),'Est. annual take-home','After IT, NI, pension'+(sl>0?', SL':'')+(d.sac>0?', sacrifice':''))}
+    ${metric(fmt(Math.round(takeHome/12)),'Est. monthly take-home','÷ 12')}
+    ${yearsToAccess>0 ? metric(yearsToAccess+' yrs','Until pension access','Age '+T.pension_access+' minimum') : metric('Accessible now','Pension access age','You are '+d.age)}
+  `;
+
+  // Threshold bar (scale: 0–200k)
+  const MAX = 200000;
+  const fillPct = Math.min(100, (ani / MAX) * 100);
+  const cls = ani >= T.pa_taper ? 'danger' : ani >= T.hicbc_start ? 'warn' : 'ok';
+  $('tbar').className = 'tbar-fill ' + cls;
+  $('tbar').style.width = fillPct + '%';
+
+  const marks = [
+    { v: T.hicbc_start, lbl: '£60k\nHICBC' },
+    { v: T.hicbc_end,   lbl: '£80k\nFull HICBC' },
+    { v: T.pa_taper,    lbl: '£100k\nTrap starts' },
+    { v: T.higher_top,  lbl: '£125k\nNo PA' },
+  ];
+  $('tbar-marks').innerHTML = marks.map(m => {
+    const p = (m.v / MAX * 100).toFixed(1);
+    return `<div class="tbar-mark" style="left:${p}%">${m.lbl.replace('\n','<br>')}</div>`;
+  }).join('');
+
+  // ANI breakdown table
+  const incomeLines = [];
+  incomeLines.push(['Gross salary', fmt(d.salary)]);
+  if (d.bonus)  incomeLines.push(['Bonus', fmt(d.bonus)]);
+  if (d.rental) incomeLines.push(['Rental income', fmt(d.rental)]);
+  if (d.divs)   incomeLines.push(['Dividend income', fmt(d.divs)]);
+  if (d.bik)    incomeLines.push(['Company car / BIK', fmt(d.bik)]);
+  const multipleIncomeSources = incomeLines.length > 1;
+  const hasDeductions = d.sac > 0 || d.sipp > 0;
+  const noDeductions = !hasDeductions;
+
+  const rows = [];
+  incomeLines.forEach(r => rows.push([r[0], r[1], '']));
+  if (multipleIncomeSources) rows.push(['Total gross income', fmt(gross), 'subtotal']);
+  if (d.sac)  rows.push(['Less: salary sacrifice', '−' + fmt(d.sac), 'deduct']);
+  if (d.sipp) rows.push(['Less: SIPP gross (' + fmt(d.sipp) + ' + ' + fmt(sg-d.sipp) + ' relief)', '−' + fmt(sg), 'deduct']);
+  rows.push(['Adjusted net income', fmt(ani), 'total']);
+
+  $('ov-breakdown').innerHTML = `
+    <thead><tr><th>Component</th><th style="text-align:right">Amount</th></tr></thead>
+    <tbody>
+    ${rows.map(r => {
+      if (r[2]==='subtotal') return `<tr><td class="tot" style="padding-top:10px;border-top:1px solid var(--border)">${r[0]}</td><td class="sf r tot" style="padding-top:10px;border-top:1px solid var(--border)">${r[1]}</td></tr>`;
+      if (r[2]==='deduct')   return `<tr><td class="mu" style="color:var(--green)">${r[0]}</td><td class="sf r pos">${r[1]}</td></tr>`;
+      if (r[2]==='total')    return `<tr><td class="tot" style="padding-top:12px;border-top:1px solid var(--border);font-size:15px">${r[0]}</td><td class="sf r tot" style="padding-top:12px;border-top:1px solid var(--border);font-size:16px">${r[1]}</td></tr>`;
+      return `<tr><td class="mu">${r[0]}</td><td class="sf r">${r[1]}</td></tr>`;
+    }).join('')}
+    </tbody>
+    ${noDeductions ? '<tfoot><tr><td colspan="2" style="padding-top:10px;font-size:11px;color:var(--faint);font-style:italic">ANI equals gross income because no pension contributions or Gift Aid donations have been entered. Add salary sacrifice or SIPP contributions above to reduce your ANI.</td></tr></tfoot>' : ''}
+  `;
+}
+
+// ─── TAB 2: CHILD BENEFIT (HICBC) ────────────────────────────
+function renderHICBC(d, ani) {
+  const kids = d.kids;
+  const ent  = cbEntitlement(kids);
+
+  if (kids === 0) {
+    $('cb-alerts').innerHTML = alert_('blue','ℹ','No children entered','Set the number of children in the sidebar to see your child benefit position.');
+    $('cb-metrics').innerHTML = '';
+    $('cb-card').innerHTML = '';
+    return;
+  }
+
+  let clwPct = 0, clw = 0;
+  if (ani >= T.hicbc_end) { clwPct = 100; clw = ent; }
+  else if (ani > T.hicbc_start) {
+    clwPct = (ani - T.hicbc_start) / (T.hicbc_end - T.hicbc_start) * 100;
+    clw = ent * clwPct / 100;
+  }
+  const net = ent - clw;
+  const toFix = Math.max(0, ani - T.hicbc_start);
+
+  const cbMonthly = fmt(Math.round(ent/12));
+  const clwMonthly = fmt(Math.round(clw/12));
+  let al = '';
+  if (ani < T.hicbc_start) {
+    const gap = T.hicbc_start - ani;
+    al = alert_('green','✓',
+      `Full child benefit retained — ${fmt(ent)}/year (${cbMonthly}/month)`,
+      `Your ANI of ${fmt(ani)} is ${fmt(gap)} below the £60,000 threshold. You receive the full ${fmt(ent)}/year in child benefit with no charge. If income rises above £60,000, HMRC begins clawing it back at 1% per £200 over the threshold.`
+    );
+  } else if (ani < T.hicbc_end) {
+    al = alert_('amber','⚠',
+      `Losing ${fmt(Math.round(clw))}/year (${clwMonthly}/month) in child benefit — ${pct(clwPct)} clawed back`,
+      `Your ANI is ${fmt(ani - T.hicbc_start)} into the taper zone. HMRC is reclaiming ${fmt(Math.round(clw))} of your ${fmt(ent)} entitlement — that is ${clwMonthly} every month that leaves your household.
+      <br><br>To escape the charge entirely: a pension contribution of <strong>${fmt(toFix)}</strong> (${fmt(Math.round(toFix/12))}/month salary sacrifice) brings your ANI to exactly £60,000 and restores the full <strong>${fmt(ent)}/year</strong>. The tax relief makes the real cost significantly less than the headline figure.`
+    );
+  } else {
+    al = alert_('red','⚠',
+      `Full ${fmt(ent)}/year clawed back — ${cbMonthly}/month handed to HMRC for nothing`,
+      `Your ANI of ${fmt(ani)} is ${fmt(ani-T.hicbc_end)} above £80,000. Every penny of child benefit is taken back. You are entitled to ${fmt(ent)}/year on paper — but receive nothing.
+      <br><br>To fully restore it: reduce ANI by <strong>${fmt(ani - T.hicbc_start)}</strong> through pension contributions. Given the tax relief, this costs considerably less from your actual take-home than it sounds.`
+    );
+  }
+  $('cb-alerts').innerHTML = al;
+
+  $('cb-metrics').innerHTML = `
+    ${metric(fmt(ent),'Annual entitlement',kids + ' child' + (kids>1?'ren':''))}
+    ${metric(fmt(clw),'HICBC claw-back',pct(clwPct)+' of entitlement','color:var(--red)')}
+    ${metric(fmt(net),'Net benefit kept','After claw-back',net>0?'color:var(--green)':'color:var(--muted)')}
+    ${metric(ani<=T.hicbc_start?'—':fmt(toFix),'Pension to escape','Bring ANI to £60,000')}
+  `;
+
+  // Detail
+  let cbRows = `<tr><td class="mu">Eldest child (£25.60/week)</td><td></td><td class="sf r">${fmt(T.cb_eldest)}</td></tr>`;
+  if (kids > 1) cbRows += `<tr><td class="mu">${kids-1} additional child${kids>2?'ren':''} (£16.95/week)</td><td></td><td class="sf r">${fmt((kids-1)*T.cb_add)}</td></tr>`;
+  cbRows += `<tr><td class="tot" style="border-top:1px solid var(--border);padding-top:10px">Total entitlement</td><td></td><td class="sf r tot" style="border-top:1px solid var(--border);padding-top:10px">${fmt(ent)}</td></tr>`;
+  if (clw>0) cbRows += `<tr><td style="color:var(--red)">HICBC (${pct(clwPct)} clawed back)</td><td></td><td class="sf r neg">−${fmt(clw)}</td></tr>`;
+  cbRows += `<tr><td class="tot" style="border-top:1px solid var(--border);padding-top:10px">Net benefit kept</td><td></td><td class="sf r tot" style="border-top:1px solid var(--border);padding-top:10px;color:${net>0?'var(--green)':'var(--red)'}">${fmt(net)}</td></tr>`;
+
+  $('cb-card').innerHTML = `
+    <div class="card-head">How the charge is calculated</div>
+    <p style="font-size:13px;color:var(--muted);margin-bottom:16px;line-height:1.6">For every £200 of ANI above £60,000, HMRC claws back 1% of child benefit. At £80,000 it's fully repaid. With multiple children, the hidden marginal cost of each extra £1,000 of income is substantial — and often surprises people.</p>
+    <table class="dt"><thead><tr><th>Benefit</th><th></th><th style="text-align:right">Annual</th></tr></thead><tbody>${cbRows}</tbody></table>
+    <p style="font-size:11px;color:var(--faint);margin-top:12px">2025/26 rates shown — verify 2026/27 figures at gov.uk/child-benefit.</p>
+  `;
+}
+
+// ─── TAB 3: CHILDCARE ────────────────────────────────────────
+function renderChildcare(d, ani) {
+  const kids = d.kids;
+  const using = d.childcare;
+
+  if (kids === 0 && !using) {
+    $('cc-alerts').innerHTML = alert_('blue','ℹ','No children or childcare selected','Set children and childcare options in the sidebar to see your position.');
+    $('cc-metrics').innerHTML = '';
+    $('cc-card').innerHTML = '';
+    return;
+  }
+
+  const over = ani > T.cc_threshold;
+  const buffer = T.cc_threshold - ani;
+  const totalAtRisk = T.hrs30_val + Math.max(kids, 1) * T.tfc_bonus;
+  const toFix = Math.max(0, ani - T.cc_threshold);
+
+  let al = '';
+  if (!over) {
+    al = alert_('green','✓',
+      `Childcare benefits intact — worth up to ${fmt(totalAtRisk)}/year to your household`,
+      `Your ANI of ${fmt(ani)} is <strong>${fmt(-buffer)}</strong> below the £100,000 cliff. You have access to 30 hours free childcare and Tax-Free Childcare.
+      <br><br>Important: this is a cliff edge, not a taper. A pay rise, bonus, or any extra income of just ${fmt(-buffer+1)} tips you over and all benefits stop immediately. Review before accepting any pay increase near this level.`
+    );
+  } else {
+    const monthlyAtRisk = fmt(Math.round(totalAtRisk/12));
+    al = alert_('red','⚠',
+      `Over the childcare cliff — losing up to ${fmt(totalAtRisk)}/year (${monthlyAtRisk}/month)`,
+      `Your ANI is <strong>${fmt(pensionNeeded)}</strong> over £100,000. Unlike child benefit — which reduces gradually — this is an instant cliff edge. One pound over the line and everything stops.
+      <br><br>What you are losing: 30 hours free childcare (≈${fmt(T.hrs30_val)}/year) plus Tax-Free Childcare top-ups (up to ${fmt(Math.max(kids,1)*T.tfc_bonus)}/year per child). That is <strong>${monthlyAtRisk}/month</strong> your household is not receiving.
+      <br><br><strong>The fix:</strong> A pension contribution of <strong>${fmt(pensionNeeded)}</strong> (${fmt(Math.round(pensionNeeded/12))}/month salary sacrifice) drops your ANI to exactly £100,000 — and in the taper zone, much of it would have gone to tax anyway, making this one of the most efficient contributions you can make.`
+    );
+  }
+  // Partner check
+  const partnerANI = d.partner;
+  let partnerAlert = '';
+  if (partnerANI > 0) {
+    if (partnerANI >= T.cc_threshold) {
+      partnerAlert = `<div class="alert red"><div class="alert-ico">👫</div><div class="alert-body"><div class="alert-title">Partner is also over the childcare cliff</div><div class="alert-desc">Your partner's ANI of ${fmt(partnerANI)} exceeds £100,000. Both parents must independently be below the threshold — even if you bring yours down, childcare benefits are still lost. Your partner needs to reduce their ANI by ${fmt(partnerANI - T.cc_threshold)} too.</div></div></div>`;
+    } else if (partnerANI > T.cc_threshold - 5000) {
+      partnerAlert = `<div class="alert amber"><div class="alert-ico">👫</div><div class="alert-body"><div class="alert-title">Partner is close to the childcare cliff</div><div class="alert-desc">Your partner's ANI of ${fmt(partnerANI)} is only ${fmt(T.cc_threshold - partnerANI)} below £100,000. A bonus, pay rise, or rental income could push them over. Both parents must stay below the threshold.</div></div></div>`;
+    } else {
+      partnerAlert = `<div class="alert green"><div class="alert-ico">👫</div><div class="alert-body"><div class="alert-title">Partner safely below childcare threshold</div><div class="alert-desc">Partner's ANI of ${fmt(partnerANI)} is ${fmt(T.cc_threshold - partnerANI)} below £100,000. Both of you under the threshold — childcare eligibility depends on your own ANI only.</div></div></div>`;
+    }
+  }
+
+  $('cc-alerts').innerHTML = al + partnerAlert;
+
+  $('cc-metrics').innerHTML = `
+    ${metric(over?'Lost':'Eligible','30 hrs free childcare','≈'+fmt(T.hrs30_val)+'/yr value',over?'color:var(--red)':'color:var(--green)')}
+    ${metric(over?'Lost':'Eligible','Tax-Free Childcare','Up to '+fmt(Math.max(kids,1)*T.tfc_bonus)+'/yr bonus',over?'color:var(--red)':'color:var(--green)')}
+    ${metric(fmt(totalAtRisk),'Total at risk','Annual value',over?'color:var(--red)':'')}
+    ${metric(toFix>0?fmt(toFix):'—','Pension to reclaim','Drop ANI to £100,000')}
+  `;
+
+  $('cc-card').innerHTML = `
+    <div class="card-head">How the childcare cliff works</div>
+    <p style="font-size:13px;color:var(--muted);margin-bottom:16px;line-height:1.6">Unlike child benefit (which tapers), childcare benefits are a hard cliff. £99,999 ANI: full benefits. £100,001 ANI: zero. Both parents must <em>independently</em> be under £100,000 — a partner's income can trigger the loss even if yours is under the threshold.</p>
+    <table class="dt">
+      <thead><tr><th>Benefit</th><th style="text-align:right">Annual value</th><th style="text-align:right">Status</th></tr></thead>
+      <tbody>
+        <tr><td class="mu">30 hours free childcare (term-time)</td><td class="sf r">≈${fmt(T.hrs30_val)}</td><td style="text-align:right"><span class="chip ${over?'red':'green'}">${over?'Lost':'Eligible'}</span></td></tr>
+        <tr><td class="mu">Tax-Free Childcare (govt top-up)</td><td class="sf r">Up to ${fmt(Math.max(kids,1)*T.tfc_bonus)}</td><td style="text-align:right"><span class="chip ${over?'red':'green'}">${over?'Lost':'Eligible'}</span></td></tr>
+        <tr><td class="tot" style="border-top:1px solid var(--border);padding-top:10px">Total at risk</td><td class="sf r tot" style="border-top:1px solid var(--border);padding-top:10px">${fmt(totalAtRisk)}</td><td style="text-align:right;border-top:1px solid var(--border);padding-top:10px"><span class="chip ${over?'red':'green'}">${over?'At risk':'Safe'}</span></td></tr>
+      </tbody>
+    </table>
+    <p style="font-size:11px;color:var(--faint);margin-top:12px">30-hours value is an estimate — it varies by provider, location, and usage. Verify eligibility at childcarechoices.gov.uk</p>
+  `;
+}
+
+// ─── TAB 4: BONUS VS PENSION ─────────────────────────────────
+function renderBonus(d, ani) {
+  // Use the in-tab eval field first, fall back to sidebar bonus
+  const evalAmt = +($('bn_eval')?.value)||0;
+  const bonus = evalAmt > 0 ? evalAmt : d.bonus;
+  const isCommission = $('var_toggle')?.checked;
+
+  // Update label based on mode
+  const lbl = $('bn-eval-label');
+  if (lbl) lbl.innerHTML = (isCommission ? 'Commission amount to evaluate' : 'Bonus / commission amount') + ' <span class="lbl-period">one-off payment</span>';
+
+  if (bonus === 0) {
+    $('bn-alerts').innerHTML = alert_('blue','ℹ',
+      isCommission ? 'Enter a commission payment above to compare' : 'No amount entered',
+      isCommission
+        ? 'Each time commission lands, use this tab to decide whether to take it as cash or sacrifice it to pension. Enter the commission amount in the field above.'
+        : 'Enter a bonus or commission amount above to compare taking it as cash versus sacrificing it to pension.'
+    );
+    $('bn-compare').innerHTML = '';
+    $('bn-card').innerHTML = '';
+    return;
+  }
+
+  // Tax on the payment being evaluated
+  // Base: income without this payment; With: income including this payment
+  const evalAmt2 = +($('bn_eval')?.value)||0;
+  const baseIncome = evalAmt2 > 0
+    ? calcANI({ ...d, bonus: 0 })   // bn_eval is additive on top of existing income
+    : calcANI({ ...d, bonus: 0 });
+  const withIncome = evalAmt2 > 0
+    ? baseIncome + evalAmt2          // add eval amount on top
+    : ani;                           // sidebar bonus already in ani
+  const aniNB   = baseIncome;
+  const itNB    = calcIT(aniNB);
+  const itWB    = calcIT(withIncome);
+  const extraIT = itWB - itNB;
+  const baseSalaryForNI = evalAmt2 > 0 ? d.salary : d.salary;
+  const extraNI = calcNI(baseSalaryForNI + bonus) - calcNI(baseSalaryForNI);
+  const extraSL = calcSL(d.salary + bonus, d.loan) - calcSL(d.salary, d.loan);
+  const totalTax = extraIT + extraNI + extraSL;
+  const cashNet  = bonus - totalTax;
+  const effRate  = Math.round((totalTax / bonus) * 100);
+
+  // Employer NI saving (if bonus is sacrificed)
+  const empNI = Math.round(bonus * 0.138);
+
+  // Projection using sidebar retirement age
+  const projYears = Math.max(1, d.retage - d.age);
+  const proj = Math.round(bonus * Math.pow(1.07, projYears));
+
+  let al = '';
+  if (effRate >= 55) {
+    al = alert_('red','⚠',
+      `${effRate}% of your bonus goes to HMRC — you keep only ${fmt(cashNet)} from ${fmt(bonus)}`,
+      `Your bonus lands in the 60% trap zone. Taking it as cash: HMRC takes <strong>${fmt(totalTax)}</strong> before it reaches you — more than a higher rate taxpayer would pay, more than an additional rate taxpayer. You keep just <strong>${fmt(cashNet)}</strong>.
+      <br><br>Sacrificed to pension: the full <strong>${fmt(bonus)}</strong> lands in your pot, grows tax-free, and only gets taxed (at likely lower rates) when you draw it in retirement. The pension option is worth <strong>${fmt(bonus - cashNet)}</strong> more to you in this scenario.
+      <br><br>Ask your employer whether they pass on their NI saving of ≈<strong>${fmt(empNI)}</strong> — many do, which further increases the pension pot.`
+    );
+  } else if (effRate >= 42) {
+    al = alert_('amber','💡',
+      `${effRate}% of this bonus is lost as cash — ${fmt(totalTax)} in tax and NI`,
+      `As cash you receive ${fmt(cashNet)} from a ${fmt(bonus)} bonus. Sacrificed to pension: the full ${fmt(bonus)} works for you, tax-deferred. The difference is <strong>${fmt(bonus - cashNet)}</strong> — real money that pension keeps and cash doesn't. Ask your employer about passing on their NI saving (≈${fmt(empNI)}).`
+    );
+  } else {
+    al = alert_('blue','ℹ',
+      `${effRate}% effective rate — you keep ${fmt(cashNet)} as cash`,
+      `As cash: ${fmt(cashNet)} after tax and NI. As pension: the full ${fmt(bonus)} invested tax-free. If you have immediate cash needs, taking it as salary is reasonable — but the pension route gives you ${fmt(bonus - cashNet)} more to compound over time.`
+    );
+  }
+  $('bn-alerts').innerHTML = al;
+
+  $('bn-compare').innerHTML = `
+    <div class="cmp">
+      <div class="cmp-lbl">Take as cash</div>
+      <div class="cmp-big">${fmt(bonus)}</div>
+      <hr class="cmp-sep">
+      <div class="cmp-row"><span>Income tax</span><span style="color:var(--red)">−${fmt(extraIT)}</span></div>
+      <div class="cmp-row"><span>Employee NI</span><span style="color:var(--red)">−${fmt(extraNI)}</span></div>
+      <hr class="cmp-sep">
+      <div class="cmp-total"><span>You receive</span><span style="font-family:var(--serif)">${fmt(cashNet)}</span></div>
+      <div style="font-size:12px;color:var(--red);margin-top:6px">${effRate}% lost to tax &amp; NI</div>
+    </div>
+    <div class="cmp winner">
+      <div class="cmp-lbl">Sacrifice to pension</div>
+      <div class="cmp-big" style="color:var(--green)">${fmt(bonus)}</div>
+      <hr class="cmp-sep">
+      <div class="cmp-row"><span>Income tax</span><span style="color:var(--green)">£0</span></div>
+      <div class="cmp-row"><span>Employee NI</span><span style="color:var(--green)">£0</span></div>
+      <div class="cmp-row"><span>Employer NI saving</span><span style="color:var(--green)">≈+${fmt(empNI)}</span></div>
+      <hr class="cmp-sep">
+      <div class="cmp-total"><span>Into pension</span><span style="font-family:var(--serif);color:var(--green)">${fmt(bonus)}</span></div>
+      <div style="font-size:12px;color:var(--green);margin-top:6px">100% working for you, tax-free growth</div>
+    </div>
+  `;
+
+  $('bn-card').innerHTML = `
+    <div class="card-head">Long-term projection</div>
+    <p style="font-size:13px;color:var(--muted);line-height:1.6">If <strong style="color:var(--text)">${fmt(bonus)}</strong> goes into pension and grows at 7%/year, in ${projYears} years (to age ${d.retage}) it becomes approximately <strong style="color:var(--green);font-family:var(--serif);font-size:18px">${fmt(proj)}</strong>. Compare that to the ${fmt(cashNet)} you'd receive as cash today.</p>
+    <p style="font-size:11px;color:var(--faint);margin-top:12px">Projection: 7% annual growth, no inflation adjustment, no withdrawals. Employer NI saving of ≈13.8% is an estimate — check your employer's policy. Not financial advice.</p>
+  `;
+}
+
+// ─── TAB 5: MARGINAL RATE CHART ──────────────────────────────
+function renderChart(currentANI) {
+  const canvas = $('margChart');
+  if (!canvas) return;
+  const rect = canvas.parentElement.getBoundingClientRect();
+  const W = Math.floor(rect.width) || 620;
+  const H = 300;
+  canvas.width  = W * devicePixelRatio;
+  canvas.height = H * devicePixelRatio;
+  canvas.style.width  = W + 'px';
+  canvas.style.height = H + 'px';
+  const ctx = canvas.getContext('2d');
+  ctx.scale(devicePixelRatio, devicePixelRatio);
+
+  const pL=54, pR=20, pT=24, pB=44;
+  const cW = W - pL - pR;
+  const cH = H - pT - pB;
+  const MAX = 200000;
+  const YMAX = 70;
+
+  function tx(v){ return pL + (v/MAX)*cW }
+  function ty(r){ return pT + cH - (r/YMAX)*cH }
+
+  // Background zones
+  const zones = [
+    { from: T.hicbc_start, to: T.hicbc_end,  col:'rgba(184,117,20,0.07)' },
+    { from: T.pa_taper,    to: T.higher_top,  col:'rgba(176,58,46,0.07)'  },
+  ];
+  zones.forEach(z => {
+    ctx.fillStyle = z.col;
+    ctx.fillRect(tx(z.from), pT, tx(z.to)-tx(z.from), cH);
+  });
+
+  // Grid
+  [0,20,40,60].forEach(r => {
+    const y = ty(r);
+    ctx.strokeStyle = '#E2DDD5';
+    ctx.lineWidth = .5;
+    ctx.beginPath(); ctx.moveTo(pL,y); ctx.lineTo(pL+cW,y); ctx.stroke();
+    ctx.fillStyle = '#B0AAA4';
+    ctx.font = '11px DM Sans,sans-serif';
+    ctx.textAlign = 'right';
+    ctx.fillText(r+'%', pL-6, y+4);
+  });
+
+  // X grid + labels
+  [0,50000,100000,150000,200000].forEach(v => {
+    const x = tx(v);
+    ctx.strokeStyle = '#E2DDD5'; ctx.lineWidth = .5;
+    ctx.beginPath(); ctx.moveTo(x,pT); ctx.lineTo(x,pT+cH); ctx.stroke();
+    ctx.fillStyle = '#B0AAA4';
+    ctx.font = '11px DM Sans,sans-serif'; ctx.textAlign='center';
+    ctx.fillText(v===0?'£0':'£'+(v/1000)+'k', x, H-pB+14);
+  });
+
+  // Main line — compute rates numerically
+  const pts = [];
+  for (let s=0; s<=MAX; s+=500) {
+    const mr = marginalRate(s);
+    pts.push({x:s, y:mr});
+  }
+  ctx.beginPath(); ctx.strokeStyle='#1A1814'; ctx.lineWidth=2; ctx.lineJoin='round';
+  pts.forEach((p,i) => {
+    const x=tx(p.x), y=ty(p.y);
+    i===0 ? ctx.moveTo(x,y) : ctx.lineTo(x,y);
+  });
+  ctx.stroke();
+
+  // Current position dot
+  if (currentANI <= MAX) {
+    const mr = marginalRate(currentANI);
+    const cx = tx(currentANI), cy = ty(mr);
+    ctx.beginPath(); ctx.arc(cx,cy,5,0,Math.PI*2);
+    ctx.fillStyle='#1A1814'; ctx.fill();
+    ctx.font='500 12px DM Sans,sans-serif'; ctx.fillStyle='#1A1814';
+    ctx.textAlign = cx > W-120 ? 'right' : 'left';
+    ctx.fillText('You — '+mr+'%', cx+(cx>W-120?-10:10), cy-10);
+  }
+
+  // Zone labels
+  ctx.font='500 10px DM Sans,sans-serif';
+  ctx.textAlign='center';
+  ctx.fillStyle='#B87514';
+  ctx.fillText('HICBC zone', tx((T.hicbc_start+T.hicbc_end)/2), pT+13);
+  ctx.fillStyle='#B03A2E';
+  ctx.fillText('60% trap', tx((T.pa_taper+T.higher_top)/2), pT+13);
+
+  // X axis line
+  ctx.strokeStyle='#E2DDD5'; ctx.lineWidth=1;
+  ctx.beginPath(); ctx.moveTo(pL,pT+cH); ctx.lineTo(pL+cW,pT+cH); ctx.stroke();
+
+  // Zone summary
+  $('rate-zones').innerHTML = `
+    <div class="zone-card"><div class="zone-band">£0 – £12,570</div><div class="zone-rate">0%</div><div class="zone-desc">Personal allowance</div></div>
+    <div class="zone-card"><div class="zone-band">£12,571 – £50,270</div><div class="zone-rate">28%</div><div class="zone-desc">20% IT + 8% NI</div></div>
+    <div class="zone-card"><div class="zone-band">£50,271 – £99,999</div><div class="zone-rate">42%</div><div class="zone-desc">40% IT + 2% NI</div></div>
+    <div class="zone-card trap"><div class="zone-band">£100,000 – £125,140</div><div class="zone-rate">~60%</div><div class="zone-desc">PA taper + 40% IT + 2% NI</div></div>
+    <div class="zone-card"><div class="zone-band">£125,141+</div><div class="zone-rate">47%</div><div class="zone-desc">45% IT + 2% NI</div></div>
+  `;
+}
+
+// ─── HELPERS ─────────────────────────────────────────────────
+function alert_(type, ico, title, desc) {
+  return `<div class="alert ${type}"><div class="alert-ico">${ico}</div><div class="alert-body"><div class="alert-title">${title}</div><div class="alert-desc">${desc}</div></div></div>`;
+}
+function metric(val, lbl, sub, style='') {
+  return `<div class="metric"><div class="metric-lbl">${lbl}</div><div class="metric-num" style="${style}">${val}</div><div class="metric-sub">${sub}</div></div>`;
+}
+
+// ─── TAB SWITCHING ───────────────────────────────────────────
+const TABS = ['overview','chart','hicbc','childcare','bonus','carry','taper','isa','toolkit','sa'];
+function go(name) {
+  document.querySelectorAll('.tab-btn').forEach((b,i) => b.classList.toggle('active', TABS[i]===name));
+  document.querySelectorAll('.tab-pane').forEach(p => p.classList.toggle('active', p.id==='pane-'+name));
+  if (name==='chart')   setTimeout(()=>renderChart(calcANI(inp())), 30);
+  if (name==='carry')   renderCarry();
+  if (name==='taper')   renderTaper();
+  if (name==='toolkit') renderToolkit();
+  if (name==='isa')     renderISA();
+  if (name==='sa')      renderSA();
+}
+
+// ─── INIT ─────────────────────────────────────────────────────
+document.querySelectorAll('input,select').forEach(el => el.addEventListener('input', update));
+window.addEventListener('resize', () => { if ($('pane-chart').classList.contains('active')) renderChart(calcANI(inp())); });
+update();
+</script>
+
+<script src="suggestions.js" defer></script>
+</body>
+</html>
