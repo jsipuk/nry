@@ -1,53 +1,137 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en-GB">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Privacy &amp; Cookies — Not Rich Yet</title>
-<meta name="robots" content="noindex">
-<link href="https://fonts.googleapis.com/css2?family=Lora:wght@400;500;600&family=DM+Sans:opsz,wght@9..40,300;9..40,400;9..40,500&display=swap" rel="stylesheet">
+<title>Privacy | Not Rich Yet</title>
+<meta name="description" content="What Not Rich Yet does and does not collect. The calculators run in your browser and your figures are never sent anywhere.">
+<link rel="canonical" href="https://notrichyet.co.uk/privacy.html">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Not Rich Yet">
+<meta property="og:locale" content="en_GB">
+<meta property="og:title" content="Privacy at Not Rich Yet">
+<meta property="og:description" content="Your figures stay on your device.">
+<meta property="og:url" content="https://notrichyet.co.uk/privacy.html">
+<meta property="og:image" content="https://notrichyet.co.uk/og-image.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Not Rich Yet. Free UK tax tools for high earners.">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#F7F5F0">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="preload" href="fonts/lora.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="fonts/dm-sans.woff2" as="font" type="font/woff2" crossorigin>
 <style>
+@font-face{font-family:'Lora';src:url('fonts/lora.woff2') format('woff2');font-weight:400 700;font-style:normal;font-display:swap}
+@font-face{font-family:'DM Sans';src:url('fonts/dm-sans.woff2') format('woff2');font-weight:100 1000;font-style:normal;font-display:swap}
 *,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
-:root{--cream:#F7F5F0;--surface:#FFFFFF;--border:#E2DDD5;--text:#1A1814;--muted:#7A7570;--amber:#B87514;--serif:'Lora',Georgia,serif;--sans:'DM Sans',-apple-system,sans-serif}
-body{font-family:var(--sans);background:var(--cream);color:var(--text);font-size:15px;line-height:1.7}
-.wrap{max-width:680px;margin:0 auto;padding:30px 20px 60px}
-.brand{font-family:var(--serif);font-weight:600;font-size:18px;text-decoration:none;color:var(--text)}
+:root{
+  --cream:#F7F5F0;--cream-dark:#EEEAE2;--surface:#FFFFFF;
+  --border:#E2DDD5;--border-light:#EDE9E2;
+  --text:#1A1814;--muted:#6E6862;--faint:#6E6862;
+  --amber:#B87514;--amber-dark:#96600F;--amber-bg:#FEF8EE;--amber-border:#F5D89A;
+  --red:#B03A2E;--red-bg:#FEF0EE;--red-border:#F5B4AD;
+  --green:#256B4A;--green-bg:#EEF8F3;--green-border:#9FD4BC;
+  --blue:#1E4D8C;--blue-bg:#EEF3FB;--blue-border:#A0BCE8;
+  --serif:'Lora',Georgia,serif;--sans:'DM Sans',-apple-system,sans-serif;
+  --radius:10px;--radius-lg:14px;
+}
+html{-webkit-text-size-adjust:100%}
+body{font-family:var(--sans);background:var(--cream);color:var(--text);font-size:15px;line-height:1.6;-webkit-font-smoothing:antialiased}
+[hidden]{display:none !important}
+a:focus-visible,button:focus-visible,summary:focus-visible,input:focus-visible,select:focus-visible{outline:2px solid var(--text);outline-offset:2px}
+.skip{position:absolute;left:-9999px;top:8px;background:var(--text);color:var(--cream);padding:10px 16px;border-radius:8px;z-index:20}
+.skip:focus{left:12px}
+
+/* SITE NAV */
+.site-nav{display:flex;align-items:center;justify-content:space-between;gap:8px 24px;flex-wrap:wrap;padding:16px 0;border-bottom:1px solid var(--border)}
+.brand{font-family:var(--serif);font-weight:600;font-size:19px;letter-spacing:-0.4px;text-decoration:none;color:var(--text);white-space:nowrap}
 .brand span{color:var(--amber)}
-h1{font-family:var(--serif);font-weight:600;font-size:30px;letter-spacing:-0.8px;margin:30px 0 6px}
-.updated{font-size:12px;color:var(--muted);margin-bottom:26px}
-h2{font-family:var(--serif);font-weight:600;font-size:18px;margin:26px 0 8px}
-p{margin-bottom:12px;color:#3A352F}
-a{color:var(--amber)}
-.back{display:inline-block;margin-top:30px;font-size:13px;color:var(--muted);text-decoration:none}
+.nav-links{display:flex;gap:4px 20px;font-size:13px;font-weight:500;flex-wrap:wrap}
+.nav-links a{color:var(--muted);text-decoration:none;padding:4px 0;border-bottom:2px solid transparent;transition:color .15s}
+.nav-links a:hover{color:var(--text)}
+.nav-links a[aria-current]{color:var(--text);border-bottom-color:var(--amber)}
+.year-note{margin-top:14px;padding:10px 14px;border-radius:var(--radius);font-size:13px;line-height:1.5;background:var(--amber-bg);border:1px solid var(--amber-border);color:var(--text)}
+.year-note.stale{background:var(--red-bg);border-color:var(--red-border)}
+@media(max-width:620px){.nav-links{gap:2px 14px}}
+
+.wrap{max-width:760px;margin:0 auto;padding:0 20px}
+header{padding:36px 0 22px}
+h1{font-family:var(--serif);font-weight:600;font-size:34px;letter-spacing:-0.8px;line-height:1.12;margin-bottom:12px}
+.lede{font-size:15.5px;color:var(--muted);line-height:1.65;max-width:620px}
+h2{font-family:var(--serif);font-size:22px;font-weight:600;letter-spacing:-.3px;line-height:1.25;margin:30px 0 12px}
+p{line-height:1.7;margin-bottom:12px}
+p strong,li strong{font-weight:500}
+main ul:not(.changes){padding-left:20px;margin-bottom:12px}
+main ul:not(.changes) li{margin-bottom:6px;line-height:1.6}
+.changes{list-style:none;background:var(--surface);border:1px solid var(--border);border-radius:var(--radius-lg);padding:4px 22px;margin:0 0 12px}
+.changes li{padding:15px 0;border-bottom:1px solid var(--border-light)}
+.changes li:last-child{border-bottom:none}
+.changes h3{font-size:15px;font-weight:500;line-height:1.45;margin-bottom:3px}
+.changes p{font-size:14px;color:var(--muted);line-height:1.6;margin:0}
+.changes p + p{margin-top:4px}
+.changes a{color:var(--text)}
+.do{color:var(--green)}
+.scroll-x{overflow-x:auto}
+.card{background:var(--surface);border:1px solid var(--border);border-radius:var(--radius-lg);padding:8px 22px;margin-bottom:12px}
+table{width:100%;border-collapse:collapse;font-size:14px}
+th{text-align:left;font-size:12.5px;font-weight:500;color:var(--faint);padding:10px 10px 8px 0;border-bottom:1px solid var(--border)}
+td{padding:10px 10px 10px 0;border-bottom:1px solid var(--border-light);font-variant-numeric:tabular-nums}
+tr:last-child td{border-bottom:none}
+td.r,th.r{text-align:right}
+td:last-child,th:last-child{padding-right:0}
+.disclaimer{font-size:12.5px;color:var(--muted);line-height:1.6;background:var(--surface);border:1px solid var(--border);border-radius:var(--radius);padding:14px 18px;margin:26px 0}
+.disclaimer strong{color:var(--text);font-weight:500}
+footer{padding:8px 0 48px;font-size:12.5px;color:var(--faint);line-height:1.7;text-align:center}
+footer a{color:var(--muted)}
+main a{color:var(--text);text-underline-offset:2px}
+@media(max-width:620px){h1{font-size:28px}.changes,.card{padding-left:16px;padding-right:16px}}
 </style>
 </head>
 <body>
+<a class="skip" href="#main">Skip to content</a>
 <div class="wrap">
-  <a href="index.html" class="brand">Not Rich <span>Yet</span></a>
-  <h1>Privacy &amp; Cookies</h1>
-  <div class="updated">Last updated June 2026</div>
 
-  <p>This page explains what data Not Rich Yet collects and how it is used. The site is run by an individual and is kept deliberately simple.</p>
+  <nav class="site-nav" aria-label="Main">
+    <a href="index.html" class="brand">Not Rich <span>Yet</span></a>
+    <div class="nav-links">
+      <a href="tax-trap-calculator.html">60% trap</a>
+      <a href="childcare-cliff-calculator.html">Childcare</a>
+      <a href="child-benefit-calculator.html">Child benefit</a>
+      <a href="henry-calculator.html">HENRY</a>
+      <a href="whats-changing.html">Changes</a>
+    </div>
+  </nav>
 
-  <h2>The calculators run in your browser</h2>
-  <p>Every figure you enter into the calculators is processed locally in your own browser. Your income, pension and family details are never sent to or stored on any server. Close the tab and they are gone.</p>
+  <main id="main">
+  <header>
+    <h1>Privacy</h1>
+    <p class="lede">The short version: the numbers you type stay on your device, and this site does not track you.</p>
+  </header>
 
-  <h2>Cookies and analytics</h2>
-  <p>This site may use privacy-conscious analytics to understand which pages are visited and how people arrive, in aggregate. It may also use cookies served by advertising partners where ads are shown. You can control cookies through your browser settings, and a cookie banner will request consent where required.</p>
+  <h2>Your figures</h2>
+  <p>The calculators run in your own browser. Your income, pension and family details are not sent to a server or saved. Close the page and they are gone.</p>
+  <p>If you choose <strong>Copy a link to these numbers</strong>, your figures are written into the link itself, after the # sign. Browsers do not send that part of a link to websites, but anyone you share it with can read it. It may also stay in your browser history if you open it. The same happens when you move from one calculator to another, so that you do not have to type your numbers again.</p>
 
-  <h2>The mailing list</h2>
-  <p>If you submit your email address, it is used only to send occasional updates when tax-year figures change. It is stored with the email provider that powers the list and is never sold or shared. Every email includes an unsubscribe link.</p>
+  <h2>Cookies, analytics and adverts</h2>
+  <p>There are none. The site sets no cookies, runs no analytics and shows no adverts. If that changes, this page will change first, and the site will ask for your consent where the law requires it.</p>
 
-  <h2>Affiliate links</h2>
-  <p>Some links to financial products or advisers are affiliate or referral links, meaning the site may earn a commission at no extra cost to you. These are clearly intended to help you act on what the tools show, and their presence never changes the calculations. Not Rich Yet is an information service and does not provide regulated financial advice.</p>
+  <h2>Hosting</h2>
+  <p>The site is hosted on GitHub Pages. GitHub records visitors' IP addresses for security, as most web hosts do. Their <a href="https://docs.github.com/en/site-policy/privacy-policies/github-general-privacy-statement">privacy statement</a> explains how they use them. Fonts are served from this site, not from a third party.</p>
 
-  <h2>The suggestions box</h2>
-  <p>If you send a suggestion through the box in the corner, your message (and your email, only if you choose to add it) is passed to a third-party form processor and used solely to consider improvements to the tools. It is not added to any mailing list and is never sold or shared. Leave the email blank and the suggestion is effectively anonymous.</p>
+  <h2 id="partner-links">Partner links</h2>
+  <p>There are no paid links on the site today. If one is added, it will be labelled next to the link, and it will never change what a calculator tells you.</p>
+
+  <h2>Mailing list and suggestions</h2>
+  <p>Neither is running yet, so the site holds no email addresses or messages. This page will say who handles them before either one opens.</p>
 
   <h2>Your rights</h2>
-  <p>Under UK GDPR you can ask what data is held about you, request a correction, or ask for it to be deleted. Use the unsubscribe link, or get in touch via the contact route on the site.</p>
+  <p>UK data protection law lets you ask for a copy of data held about you, or for it to be corrected or deleted. This site holds none. If you have a concern about how a website uses your data, you can contact the <a href="https://ico.org.uk/make-a-complaint/">Information Commissioner's Office</a>.</p>
+  </main>
 
-  <a href="index.html" class="back">← Back to the tools</a>
+  <footer>Last updated 24 December 2026<br><a href="index.html">Not Rich Yet</a> · <a href="whats-changing.html">What's changing</a></footer>
 </div>
+<script src="suggestions.js" defer></script>
 </body>
 </html>

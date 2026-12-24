@@ -1,17 +1,17 @@
 /* ============================================================================
-   Not Rich Yet — Suggestions widget
+   Not Rich Yet: suggestions widget
    A discreet bottom-right button that opens a small form for user suggestions.
 
    ── SETUP (one step) ────────────────────────────────────────────────────────
    Submissions need a free form backend so they land somewhere you can review.
    Pick ONE provider, paste its endpoint into CONFIG.endpoint below, done.
 
-   Option A — Formspree (recommended: gives you a review dashboard)
+   Option A: Formspree (recommended: gives you a review dashboard)
      1. Sign up at formspree.io, create a form, copy its endpoint.
      2. Set endpoint to e.g. "https://formspree.io/f/abcdwxyz"
      Free tier covers 50 submissions/month.
 
-   Option B — Web3Forms (no account, unlimited, lands in your email)
+   Option B: Web3Forms (no account, unlimited, lands in your email)
      1. Get a free access key at web3forms.com (just enter your email).
      2. Set endpoint to "https://api.web3forms.com/submit"
      3. Set CONFIG.accessKey to your key.
@@ -31,9 +31,8 @@
     minChars: 4
   };
 
-  // Don't render if the endpoint hasn't been configured yet (avoids dead submissions).
+  // The button stays hidden until the endpoint above is set. Don't render if the endpoint hasn't been configured yet (avoids dead submissions).
   if (CONFIG.endpoint === "REPLACE_WITH_YOUR_FORM_ENDPOINT") {
-    console.info("[suggestions] Add your form endpoint in suggestions.js to enable the widget.");
     return;
   }
 
@@ -59,12 +58,12 @@
 
   .${PREFIX}-head{display:flex;justify-content:space-between;align-items:flex-start;margin-bottom:6px}
   .${PREFIX}-title{font-family:'Lora',Georgia,serif;font-size:18px;font-weight:600;letter-spacing:-.3px}
-  .${PREFIX}-close{background:none;border:none;color:#B0AAA4;font-size:22px;line-height:1;cursor:pointer;padding:0 2px}
+  .${PREFIX}-close{background:none;border:none;color:#6E6862;font-size:22px;line-height:1;cursor:pointer;padding:0 2px}
   .${PREFIX}-close:hover{color:#1A1814}
-  .${PREFIX}-blurb{font-size:12.5px;color:#7A7570;line-height:1.55;margin-bottom:14px}
+  .${PREFIX}-blurb{font-size:12.5px;color:#6E6862;line-height:1.55;margin-bottom:14px}
 
   .${PREFIX}-field{margin-bottom:10px}
-  .${PREFIX}-field label{display:block;font-size:11px;font-weight:500;color:#7A7570;margin-bottom:4px}
+  .${PREFIX}-field label{display:block;font-size:11px;font-weight:500;color:#6E6862;margin-bottom:4px}
   .${PREFIX}-panel select,.${PREFIX}-panel textarea,.${PREFIX}-panel input[type=email]{
     width:100%;padding:9px 11px;border:1px solid #E2DDD5;border-radius:8px;background:#F7F5F0;
     font-family:'DM Sans',-apple-system,sans-serif;font-size:14px;color:#1A1814;outline:none}
@@ -81,7 +80,7 @@
   .${PREFIX}-done{text-align:center;padding:8px 4px}
   .${PREFIX}-done-ico{font-size:26px;color:#256B4A;margin-bottom:8px}
   .${PREFIX}-done h4{font-family:'Lora',Georgia,serif;font-size:17px;font-weight:600;margin-bottom:5px}
-  .${PREFIX}-done p{font-size:12.5px;color:#7A7570;line-height:1.55}
+  .${PREFIX}-done p{font-size:12.5px;color:#6E6862;line-height:1.55}
   .${PREFIX}-err{font-size:12px;color:#B03A2E;margin-top:8px;text-align:center}
   `;
 
@@ -124,13 +123,13 @@
         '<textarea id="' + PREFIX + '-msg" name="message" placeholder="e.g. a take-home pay calculator for variable commission" required></textarea>' +
       "</div>" +
       '<div class="' + PREFIX + '-field">' +
-        '<label for="' + PREFIX + '-email">Email <span style="color:#B0AAA4;font-weight:400">— optional, only if you want a reply</span></label>' +
+        '<label for="' + PREFIX + '-email">Email <span style="color:#6E6862;font-weight:400">(optional, only if you want a reply)</span></label>' +
         '<input id="' + PREFIX + '-email" type="email" name="email" placeholder="you@example.com">' +
       "</div>" +
       // honeypot (named _gotcha for Formspree; bots fill it, humans never see it)
       '<input class="' + PREFIX + '-hp" type="text" name="_gotcha" tabindex="-1" autocomplete="off" aria-hidden="true">' +
       '<input type="hidden" name="page" value="">' +
-      '<input type="hidden" name="_subject" value="Not Rich Yet — new suggestion">' +
+      '<input type="hidden" name="_subject" value="Not Rich Yet: new suggestion">' +
       // access_key only used by Web3Forms; harmless to Formspree
       (CONFIG.accessKey ? '<input type="hidden" name="access_key" value="' + CONFIG.accessKey + '">' : "") +
       '<button class="' + PREFIX + '-submit" type="submit">Send suggestion</button>' +

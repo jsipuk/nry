@@ -1,408 +1,652 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en-GB">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>The 60% Tax Trap Escape Calculator — 2026/27</title>
-<meta name="description" content="Earn between £100,000 and £125,140? See exactly how much you lose to the 60% tax trap, and the precise pension contribution that escapes it. Free UK calculator for the 2026/27 tax year.">
+<title>60% Tax Trap Calculator 2026/27: £100k to £125,140 | Not Rich Yet</title>
+<meta name="description" content="Earn over £100,000? See what the 60% tax trap costs you this year, and exactly how much to pay into your pension to escape it. Free UK calculator for 2026/27, including Scotland.">
 <link rel="canonical" href="https://notrichyet.co.uk/tax-trap-calculator.html">
 <meta property="og:type" content="website">
-<meta property="og:title" content="The 60% Tax Trap Escape Calculator — 2026/27">
-<meta property="og:description" content="See how much the £100k personal-allowance taper is costing you, and the exact pension contribution to escape it.">
+<meta property="og:site_name" content="Not Rich Yet">
+<meta property="og:locale" content="en_GB">
+<meta property="og:title" content="60% Tax Trap Calculator 2026/27">
+<meta property="og:description" content="See what the £100k tax trap costs you, and the pension payment that gets you out.">
 <meta property="og:url" content="https://notrichyet.co.uk/tax-trap-calculator.html">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Lora:wght@400;500;600&family=DM+Sans:opsz,wght@9..40,300;9..40,400;9..40,500&display=swap" rel="stylesheet">
+<meta property="og:image" content="https://notrichyet.co.uk/og-image.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Not Rich Yet. Free UK tax tools for high earners.">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#F7F5F0">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="preload" href="fonts/lora.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="fonts/dm-sans.woff2" as="font" type="font/woff2" crossorigin>
 <style>
+@font-face{font-family:'Lora';src:url('fonts/lora.woff2') format('woff2');font-weight:400 700;font-style:normal;font-display:swap}
+@font-face{font-family:'DM Sans';src:url('fonts/dm-sans.woff2') format('woff2');font-weight:100 1000;font-style:normal;font-display:swap}
 *,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
-
 :root{
-  --cream:#F7F5F0;
-  --cream-dark:#EEEAE2;
-  --surface:#FFFFFF;
-  --border:#E2DDD5;
-  --border-light:#EDE9E2;
-  --text:#1A1814;
-  --muted:#7A7570;
-  --faint:#B0AAA4;
-  --amber:#B87514;
-  --amber-bg:#FEF8EE;
-  --amber-border:#F5D89A;
-  --red:#B03A2E;
-  --red-bg:#FEF0EE;
-  --red-border:#F5B4AD;
-  --green:#256B4A;
-  --green-bg:#EEF8F3;
-  --green-border:#9FD4BC;
-  --blue:#1E4D8C;
-  --blue-bg:#EEF3FB;
-  --blue-border:#A0BCE8;
-  --serif:'Lora',Georgia,serif;
-  --sans:'DM Sans',-apple-system,sans-serif;
-  --radius:10px;
-  --radius-lg:14px;
+  --cream:#F7F5F0;--cream-dark:#EEEAE2;--surface:#FFFFFF;
+  --border:#E2DDD5;--border-light:#EDE9E2;
+  --text:#1A1814;--muted:#6E6862;--faint:#6E6862;
+  --amber:#B87514;--amber-dark:#96600F;--amber-bg:#FEF8EE;--amber-border:#F5D89A;
+  --red:#B03A2E;--red-bg:#FEF0EE;--red-border:#F5B4AD;
+  --green:#256B4A;--green-bg:#EEF8F3;--green-border:#9FD4BC;
+  --blue:#1E4D8C;--blue-bg:#EEF3FB;--blue-border:#A0BCE8;
+  --serif:'Lora',Georgia,serif;--sans:'DM Sans',-apple-system,sans-serif;
+  --radius:10px;--radius-lg:14px;
 }
-
+html{-webkit-text-size-adjust:100%}
 body{font-family:var(--sans);background:var(--cream);color:var(--text);font-size:15px;line-height:1.6;-webkit-font-smoothing:antialiased}
+[hidden]{display:none !important}
+a:focus-visible,button:focus-visible,summary:focus-visible,input:focus-visible,select:focus-visible{outline:2px solid var(--text);outline-offset:2px}
+.skip{position:absolute;left:-9999px;top:8px;background:var(--text);color:var(--cream);padding:10px 16px;border-radius:8px;z-index:20}
+.skip:focus{left:12px}
+
+/* SITE NAV */
+.site-nav{display:flex;align-items:center;justify-content:space-between;gap:8px 24px;flex-wrap:wrap;padding:16px 0;border-bottom:1px solid var(--border)}
+.brand{font-family:var(--serif);font-weight:600;font-size:19px;letter-spacing:-0.4px;text-decoration:none;color:var(--text);white-space:nowrap}
+.brand span{color:var(--amber)}
+.nav-links{display:flex;gap:4px 20px;font-size:13px;font-weight:500;flex-wrap:wrap}
+.nav-links a{color:var(--muted);text-decoration:none;padding:4px 0;border-bottom:2px solid transparent;transition:color .15s}
+.nav-links a:hover{color:var(--text)}
+.nav-links a[aria-current]{color:var(--text);border-bottom-color:var(--amber)}
+.year-note{margin-top:14px;padding:10px 14px;border-radius:var(--radius);font-size:13px;line-height:1.5;background:var(--amber-bg);border:1px solid var(--amber-border);color:var(--text)}
+.year-note.stale{background:var(--red-bg);border-color:var(--red-border)}
+@media(max-width:620px){.nav-links{gap:2px 14px}}
 
 .wrap{max-width:760px;margin:0 auto;padding:0 20px}
 
-/* HEADER */
-header{padding:40px 0 26px;text-align:center}
-.eyebrow{
-  display:inline-block;font-size:10px;font-weight:500;
-  letter-spacing:0.1em;text-transform:uppercase;color:var(--muted);
-  background:var(--surface);border:1px solid var(--border);
-  padding:4px 11px;border-radius:5px;margin-bottom:18px;
-}
-h1{font-family:var(--serif);font-weight:600;font-size:34px;letter-spacing:-0.8px;line-height:1.12;margin-bottom:12px}
-.lede{font-size:15px;color:var(--muted);max-width:520px;margin:0 auto;line-height:1.65}
+header{padding:34px 0 24px;text-align:center}
+.eyebrow{display:inline-block;font-size:11px;font-weight:500;letter-spacing:0.08em;text-transform:uppercase;color:var(--muted);background:var(--surface);border:1px solid var(--border);padding:4px 11px;border-radius:5px;margin-bottom:16px}
+h1{font-family:var(--serif);font-weight:600;font-size:34px;letter-spacing:-0.8px;line-height:1.12;margin-bottom:12px;text-wrap:balance}
+.lede{font-size:15px;color:var(--muted);max-width:540px;margin:0 auto;line-height:1.65}
 
 /* INPUTS */
-.inputs{
-  background:var(--surface);border:1px solid var(--border);
-  border-radius:var(--radius-lg);padding:22px 24px;margin-bottom:14px;
-}
-.inputs-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:16px}
-.field label{display:block;font-size:12px;font-weight:500;color:var(--muted);margin-bottom:5px}
-.field .hint{font-weight:400;color:var(--faint)}
+.inputs{background:var(--surface);border:1px solid var(--border);border-radius:var(--radius-lg);padding:22px 24px;margin-bottom:14px}
+.in-group{margin-bottom:20px}
+.in-group-label{font-size:11px;font-weight:500;letter-spacing:.06em;text-transform:uppercase;color:var(--faint);margin-bottom:12px}
+.inputs-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:14px;align-items:end}
+.field label{display:block;font-size:13px;font-weight:500;color:var(--text);margin-bottom:5px;line-height:1.4}
+.hint{display:block;font-weight:400;font-size:12px;color:var(--faint)}
 .prefix-wrap{position:relative}
-.prefix-wrap::before{content:'£';position:absolute;left:11px;top:50%;transform:translateY(-50%);color:var(--muted);font-size:14px;pointer-events:none;z-index:1}
-.prefix-wrap input{padding-left:27px !important}
-input[type=number]{
-  width:100%;padding:10px 12px;
-  border:1px solid var(--border);border-radius:8px;background:var(--cream);
-  font-family:var(--sans);font-size:15px;color:var(--text);
-  outline:none;transition:border-color .15s,background .15s;
-  -moz-appearance:textfield;appearance:none;
-}
-input[type=number]:focus{border-color:var(--text);background:var(--surface)}
-input[type=number]::-webkit-outer-spin-button,input[type=number]::-webkit-inner-spin-button{-webkit-appearance:none}
+.prefix-wrap::before{content:'£';position:absolute;left:12px;top:50%;transform:translateY(-50%);color:var(--muted);font-size:15px;pointer-events:none;z-index:1}
+.prefix-wrap input{padding-left:27px}
+.inputs input,.inputs select{width:100%;padding:10px 12px;border:1px solid var(--border);border-radius:8px;background:var(--cream);font-family:var(--sans);font-size:16px;color:var(--text);transition:border-color .15s,background .15s;appearance:none;-webkit-appearance:none}
+.inputs .prefix-wrap input{padding-left:27px}
+.inputs input::placeholder{color:#8A847D}
+.inputs input:focus,.inputs select:focus{border-color:var(--text);background-color:var(--surface)}
+.inputs select{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8'%3E%3Cpath d='M1 1l5 5 5-5' stroke='%236E6862' stroke-width='1.5' fill='none' stroke-linecap='round'/%3E%3C/svg%3E");background-repeat:no-repeat;background-position:right 12px center;padding-right:30px;cursor:pointer}
+.more{margin-top:16px;border-top:1px solid var(--border-light);padding-top:12px}
+.more summary{font-size:13px;font-weight:500;color:var(--muted);cursor:pointer;padding:4px 0}
+.more summary:hover{color:var(--text)}
+.more[open] summary{margin-bottom:12px}
 
-/* HERO RESULT */
-.hero{
-  background:var(--surface);border:1px solid var(--border);
-  border-radius:var(--radius-lg);padding:26px 24px;margin-bottom:14px;
-  border-left-width:4px;transition:border-color .25s;
-}
+/* RESULT */
+.hero{background:var(--surface);border:1px solid var(--border);border-radius:var(--radius-lg);padding:26px 24px;margin-bottom:14px;border-left-width:4px;transition:border-color .25s}
 .hero.ok{border-left-color:var(--green)}
 .hero.warn{border-left-color:var(--amber)}
 .hero.danger{border-left-color:var(--red)}
-.hero-label{font-size:11px;font-weight:500;letter-spacing:0.07em;text-transform:uppercase;color:var(--muted);margin-bottom:8px}
-.hero-val{font-family:var(--serif);font-size:42px;font-weight:600;letter-spacing:-1.4px;line-height:1.05;margin-bottom:8px}
+.hero-label{font-size:12px;font-weight:500;color:var(--muted);margin-bottom:8px}
+.hero-val{font-family:var(--serif);font-size:40px;font-weight:600;letter-spacing:-1.3px;line-height:1.06;margin-bottom:10px}
 .hero.ok .hero-val{color:var(--green)}
-.hero.warn .hero-val{color:var(--amber)}
+.hero.warn .hero-val{color:var(--amber-dark)}
 .hero.danger .hero-val{color:var(--red)}
-.hero-desc{font-size:14px;color:var(--muted);line-height:1.6}
+.hero-desc{font-size:15px;color:var(--muted);line-height:1.6}
 .hero-desc strong{color:var(--text);font-weight:500}
+.share-row{display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin-top:16px}
+.share-btn{font-family:var(--sans);font-size:13px;font-weight:500;color:var(--text);background:var(--cream);border:1px solid var(--border);border-radius:8px;padding:8px 14px;cursor:pointer}
+.share-btn:hover{background:var(--cream-dark)}
+#share-note{font-size:12px;color:var(--muted)}
 
-/* BAND STRIP */
-.strip-card{background:var(--surface);border:1px solid var(--border);border-radius:var(--radius-lg);padding:22px 24px 18px;margin-bottom:14px}
-.card-head{font-size:10px;font-weight:500;letter-spacing:.07em;text-transform:uppercase;color:var(--faint);margin-bottom:16px}
-.strip{position:relative;height:34px;border-radius:6px;background:var(--cream-dark);display:flex;margin-top:22px}
+/* CARDS */
+.panel{background:var(--surface);border:1px solid var(--border);border-radius:var(--radius-lg);padding:20px 24px;margin-bottom:14px}
+.card-head{font-size:15px;font-weight:500;color:var(--text);margin-bottom:12px}
+.parent-row{display:flex;align-items:center;justify-content:space-between;gap:4px 12px;flex-wrap:wrap;padding:9px 0;border-bottom:1px solid var(--border-light)}
+.parent-row:last-child{border-bottom:none}
+.parent-name{font-size:14px;font-weight:500}
+.parent-ani{font-size:13px;color:var(--muted);font-variant-numeric:tabular-nums}
+.chip{font-size:12px;font-weight:500;padding:3px 10px;border-radius:20px}
+.chip.ok{background:var(--green-bg);color:var(--green);border:1px solid var(--green-border)}
+.chip.warn{background:var(--amber-bg);color:var(--amber-dark);border:1px solid var(--amber-border)}
+.chip.over{background:var(--red-bg);color:var(--red);border:1px solid var(--red-border)}
+
+/* STRIP */
+.strip{position:relative;height:34px;border-radius:6px;background:var(--cream-dark);display:flex;margin-top:36px}
 .strip-seg{height:100%}
 .strip-marker{position:absolute;top:-6px;bottom:-6px;width:2px;background:var(--text);z-index:3}
-.strip-marker::after{content:'';position:absolute;top:-5px;left:50%;transform:translateX(-50%);width:11px;height:11px;border-radius:50%;background:var(--text);border:2px solid var(--surface)}
-.strip-you{position:absolute;top:-26px;transform:translateX(-50%);font-size:11px;font-weight:500;white-space:nowrap;background:var(--text);color:var(--surface);padding:2px 7px;border-radius:4px;z-index:4}
-.strip-scale{display:flex;justify-content:space-between;margin-top:9px;font-size:10px;color:var(--faint)}
-.strip-legend{display:flex;gap:16px;flex-wrap:wrap;margin-top:14px;font-size:11px;color:var(--muted)}
+.strip-you{position:absolute;top:-24px;left:50%;transform:translateX(-50%);font-size:12px;font-weight:500;line-height:1.4;white-space:nowrap;background:var(--text);color:var(--surface);padding:2px 7px;border-radius:4px}
+.strip-you.end{left:auto;right:-2px;transform:none}
+.strip-you.start{left:-2px;transform:none}
+.strip-scale{position:relative;height:18px;margin-top:9px;font-size:11px;color:var(--faint)}
+.strip-scale span{position:absolute;transform:translateX(-50%)}
+.strip-scale span.first{transform:none}
+.strip-legend{display:flex;gap:6px 16px;flex-wrap:wrap;margin-top:10px;font-size:12px;color:var(--muted)}
 .strip-legend span{display:inline-flex;align-items:center;gap:6px}
-.dot{width:9px;height:9px;border-radius:2px;display:inline-block}
+.dot{width:10px;height:10px;border-radius:2px;display:inline-block}
 
 /* METRICS */
-.metrics{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px;margin-bottom:14px}
+.metrics{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-bottom:14px}
 .metric{background:var(--surface);border:1px solid var(--border);border-radius:var(--radius);padding:15px 16px}
-.metric-lbl{font-size:11px;font-weight:500;color:var(--muted);margin-bottom:6px}
-.metric-num{font-family:var(--serif);font-size:23px;font-weight:500;letter-spacing:-.5px;line-height:1}
-.metric-sub{font-size:11px;color:var(--faint);margin-top:5px}
+.metric-lbl{font-size:12px;font-weight:500;color:var(--muted);margin-bottom:6px;line-height:1.35}
+.metric-num{font-family:var(--serif);font-size:23px;font-weight:500;letter-spacing:-.5px;line-height:1.1}
+.metric-sub{font-size:12px;color:var(--faint);margin-top:5px;line-height:1.4}
 
-/* ESCAPE CARD */
+/* BREAKDOWN */
+.bd-row{display:flex;justify-content:space-between;align-items:baseline;gap:16px;padding:9px 0;font-size:14px;border-bottom:1px solid var(--border-light)}
+.bd-row small{display:block;font-size:12px;color:var(--faint)}
+.bd-row .val{font-variant-numeric:tabular-nums;font-weight:500;white-space:nowrap}
+.bd-row.neg .lbl,.bd-row.neg .val{color:var(--red)}
+.bd-row.total{border-bottom:none;border-top:2px solid var(--border);margin-top:4px;padding-top:12px;font-size:15px;font-weight:500}
+.bd-row.total .val{font-variant-numeric:normal;font-family:var(--serif);font-size:20px;font-weight:600;color:var(--green)}
+.bd-row.total.lost .val{color:var(--red)}
+
+/* ESCAPE */
 .escape{background:var(--green-bg);border:1px solid var(--green-border);border-radius:var(--radius-lg);padding:22px 24px;margin-bottom:14px}
-.escape.hide{display:none}
-.escape-head{font-size:10px;font-weight:500;letter-spacing:.07em;text-transform:uppercase;color:var(--green);margin-bottom:12px}
-.escape p{font-size:14px;color:var(--text);line-height:1.65;margin-bottom:10px}
+.escape h2{font-family:var(--serif);font-size:20px;font-weight:600;letter-spacing:-.3px;color:var(--green);margin-bottom:8px;line-height:1.25}
+.escape p{font-size:14px;line-height:1.65;margin-bottom:10px}
 .escape p:last-child{margin-bottom:0}
 .escape strong{font-weight:600}
-.escape .big{font-family:var(--serif);color:var(--green);font-size:18px;font-weight:600}
+.escape .pnote{font-size:13px;color:var(--text);background:var(--amber-bg);border:1px solid var(--amber-border);border-radius:8px;padding:9px 12px}
+.escape .small{font-size:13px;color:var(--muted)}
+.escape a{color:var(--green);font-weight:500}
+.ways{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:14px 0}
+.way{background:var(--surface);border:1px solid var(--green-border);border-radius:var(--radius);padding:16px;display:flex;flex-direction:column}
+.way h3{font-size:14px;font-weight:600;margin-bottom:8px}
+.way dl{margin-bottom:10px}
+.way dl div{display:flex;justify-content:space-between;gap:12px;font-size:13px;padding:5px 0;border-bottom:1px solid var(--border-light)}
+.way dt{color:var(--muted)}
+.way dd{font-variant-numeric:tabular-nums;font-weight:500;white-space:nowrap}
+.way dl .sum{border-bottom:none;font-size:14px;padding-top:8px}
+.way .sum dt{color:var(--text);font-weight:500}
+.way .sum dd{font-family:var(--serif);font-size:18px;font-weight:600;color:var(--green);font-variant-numeric:normal}
+.way p{font-size:12.5px;color:var(--muted);line-height:1.55}
 
-/* CTA */
-.cta{background:var(--text);color:var(--cream);border-radius:var(--radius-lg);padding:24px;margin-bottom:14px;text-align:center}
-.cta h3{font-family:var(--serif);font-weight:500;font-size:19px;margin-bottom:6px;color:var(--surface)}
-.cta p{font-size:13px;color:#C9C3BA;margin-bottom:16px;max-width:440px;margin-left:auto;margin-right:auto}
-.cta-btns{display:flex;gap:10px;justify-content:center;flex-wrap:wrap}
-.btn{display:inline-block;padding:11px 20px;border-radius:8px;font-family:var(--sans);font-size:13px;font-weight:500;text-decoration:none;cursor:pointer;transition:opacity .15s}
-.btn:hover{opacity:.88}
-.btn-primary{background:var(--amber);color:#fff}
-.btn-ghost{background:transparent;color:var(--cream);border:1px solid #4A453E}
+/* HELP */
+.steps{background:var(--text);color:var(--cream);border-radius:var(--radius-lg);padding:24px;margin-bottom:14px}
+.steps h2{font-family:var(--serif);font-weight:500;font-size:20px;margin-bottom:12px;color:var(--surface)}
+.steps ol{padding-left:20px;font-size:14px;line-height:1.6;color:#DDD7CD}
+.steps li{margin-bottom:8px}
+.steps strong{color:var(--surface);font-weight:500}
+.steps a{color:#F0C27A}
+.siblings{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-bottom:14px}
+.sib{background:var(--surface);border:1px solid var(--border);border-radius:var(--radius-lg);padding:18px 20px;text-decoration:none;color:inherit;transition:border-color .15s}
+.sib:hover{border-color:var(--text)}
+.sib .t{display:block;font-family:var(--serif);font-size:16px;font-weight:500;margin-bottom:3px;line-height:1.3}
+.sib .d{display:block;font-size:13px;color:var(--muted);line-height:1.5}
 
-/* HENRY LINK */
-.henry-link{background:var(--surface);border:1px solid var(--border);border-radius:var(--radius-lg);padding:20px 24px;margin-bottom:14px;display:flex;align-items:center;gap:18px;justify-content:space-between;flex-wrap:wrap}
-.henry-link-text{flex:1;min-width:240px}
-.henry-link-text .t{font-family:var(--serif);font-size:16px;font-weight:500;margin-bottom:3px}
-.henry-link-text .d{font-size:13px;color:var(--muted);line-height:1.55}
-.henry-link a{white-space:nowrap;background:var(--cream);border:1px solid var(--border);color:var(--text);padding:10px 16px;border-radius:8px;font-size:13px;font-weight:500;text-decoration:none;transition:background .15s}
-.henry-link a:hover{background:var(--cream-dark)}
-
-/* EXPLAINER */
 .explain{margin-bottom:18px}
-.explain details{background:var(--surface);border:1px solid var(--border);border-radius:var(--radius);margin-bottom:8px;overflow:hidden}
-.explain summary{padding:14px 18px;font-size:14px;font-weight:500;cursor:pointer;list-style:none;display:flex;justify-content:space-between;align-items:center}
+.explain h2{font-family:var(--serif);font-size:20px;font-weight:600;letter-spacing:-.3px;margin:26px 0 12px}
+.explain details{background:var(--surface);border:1px solid var(--border);border-radius:var(--radius);margin-bottom:8px}
+.explain summary{padding:14px 18px;font-size:14px;font-weight:500;cursor:pointer;list-style:none;display:flex;justify-content:space-between;align-items:center;gap:12px}
 .explain summary::-webkit-details-marker{display:none}
 .explain summary::after{content:'+';color:var(--faint);font-size:18px;font-weight:400}
 .explain details[open] summary::after{content:'−'}
-.explain .body{padding:0 18px 16px;font-size:13.5px;color:var(--muted);line-height:1.65}
+.explain .body{padding:0 18px 16px;font-size:14px;color:var(--muted);line-height:1.65}
 .explain .body strong{color:var(--text);font-weight:500}
+.explain .body a{color:var(--text)}
+.explain .body ul{padding-left:18px}
 
-/* FOOTER */
-footer{padding:8px 0 48px;font-size:11.5px;color:var(--faint);line-height:1.6;text-align:center}
+.disclaimer{background:var(--surface);border:1px solid var(--border);border-radius:var(--radius);padding:14px 18px;margin-bottom:16px;font-size:12.5px;color:var(--muted);line-height:1.6}
+.disclaimer strong{color:var(--text)}
+footer{padding:8px 0 48px;font-size:12.5px;color:var(--faint);line-height:1.7;text-align:center}
 footer a{color:var(--muted)}
-.disclaimer{background:var(--surface);border:1px solid var(--border);border-radius:var(--radius);padding:14px 18px;margin-bottom:16px;font-size:11.5px;color:var(--muted);line-height:1.6;text-align:left}
 
-@media(max-width:560px){
+@media(max-width:620px){
   h1{font-size:27px}
-  .hero-val{font-size:34px}
+  header{padding:26px 0 20px}
+  .hero-val{font-size:32px}
+  .metrics,.inputs-grid.two{grid-template-columns:1fr 1fr}
+  .inputs-grid.kids{grid-template-columns:repeat(3,1fr);gap:10px}
+  .ways,.siblings{grid-template-columns:1fr}
+  .inputs,.panel,.escape,.steps,.hero{padding-left:18px;padding-right:18px}
 }
 </style>
 </head>
 <body>
+<a class="skip" href="#main">Skip to content</a>
 <div class="wrap">
 
+  <nav class="site-nav" aria-label="Main">
+    <a href="index.html" class="brand">Not Rich <span>Yet</span></a>
+    <div class="nav-links">
+      <a href="tax-trap-calculator.html" aria-current="page">60% trap</a>
+      <a href="childcare-cliff-calculator.html">Childcare</a>
+      <a href="child-benefit-calculator.html">Child benefit</a>
+      <a href="henry-calculator.html">HENRY</a>
+      <a href="whats-changing.html">Changes</a>
+    </div>
+  </nav>
+  <div id="year-note" role="region" aria-label="Tax year deadline" hidden></div>
+
+  <main id="main">
   <header>
     <span class="eyebrow">UK · 2026/27 tax year</span>
-    <h1>The 60% Tax Trap Escape Calculator</h1>
-    <p class="lede">Earn over £100,000 and a hidden 60% marginal rate quietly eats your pay. See exactly what it costs you, and the precise pension contribution that escapes it.</p>
+    <h1>60% tax trap calculator</h1>
+    <p class="lede">Between £100,000 and £125,140 you lose your tax-free allowance as you earn, so each extra £100 is taxed at £60. See what it costs you, and what to pay into your pension to stop it.</p>
   </header>
 
   <div class="inputs">
     <div class="inputs-grid">
-      <div class="field">
-        <label for="salary">Annual salary</label>
-        <div class="prefix-wrap"><input type="number" id="salary" value="115000" min="0" step="1000"></div>
-      </div>
-      <div class="field">
-        <label for="bonus">Bonus / one-off <span class="hint">optional</span></label>
-        <div class="prefix-wrap"><input type="number" id="bonus" value="0" min="0" step="500"></div>
-      </div>
-      <div class="field">
-        <label for="pension">Pension already paid <span class="hint">salary sacrifice / gross</span></label>
-        <div class="prefix-wrap"><input type="number" id="pension" value="0" min="0" step="500"></div>
-      </div>
+      <div class="field"><label for="salary">Salary <span class="hint">before tax</span></label><div class="prefix-wrap"><input type="text" inputmode="decimal" autocomplete="off" class="money" id="salary" value="115,000" placeholder="0"></div></div>
+      <div class="field"><label for="bonus">Bonus or commission <span class="hint">this tax year</span></label><div class="prefix-wrap"><input type="text" inputmode="decimal" autocomplete="off" class="money" id="bonus" value="" placeholder="0"></div></div>
+      <div class="field"><label for="region">Where you live <span class="hint">sets your tax bands</span></label><select id="region"><option value="ruk">England, Wales or NI</option><option value="scot">Scotland</option></select></div>
     </div>
+    <details class="more" id="more">
+      <summary>Add other income, or pension you have already paid</summary>
+      <div class="inputs-grid">
+        <div class="field"><label for="other">Other taxable income <span class="hint">rent, interest, dividends</span></label><div class="prefix-wrap"><input type="text" inputmode="decimal" autocomplete="off" class="money" id="other" value="" placeholder="0"></div></div>
+        <div class="field"><label for="sac">Salary sacrifice this year <span class="hint">leaves your pay before tax</span></label><div class="prefix-wrap"><input type="text" inputmode="decimal" autocomplete="off" class="money" id="sac" value="" placeholder="0"></div></div>
+        <div class="field"><label for="sipp">Paid into a personal pension <span class="hint">what left your bank account</span></label><div class="prefix-wrap"><input type="text" inputmode="decimal" autocomplete="off" class="money" id="sipp" value="" placeholder="0"></div></div>
+      </div>
+    </details>
   </div>
 
-  <div class="hero" id="hero">
+  <div class="hero" id="hero" role="status" aria-live="polite">
     <div class="hero-label" id="hero-label">Your position</div>
-    <div class="hero-val" id="hero-val">—</div>
+    <div class="hero-val" id="hero-val">Working it out</div>
     <div class="hero-desc" id="hero-desc"></div>
-  </div>
-
-  <div class="strip-card">
-    <div class="card-head">Where you sit</div>
-    <div class="strip" id="strip"></div>
-    <div class="strip-scale"><span>£0</span><span>£50k</span><span>£100k</span><span>£125k</span><span>£150k</span></div>
-    <div class="strip-legend">
-      <span><i class="dot" style="background:#D9E8DF"></i> Below the trap</span>
-      <span><i class="dot" style="background:#F2C9C3"></i> 60% trap zone (£100k–£125,140)</span>
-      <span><i class="dot" style="background:#E4D5BE"></i> 45% additional rate</span>
-    </div>
   </div>
 
   <div class="metrics" id="metrics"></div>
 
-  <div class="escape" id="escape">
-    <div class="escape-head">Your escape route</div>
+  <section class="escape" id="escape" aria-labelledby="escape-title">
+    <h2 id="escape-title">Your way out</h2>
     <div id="escape-body"></div>
+  </section>
+
+  <div class="share-row" style="margin:0 0 16px">
+    <button type="button" class="share-btn" id="share">Copy a link to these numbers</button>
+    <span id="share-note" role="status"></span>
   </div>
 
-  <div class="cta">
-    <h3>Ready to act on this?</h3>
-    <p>The contribution above only works if you actually make it. Compare pension providers, or speak to a regulated adviser if your situation is complex (bonuses, multiple income sources, the annual allowance taper).</p>
-    <div class="cta-btns">
-      <!-- AFFILIATE / LEAD-GEN SLOT: wire these href values to your chosen partner links -->
-      <a class="btn btn-primary" href="#" rel="sponsored nofollow">Compare SIPP providers</a>
-      <a class="btn btn-ghost" href="#" rel="sponsored nofollow">Find an FCA-regulated adviser</a>
+  <div class="panel">
+    <h2 class="card-head">Where you sit</h2>
+    <div class="strip" id="strip"></div>
+    <div class="strip-scale" id="strip-scale"></div>
+    <div class="strip-legend">
+      <span><i class="dot" style="background:#D9E8DF"></i> Below the trap</span>
+      <span><i class="dot" style="background:#F2C9C3"></i> <span id="trap-key">60% trap zone</span></span>
+      <span><i class="dot" style="background:#E4D5BE"></i> <span id="top-key">45% additional rate</span></span>
     </div>
   </div>
 
-  <div class="henry-link">
-    <div class="henry-link-text">
-      <div class="t">This is just the headline</div>
-      <div class="d">The trap rarely travels alone. See your full position — child benefit, the £100k childcare cliff, annual allowance taper and more — in the complete HENRY calculator.</div>
-    </div>
-    <a href="henry-calculator.html">Open HENRY →</a>
+  <div class="steps">
+    <h2>What to do next</h2>
+    <ol>
+      <li><strong>Estimate the full year.</strong> Include any bonus, share vesting, rent, savings interest and dividends you expect before 5 April. They all count.</li>
+      <li><strong>Pick a route.</strong> Salary sacrifice is usually cheapest because it saves National Insurance too. Payroll needs notice, so ask early.</li>
+      <li><strong>Short of time?</strong> A personal pension payment can be made up to 5 April, as long as it reaches the provider by then.</li>
+      <li><strong>Large or complicated amounts?</strong> <a href="https://www.fca.org.uk/consumers/finding-adviser">Find a regulated adviser</a> before you move money. Pension savings are locked away until at least 55, rising to 57 from April 2028.</li>
+    </ol>
+  </div>
+  <!-- PARTNER SLOT: when you have a partner link, add it below as
+       <p><a href="PARTNER_URL" rel="sponsored nofollow">Link text</a> (we may earn a commission)</p>
+       and update the "Partner links" section of privacy.html. -->
+
+  <div class="siblings">
+    <a class="sib" href="childcare-cliff-calculator.html"><span class="t">The £100k childcare cliff</span><span class="d">£1 over the line can cost all your childcare support.</span></a>
+    <a class="sib" href="child-benefit-calculator.html"><span class="t">The child benefit charge</span><span class="d">Over £60,000, HMRC starts taking it back.</span></a>
+    <a class="sib" href="henry-calculator.html"><span class="t">The HENRY calculator</span><span class="d">Every threshold together, plus bonus and pension planning.</span></a>
   </div>
 
-  <div class="explain">
+  <section class="explain">
+    <h2>Common questions</h2>
     <details>
       <summary>Why is the rate 60% and not 40%?</summary>
-      <div class="body">Above £100,000 you lose £1 of your £12,570 tax-free Personal Allowance for every £2 you earn. That lost £1 becomes taxable at 40%, on top of the 40% you already pay on the £2 itself. The combined effect is 60p of tax on every extra £2, an effective <strong>60% marginal rate</strong>. Add 2% employee National Insurance and it is closer to <strong>62%</strong>. Oddly, this middle band is taxed harder than the 45% additional rate above £125,140.</div>
-    </details>
-    <details>
-      <summary>How does a pension contribution escape it?</summary>
-      <div class="body">HMRC decides your Personal Allowance using your <strong>adjusted net income</strong>, which is your income minus gross pension contributions and Gift Aid. Paying into a pension lowers that figure. Bring it back to £100,000 and your full allowance is restored, reversing the taper. Inside the trap zone, every £1 you contribute is relieved at roughly 60%, so the real cost to you is far lower than the headline amount.</div>
+      <div class="body">Above £100,000 you lose £1 of your £12,570 tax-free allowance for every £2 you earn. So an extra £2 costs you 80p of tax on the £2 itself, plus 40p on the £1 of allowance you lost. That is £1.20 on £2, an effective <strong>60%</strong>. National Insurance adds 2% on pay, making <strong>62%</strong>. In Scotland the 45% advanced rate applies in this range, so it is 67.5%, or 69.5% with National Insurance.</div>
     </details>
     <details>
       <summary>What counts towards the £100,000?</summary>
-      <div class="body">Adjusted net income includes salary, bonuses, self-employed profit, rental income, dividends above the £500 allowance, and savings interest above your allowance. It is reduced by gross personal pension contributions and Gift Aid donations. Employer pension contributions do not count as your income, and salary sacrifice reduces your taxable salary directly, which is why it is such an effective lever here.</div>
+      <div class="body">HMRC uses your <strong>adjusted net income</strong>. That is all your taxable income: salary, bonus, taxable benefits, self-employed profit, rent, savings interest and dividends. Interest and dividends count in full, even the part covered by a tax-free allowance. ISA income does not count. You then take off personal pension payments and Gift Aid donations, each with the basic-rate tax added back. Salary sacrifice never counts in the first place.</div>
     </details>
-  </div>
+    <details>
+      <summary>Does Gift Aid work as well?</summary>
+      <div class="body">Yes. A £100 Gift Aid donation reduces your adjusted net income by £125, exactly like a £100 payment into a personal pension. The difference is that the money goes to the charity instead of your future self.</div>
+    </details>
+    <details>
+      <summary>Will salary sacrifice always work this well?</summary>
+      <div class="body">It will still bring your income under £100,000. From <strong>6 April 2029</strong>, though, you and your employer will pay National Insurance on anything you sacrifice into a pension above £2,000 a year. For most people in the trap that costs an extra 2% of the amount. <a href="whats-changing.html">See what else is changing</a>.</div>
+    </details>
+    <details>
+      <summary>Where do these numbers come from?</summary>
+      <div class="body">Every rate and threshold was checked against these gov.uk pages on 24 December 2026:<ul><li><a href="https://www.gov.uk/income-tax-rates">Income Tax rates and allowances</a></li><li><a href="https://www.gov.uk/scottish-income-tax">Income Tax in Scotland</a></li><li><a href="https://www.gov.uk/guidance/adjusted-net-income">Adjusted net income</a></li><li><a href="https://www.gov.uk/guidance/rates-and-thresholds-for-employers-2026-to-2027">National Insurance rates</a></li><li><a href="https://www.gov.uk/tax-on-your-private-pension/pension-tax-relief">Tax relief on pension contributions</a></li><li><a href="https://www.gov.uk/tax-on-your-private-pension/annual-allowance">Pension annual allowance</a></li></ul></div>
+    </details>
+  </section>
 
-  <div class="disclaimer">
-    <strong>Not financial advice.</strong> This is an educational tool that applies published HMRC rules for the 2026/27 tax year (England, Wales and Northern Ireland). It assumes employee earnings and does not model Scottish income tax bands, the pension annual allowance taper, or every income type. Figures are estimates, rounded, and may not reflect your full circumstances. Check official guidance at gov.uk or speak to a qualified, FCA-regulated adviser before acting.
-  </div>
+  <div class="disclaimer"><strong>Not financial advice.</strong> This is an educational estimate using published rules for the 2026/27 tax year. It assumes you are an employee under State Pension age and taxes other income at the main rates, so dividends are slightly overstated here (the HENRY calculator taxes them at their own rates). Check gov.uk or speak to an FCA-regulated adviser before acting.</div>
+  </main>
 
   <footer>
-    2026/27 figures: Personal Allowance £12,570, taper £100,000–£125,140 · Last reviewed July 2026 · Part of the <a href="index.html">Not Rich Yet</a> UK tax toolkit
+    2026/27 tax year · Rates checked against gov.uk on 24 December 2026<br>
+    <a href="index.html">Not Rich Yet</a> · <a href="whats-changing.html">What's changing</a> · <a href="privacy.html">Privacy</a>
   </footer>
 
 </div>
 
 <script>
-// ─── ENGINE (shared with the HENRY calculator — single source of truth) ──
+// ═══ ENGINE START ═══════════════════════════════════════════════════════════
+// Tax year 2026/27. This block is identical in every page that calculates.
+// Change it in one, change it in all: _tests/run.js fails if they drift apart.
+// Every figure below was read from gov.uk on 24 December 2026.
 const T = {
-  pa:          12570,
-  basic_top:   50270,
-  higher_top:  125140,
-  rate_basic:  0.20,
-  rate_higher: 0.40,
-  rate_add:    0.45,
-  ni_pt:       12570,
-  ni_uel:      50270,
-  ni_basic:    0.08,
-  ni_higher:   0.02,
-  pa_taper:    100000,
-  pa_gone:     125140,
-  pension_aa:  60000,
+  year: '2026/27',
+  year_ends: '2027-04-05',
+  // Income tax (England, Wales, Northern Ireland)
+  pa: 12570, basic_top: 50270, higher_top: 125140,
+  rate_basic: 0.20, rate_higher: 0.40, rate_add: 0.45,
+  pa_taper: 100000, pa_gone: 125140,
+  // Scottish income tax: [band width of taxable income, rate]
+  scot: [[3967, 0.19], [12989, 0.20], [14136, 0.21], [31338, 0.42], [62710, 0.45], [Infinity, 0.48]],
+  // Dividends and savings (same across the UK)
+  div_allowance: 500, div_rates: [0.1075, 0.3575, 0.3935],
+  psa_basic: 1000, psa_higher: 500, sav_starting: 5000,
+  // National Insurance
+  ni_pt: 12570, ni_uel: 50270, ni_basic: 0.08, ni_higher: 0.02, ni_employer: 0.15,
+  // Child benefit. 53 payment weeks in 2026/27, as HMRC's own calculator uses
+  hicbc_start: 60000, hicbc_end: 80000, cb_weeks: 53, cb_eldest_wk: 27.05, cb_add_wk: 17.90,
+  // Childcare
+  cc_limit: 100000, cc_min_earn: 10574.72, cc_weeks: 38, tfc_max: 2000,
+  // Pensions
+  pension_aa: 60000, aa_floor: 10000, aa_threshold: 200000, aa_adjusted: 260000,
 };
 
-const fmt = n => '£' + Math.round(n).toLocaleString('en-GB');
-const pct = n => Math.round(n) + '%';
-const $ = id => document.getElementById(id);
-
-function calcPA(ani){
+function calcPA(ani) {
   if (ani >= T.pa_gone) return 0;
   if (ani > T.pa_taper) return Math.max(0, T.pa - Math.floor((ani - T.pa_taper) / 2));
   return T.pa;
 }
-function calcIT(ani){
+function calcIT(ani) {
   const pa = calcPA(ani);
-  // The basic-rate band keeps its fixed £37,700 width and sits on top of whatever
-  // PA remains. So as the allowance tapers away, the 40% threshold moves DOWN with
-  // it — which is what taxes the withdrawn allowance at 40% and produces the true
-  // 60% effective marginal rate between £100,000 and £125,140.
-  const higherStart = pa + (T.basic_top - T.pa); // £37,700 band width
+  // Do not simplify this. The basic-rate band keeps its fixed £37,700 width and sits
+  // on top of whatever allowance remains, so as the allowance tapers away the 40%
+  // threshold moves DOWN with it. That is what taxes the withdrawn allowance at 40%
+  // and produces the true 60% rate between £100,000 and £125,140.
+  const higherStart = pa + (T.basic_top - T.pa);
   const inBasic  = Math.max(0, Math.min(ani, higherStart)  - pa);
   const inHigher = Math.max(0, Math.min(ani, T.higher_top) - higherStart);
   const inAdd    = Math.max(0, ani - T.higher_top);
   return Math.round(inBasic * T.rate_basic + inHigher * T.rate_higher + inAdd * T.rate_add);
 }
-function calcNI(salary){
-  if (salary <= T.ni_pt) return 0;
-  const low  = (Math.min(salary, T.ni_uel) - T.ni_pt) * T.ni_basic;
-  const high = Math.max(0, salary - T.ni_uel) * T.ni_higher;
+// Tax on taxable income (after the allowance). Works for both sets of bands.
+function bands(scot) {
+  return scot ? T.scot : [[T.basic_top - T.pa, T.rate_basic], [T.higher_top - (T.basic_top - T.pa), T.rate_higher], [Infinity, T.rate_add]];
+}
+function taxOn(taxable, scot) {
+  let left = Math.max(0, taxable), tax = 0;
+  for (const [width, rate] of bands(scot)) {
+    const slice = Math.min(left, width);
+    tax += slice * rate;
+    left -= slice;
+    if (left <= 0) break;
+  }
+  return tax;
+}
+function incomeTax(ani, scot) {
+  return scot ? Math.round(taxOn(ani - calcPA(ani), true)) : calcIT(ani);
+}
+// Income tax on the next £1. Inside the taper that £1 also exposes 50p of allowance.
+function marginalIT(ani, scot) {
+  const taxable = ani - calcPA(ani);
+  if (taxable < 0) return 0;
+  let edge = 0, rate = 0;
+  for (const [width, r] of bands(scot)) { edge += width; rate = r; if (taxable < edge) break; }
+  return ani >= T.pa_taper && ani < T.pa_gone ? rate * 1.5 : rate;
+}
+// What the loss of the allowance adds to the tax bill
+function taperCost(ani, scot) {
+  return ani <= T.pa_taper ? 0 : Math.round(taxOn(ani - calcPA(ani), scot) - taxOn(ani - T.pa, scot));
+}
+function calcNI(pay) {
+  if (pay <= T.ni_pt) return 0;
+  const low  = (Math.min(pay, T.ni_uel) - T.ni_pt) * T.ni_basic;
+  const high = Math.max(0, pay - T.ni_uel) * T.ni_higher;
   return Math.round(low + high);
 }
-function marginalRate(ani){
-  const d = 200;
-  const itRate = (calcIT(ani + d) - calcIT(ani)) / d;
-  const niRate = ani < T.ni_uel ? T.ni_basic : T.ni_higher;
-  return Math.round((itRate + niRate) * 100);
+function marginalNI(pay) { return pay < T.ni_pt ? 0 : pay < T.ni_uel ? T.ni_basic : T.ni_higher; }
+function takeHome(pay, scot) { return pay - incomeTax(pay, scot) - calcNI(pay); }
+
+function cbEntitlement(kids) {
+  return kids > 0 ? T.cb_weeks * (T.cb_eldest_wk + (kids - 1) * T.cb_add_wk) : 0;
 }
-
-// ─── RENDER ──────────────────────────────────────────────────────────────
-function update(){
-  const salary  = +$('salary').value || 0;
-  const bonus   = +$('bonus').value || 0;
-  const pension = +$('pension').value || 0;
-  const ani = Math.max(0, salary + bonus - pension);
-
-  const pa       = calcPA(ani);
-  const paLost   = T.pa - pa;
-  const inTrap   = ani > T.pa_taper && ani <= T.pa_gone;
-  const aboveTrap= ani > T.pa_gone;
-  const mr       = marginalRate(ani);
-
-  // Escape contribution to bring ANI to exactly £100,000
-  const escapeAmt = Math.max(0, ani - T.pa_taper);
-  // Income-tax saving from that contribution (captures the 60% effect via the taper)
-  const taxSaved  = calcIT(ani) - calcIT(T.pa_taper);
-  const netCost   = escapeAmt - taxSaved;
-  const effRelief = escapeAmt > 0 ? Math.round((taxSaved / escapeAmt) * 100) : 0;
-
-  // HERO
-  const hero = $('hero');
-  if (escapeAmt === 0){
-    const buffer = T.pa_taper - ani;
-    hero.className = buffer < 5000 ? 'hero warn' : 'hero ok';
-    $('hero-label').textContent = 'Your position';
-    if (buffer < 5000){
-      $('hero-val').textContent = fmt(buffer) + ' of headroom';
-      $('hero-desc').innerHTML = `You are clear of the trap, but only just. Your adjusted net income is <strong>${fmt(ani)}</strong> — a bonus, pay rise or extra income of <strong>${fmt(buffer + 1)}</strong> would tip you into the 60% zone. Worth watching before you accept anything that pushes you over £100,000.`;
-    } else {
-      $('hero-val').textContent = 'Clear of the trap';
-      $('hero-desc').innerHTML = `Your adjusted net income of <strong>${fmt(ani)}</strong> sits <strong>${fmt(buffer)}</strong> below the £100,000 threshold, so you keep your full Personal Allowance. Nothing to escape here — though if your income tends to spike, keep this page handy for the year it does.`;
-    }
-  } else {
-    hero.className = 'hero danger';
-    $('hero-label').textContent = aboveTrap ? 'Personal allowance lost' : 'You are in the 60% trap';
-    $('hero-val').textContent = fmt(paLost) + ' allowance lost';
-    if (aboveTrap){
-      $('hero-desc').innerHTML = `At <strong>${fmt(ani)}</strong> your Personal Allowance is gone entirely. Income above £125,140 is taxed at 45%, but the band you passed through on the way — £100,000 to £125,140 — cost you an effective 60%. Contributions that pull you back down reclaim that allowance pound for pound.`;
-    } else {
-      $('hero-desc').innerHTML = `Your adjusted net income of <strong>${fmt(ani)}</strong> is <strong>${fmt(escapeAmt)}</strong> into the trap. Every extra £2 here costs you £1 of allowance, so you are paying an effective <strong>${mr}% marginal rate</strong> — more than someone earning twice as much. The good news: this is one of the easiest traps to escape.`;
-    }
-  }
-
-  // STRIP
-  const MAX = 150000;
-  const px = v => Math.min(100, (v / MAX) * 100);
-  const youPct = Math.min(98, px(ani));
-  $('strip').innerHTML =
-    `<div class="strip-seg" style="width:${px(T.pa_taper)}%;background:#D9E8DF;border-radius:6px 0 0 6px"></div>`+
-    `<div class="strip-seg" style="width:${px(T.pa_gone)-px(T.pa_taper)}%;background:#F2C9C3"></div>`+
-    `<div class="strip-seg" style="flex:1;background:#E4D5BE;border-radius:0 6px 6px 0"></div>`+
-    `<div class="strip-marker" style="left:${youPct}%"><span class="strip-you">You · ${fmt(ani)}</span></div>`;
-
-  // METRICS
-  $('metrics').innerHTML =
-    metric(paLost > 0 ? fmt(paLost) : '£0', 'Allowance lost', paLost > 0 ? 'Of your £12,570' : 'Full allowance kept', paLost > 0 ? 'color:var(--red)' : 'color:var(--green)') +
-    metric(mr + '%', 'Marginal rate', inTrap ? 'On your next £1' : (aboveTrap ? 'Additional rate band' : 'On your next £1'), inTrap ? 'color:var(--red)' : '') +
-    metric(escapeAmt > 0 ? fmt(escapeAmt) : '—', 'Pension to escape', escapeAmt > 0 ? 'Brings ANI to £100,000' : 'Already clear') +
-    metric(escapeAmt > 0 ? fmt(netCost) : '—', 'Real cost to you', escapeAmt > 0 ? 'After income-tax relief' : '—', escapeAmt > 0 ? 'color:var(--green)' : '');
-
-  // ESCAPE CARD
-  const esc = $('escape');
-  if (escapeAmt > 0){
-    esc.classList.remove('hide');
-    const aaWarn = escapeAmt > T.pension_aa
-      ? `<p style="font-size:12px;color:var(--amber)"><strong>Heads up:</strong> escaping fully needs ${fmt(escapeAmt)}, which is above the £60,000 annual allowance. You may need unused allowance carried forward from earlier years, or to escape partially. The full HENRY calculator models carry-forward.</p>`
-      : '';
-    $('escape-body').innerHTML =
-      `<p>Pay <span class="big">${fmt(escapeAmt)}</span> into your pension (ideally by salary sacrifice) and your adjusted net income drops to exactly £100,000. Your full <strong>£12,570</strong> Personal Allowance comes back.</p>`+
-      `<p>Income tax saved: <strong>${fmt(taxSaved)}</strong>. That is an effective <strong>${effRelief}% relief</strong> on the contribution — so ${fmt(escapeAmt)} into your pension really costs you about <span class="big">${fmt(netCost)}</span> in take-home pay. Employee National Insurance relief via salary sacrifice makes it cheaper still.</p>`+
-      aaWarn;
-  } else {
-    esc.classList.add('hide');
-  }
+// 1% of the benefit for each whole £200 of adjusted net income above £60,000
+function hicbcPct(ani) {
+  return ani <= T.hicbc_start ? 0 : Math.min(100, Math.floor((ani - T.hicbc_start) / 200));
 }
+function hicbcCharge(ani, kids) { return Math.floor(cbEntitlement(kids) * hicbcPct(ani) / 100); }
 
-function metric(val, lbl, sub, style=''){
+// Pension annual allowance. The taper bites only when BOTH tests are met.
+function annualAllowance(threshold, adjusted) {
+  if (threshold <= T.aa_threshold || adjusted <= T.aa_adjusted) return T.pension_aa;
+  return Math.max(T.aa_floor, T.pension_aa - Math.floor((adjusted - T.aa_adjusted) / 2));
+}
+// ═══ ENGINE END ═════════════════════════════════════════════════════════════
+
+const FIELDS = ["salary", "bonus", "region", "other", "sac", "sipp"];
+
+// ─── PAGE HELPERS ───────────────────────────────────────────────────────────
+const $ = id => document.getElementById(id);
+const fmt = n => (n < 0 ? '−£' : '£') + Math.abs(Math.round(n)).toLocaleString('en-GB');
+const rate = r => (Math.round(r * 1000) / 10).toString().replace(/\.0$/, '') + '%';
+// Reads "115,000", "£115000" or "115k"
+function parseNum(s) {
+  const m = String(s == null ? '' : s).toLowerCase().replace(/[£,\s]/g, '').match(/^(\d*\.?\d+)(k?)/);
+  return m ? +m[1] * (m[2] ? 1000 : 1) : 0;
+}
+const num = id => parseNum($(id).value);
+function tidy(el) {
+  const v = parseNum(el.value);
+  el.value = v ? v.toLocaleString('en-GB', { maximumFractionDigits: 2 }) : '';
+}
+document.querySelectorAll('input.money').forEach(tidy);
+document.addEventListener('focusout', e => { if (e.target.matches && e.target.matches('input.money')) tidy(e.target); });
+
+// Time left to act. Payslips are counted from next month, because this month's
+// payroll has usually closed by the time someone asks for a change.
+function yearClock() {
+  const now = new Date(), end = new Date(T.year_ends + 'T23:59:59');
+  const over = now > end;
+  const days = over ? 0 : Math.max(0, Math.ceil((end - now) / 864e5) - 1);
+  const slips = over ? 0 : Math.max(0, (end.getFullYear() - now.getFullYear()) * 12 + 2 - now.getMonth());
+  return { over, days, slips };
+}
+(function () {
+  const c = yearClock(), el = $('year-note');
+  if (!el) return;
+  if (c.over) {
+    el.className = 'year-note stale';
+    el.innerHTML = '<strong>These are 2026/27 figures.</strong> That tax year ended on 5 April 2027. Use them to look back, not to plan this year.';
+  } else if (c.days <= 120) {
+    el.className = 'year-note';
+    el.innerHTML = '<strong>' + (c.days === 0 ? 'Last day' : c.days + (c.days === 1 ? ' day' : ' days') + ' left') + ' in this tax year.</strong> Pension payments must arrive by 5 April 2027 to count for 2026/27.';
+  } else return;
+  el.hidden = false;
+})();
+
+// ─── SHAREABLE LINKS ────────────────────────────────────────────────────────
+// Numbers travel after the # in the address, which browsers never send to a server.
+function readLink() {
+  const q = new URLSearchParams(location.hash.slice(1));
+  FIELDS.forEach(id => {
+    if (!q.has(id)) return;
+    const el = $(id), v = q.get(id);
+    if (el.tagName === 'SELECT') { if ([...el.options].some(o => o.value === v)) el.value = v; }
+    else if (/^\d{1,9}(\.\d{1,2})?$/.test(v)) { el.value = v; tidy(el); }
+  });
+  // The childcare page asks for a nation, the others for a tax region
+  if (!q.has('nation') && q.get('region') === 'scot' && $('nation')) $('nation').value = 'scot';
+  if (!q.has('region') && q.has('nation') && $('region')) $('region').value = q.get('nation') === 'scot' ? 'scot' : 'ruk';
+  const more = $('more');
+  if (more && [...more.querySelectorAll('input')].some(i => i.value)) more.open = true;
+}
+function linkFor(page) {
+  const q = new URLSearchParams();
+  FIELDS.forEach(id => {
+    const el = $(id), v = el.tagName === 'SELECT' ? el.value : parseNum(el.value);
+    if (v) q.set(id, v);
+  });
+  if (typeof addToLink === 'function') addToLink(q, page);
+  return page + '#' + q.toString();
+}
+if ($('share')) $('share').addEventListener('click', async () => {
+  const url = linkFor(location.href.split('#')[0]), note = $('share-note');
+  try {
+    await navigator.clipboard.writeText(url);
+    note.textContent = 'Link copied. It contains the numbers you typed, so choose who you send it to.';
+  } catch (e) {
+    history.replaceState(null, '', url);
+    note.textContent = 'Copy the link from your address bar. It contains the numbers you typed.';
+  }
+});
+window.addEventListener('hashchange', () => { readLink(); update(); });
+// Moving to another calculator takes your numbers with you
+let touched = location.hash.length > 1;
+document.addEventListener('input', () => { touched = true; });
+document.addEventListener('click', e => {
+  const a = touched && e.target.closest && e.target.closest('a[href*="calculator.html"]');
+  if (!a) return;
+  const [page, hash] = a.getAttribute('href').split('#');
+  const tab = new URLSearchParams(hash || '').get('tab');
+  a.href = linkFor(page) + (tab ? '&tab=' + tab : '');
+}, true);
+
+// ─── SHARED BLOCKS ──────────────────────────────────────────────────────────
+function metric(val, lbl, sub, style = '') {
   return `<div class="metric"><div class="metric-lbl">${lbl}</div><div class="metric-num" style="${style}">${val}</div><div class="metric-sub">${sub}</div></div>`;
 }
+function scale(marks, max) {
+  return marks.map(([v, lbl]) => `<span style="left:${v / max * 100}%"${v === 0 ? ' class="first"' : ''}>${lbl}</span>`).join('');
+}
 
-document.querySelectorAll('input').forEach(el => el.addEventListener('input', update));
+// The two ways to get money into a pension, side by side.
+// amount = gross contribution, itSaved = income tax saved, niSaved = employee NI saved
+function waysTable(amount, itSaved, niSaved, extra) {
+  const c = yearClock(), pay = amount * 0.8, topUp = amount - pay, claim = Math.max(0, itSaved - topUp);
+  const e = extra || 0;
+  const slips = c.slips > 0
+    ? `About ${fmt(amount / c.slips)} from each of ${c.slips === 1 ? 'the 1 payslip' : 'the ' + c.slips + ' payslips'} left after this month`
+    : 'Too late for most payrolls this tax year, so use the other route';
+  return `<div class="ways">
+    <div class="way"><h3>By salary sacrifice</h3>
+      <dl><div><dt>Leaves your gross pay</dt><dd>${fmt(amount)}</dd></div>
+      <div><dt>Income tax and NI saved</dt><dd>${fmt(itSaved + niSaved)}</dd></div>
+      ${e ? `<div><dt>Child benefit kept</dt><dd>${fmt(e)}</dd></div>` : ''}
+      <div class="sum"><dt>Real cost to you</dt><dd>${fmt(amount - itSaved - niSaved - e)}</dd></div></dl>
+      <p>Ask payroll or HR to change your sacrifice. ${slips}. Nothing to claim afterwards.</p></div>
+    <div class="way"><h3>By personal pension (SIPP)</h3>
+      <dl><div><dt>Leaves your bank account</dt><dd>${fmt(pay)}</dd></div>
+      <div><dt>Provider adds 20% relief</dt><dd>${fmt(topUp)}</dd></div>
+      <div><dt>You claim back from HMRC</dt><dd>${fmt(claim)}</dd></div>
+      ${e ? `<div><dt>Child benefit kept</dt><dd>${fmt(e)}</dd></div>` : ''}
+      <div class="sum"><dt>Real cost to you</dt><dd>${fmt(pay - claim - e)}</dd></div></dl>
+      <p>The extra relief is not automatic. Claim it on your tax return, or <a href="https://www.gov.uk/guidance/claim-tax-relief-on-your-private-pension-payments">online with HMRC</a> if you do not file one.</p></div>
+  </div>`;
+}
+// Warnings that apply to any large contribution
+function pensionLimits(amount, already, earnings, income) {
+  let out = '';
+  if (amount > earnings) out += `<p class="pnote"><strong>Check your earnings.</strong> You only get tax relief on personal contributions up to what you earn in the year, so ${fmt(amount)} may not be possible.</p>`;
+  if (amount + already > T.pension_aa) out += `<p class="pnote"><strong>Over the £60,000 allowance.</strong> With what you have already paid, this comes to ${fmt(amount + already)} before any employer money. You would need <a href="henry-calculator.html#tab=carry">unused allowance from earlier years</a>.</p>`;
+  else out += `<p class="small">Your employer's contributions also count towards the £60,000 annual allowance.</p>`;
+  if (income > T.aa_threshold) out += `<p class="pnote"><strong>Income over £200,000.</strong> Your own allowance may be lower than £60,000. <a href="henry-calculator.html#tab=taper">Check the taper first</a>.</p>`;
+  return out;
+}
+
+// ─── RENDER ─────────────────────────────────────────────────────────────────
+function update() {
+  const scot = $('region').value === 'scot';
+  const gross = num('salary') + num('bonus'), other = num('other');
+  const sac = Math.min(num('sac'), gross), ras = num('sipp') * 1.25;
+  const pay = gross - sac;                       // what National Insurance is charged on
+  const ani = Math.max(0, pay + other - ras);
+
+  const pa = calcPA(ani), paLost = T.pa - pa;
+  const above = ani >= T.pa_gone, over = ani > T.pa_taper;
+  const mr = marginalIT(ani, scot) + marginalNI(pay);
+  const trapRate = rate((scot ? 0.45 : 0.40) * 1.5);
+  const extraTax = taperCost(ani, scot);
+
+  const amount   = Math.max(0, ani - T.pa_taper);
+  const itSaved  = incomeTax(ani, scot) - incomeTax(T.pa_taper, scot);
+  const niSaved  = calcNI(pay) - calcNI(Math.max(0, pay - amount));
+  const sacCost  = amount - itSaved - niSaved;
+
+  $('trap-key').textContent = trapRate + ' trap zone (£100,000 to £125,140)';
+  $('top-key').textContent  = (scot ? '48% top rate' : '45% additional rate');
+
+  // Headline
+  const hero = $('hero');
+  if (!over) {
+    const room = T.pa_taper - ani;
+    hero.className = room < 5000 ? 'hero warn' : 'hero ok';
+    $('hero-label').textContent = room < 5000 ? 'Clear of the trap, but close' : 'Clear of the trap';
+    $('hero-val').textContent = room === 0 ? 'Right on the line' : fmt(room) + ' of headroom';
+    $('hero-desc').innerHTML = room < 5000
+      ? `Your adjusted net income is <strong>${fmt(ani)}</strong>. Anything that takes you past £100,000 is taxed at an effective <strong>${trapRate}</strong>, plus National Insurance on pay. Watch bonuses, pay rises and savings interest.`
+      : `Your adjusted net income is <strong>${fmt(ani)}</strong>, so you keep your full £12,570 tax-free allowance. Come back in a year when a bonus or pay rise takes you near £100,000.`;
+  } else {
+    hero.className = 'hero danger';
+    $('hero-label').textContent = above ? 'Your tax-free allowance has gone' : `You are in the ${trapRate} trap`;
+    $('hero-val').textContent = fmt(extraTax) + ' extra tax';
+    $('hero-desc').innerHTML = above
+      ? `At <strong>${fmt(ani)}</strong> you have lost all £12,570 of your tax-free allowance, which adds <strong>${fmt(extraTax)}</strong> to this year's bill. You start getting it back once your adjusted net income falls below £125,140.`
+      : `Your adjusted net income is <strong>${fmt(ani)}</strong>. That is ${fmt(amount)} over the line, so you have lost <strong>${fmt(paLost)}</strong> of your £12,570 tax-free allowance. A pension payment can win it back.`;
+  }
+
+  // Strip
+  const MAX = 150000, px = v => Math.min(100, v / MAX * 100), at = px(ani);
+  const side = at > 82 ? ' end' : at < 14 ? ' start' : '';
+  $('strip').innerHTML =
+    `<div class="strip-seg" style="width:${px(T.pa_taper)}%;background:#D9E8DF;border-radius:6px 0 0 6px"></div>` +
+    `<div class="strip-seg" style="width:${px(T.pa_gone) - px(T.pa_taper)}%;background:#F2C9C3"></div>` +
+    `<div class="strip-seg" style="flex:1;background:#E4D5BE;border-radius:0 6px 6px 0"></div>` +
+    `<div class="strip-marker" style="left:${at}%"><span class="strip-you${side}">You: ${fmt(ani)}</span></div>`;
+  $('strip-scale').innerHTML = scale([[0, '£0'], [50000, '£50k'], [100000, '£100k'], [125140, '£125k']], MAX);
+
+  // Metrics
+  $('metrics').innerHTML =
+    metric(fmt(100 - mr * 100), 'You keep of your next £100', `${rate(mr)} goes in tax and NI`, mr > 0.5 ? 'color:var(--red)' : '') +
+    metric(fmt(paLost), 'Allowance lost', paLost ? 'Of your £12,570' : 'You keep all £12,570', paLost ? 'color:var(--red)' : 'color:var(--green)') +
+    metric(amount ? fmt(amount) : '£0', 'Pension payment to escape', amount ? 'Takes you to £100,000' : 'Nothing needed') +
+    metric(amount ? fmt(sacCost) : '£0', 'What that really costs', amount ? 'By salary sacrifice' : 'Nothing needed', 'color:var(--green)');
+
+  // Escape
+  const esc = $('escape');
+  esc.hidden = !amount;
+  if (amount) {
+    const each = Math.round((1 - sacCost / amount) * 100);
+    $('escape-title').textContent = `Put ${fmt(amount)} in your pension for ${fmt(sacCost)}`;
+    $('escape-body').innerHTML =
+      `<p>That takes your adjusted net income to £100,000 and brings back your full allowance. You keep the whole ${fmt(amount)} in your pension, and tax you would otherwise have paid covers ${each}% of it.</p>` +
+      waysTable(amount, itSaved, niSaved) +
+      (ani > T.pa_gone ? `<p>If ${fmt(amount)} is too much, a smaller payment still saves tax. The first ${fmt(ani - T.pa_gone)} saves ${scot ? '48%' : '45%'}, and everything after that saves ${trapRate}.</p>` : '') +
+      pensionLimits(amount, sac + ras, gross, gross + other);
+  }
+}
+
+document.querySelectorAll('.inputs input, .inputs select').forEach(el => el.addEventListener('input', update));
+readLink();
 update();
+
 </script>
 
 <script type="application/ld+json">
 {
-  "@context":"https://schema.org",
-  "@type":"WebApplication",
-  "name":"The 60% Tax Trap Escape Calculator",
-  "applicationCategory":"FinanceApplication",
-  "operatingSystem":"Any",
-  "offers":{"@type":"Offer","price":"0","priceCurrency":"GBP"},
-  "description":"A free UK calculator showing how much the £100,000 personal-allowance taper (the 60% tax trap) costs you in the 2026/27 tax year, and the exact pension contribution needed to escape it."
+  "@context": "https://schema.org",
+  "@type": "WebApplication",
+  "name": "60% Tax Trap Calculator",
+  "url": "https://notrichyet.co.uk/tax-trap-calculator.html",
+  "applicationCategory": "FinanceApplication",
+  "operatingSystem": "Any",
+  "inLanguage": "en-GB",
+  "isAccessibleForFree": true,
+  "offers": {
+    "@type": "Offer",
+    "price": "0",
+    "priceCurrency": "GBP"
+  },
+  "description": "A free UK calculator showing what the £100,000 personal allowance taper (the 60% tax trap) costs in the 2026/27 tax year, and the pension payment needed to escape it."
 }
 </script>
 <script src="suggestions.js" defer></script>

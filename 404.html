@@ -1,26 +1,36 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en-GB">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Page not found — Not Rich Yet</title>
+<title>Page not found | Not Rich Yet</title>
 <meta name="robots" content="noindex">
-<link href="https://fonts.googleapis.com/css2?family=Lora:wght@400;500;600&family=DM+Sans:opsz,wght@9..40,300;9..40,400;9..40,500&display=swap" rel="stylesheet">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <style>
+@font-face{font-family:'Lora';src:url('/fonts/lora.woff2') format('woff2');font-weight:400 700;font-display:swap}
+@font-face{font-family:'DM Sans';src:url('/fonts/dm-sans.woff2') format('woff2');font-weight:100 1000;font-display:swap}
 *{box-sizing:border-box;margin:0;padding:0}
-body{font-family:'DM Sans',sans-serif;background:#F7F5F0;color:#1A1814;min-height:100vh;display:flex;align-items:center;justify-content:center;text-align:center;padding:20px}
-.code{font-family:'Lora',serif;font-size:64px;font-weight:600;letter-spacing:-2px;color:#B87514}
-h1{font-family:'Lora',serif;font-size:26px;font-weight:600;margin:8px 0 12px}
-p{color:#7A7570;font-size:15px;max-width:380px;margin:0 auto 22px;line-height:1.6}
-a{display:inline-block;padding:12px 22px;background:#1A1814;color:#F7F5F0;border-radius:9px;font-size:14px;font-weight:500;text-decoration:none}
+body{font-family:'DM Sans',-apple-system,sans-serif;background:#F7F5F0;color:#1A1814;min-height:100vh;display:flex;align-items:center;justify-content:center;text-align:center;padding:20px}
+.code{font-family:'Lora',Georgia,serif;font-size:64px;font-weight:600;letter-spacing:-2px;color:#96600F}
+h1{font-family:'Lora',Georgia,serif;font-size:26px;font-weight:600;margin:8px 0 12px}
+p{color:#6E6862;font-size:15px;max-width:400px;margin:0 auto 22px;line-height:1.6}
+a{color:#1A1814}
+.btn{display:inline-block;padding:12px 22px;background:#1A1814;color:#F7F5F0;border-radius:9px;font-size:14px;font-weight:500;text-decoration:none}
+ul{list-style:none;margin-top:22px;display:flex;gap:6px 18px;flex-wrap:wrap;justify-content:center;font-size:14px}
 </style>
 </head>
 <body>
-<div>
+<main>
   <div class="code">404</div>
   <h1>Not here yet</h1>
-  <p>That page doesn't exist, which is fitting for a site called Not Rich Yet. Let's get you back to the tools.</p>
-  <a href="/">← Back to the calculators</a>
-</div>
+  <p>That page does not exist, which suits a site called Not Rich Yet. Try one of the tools instead.</p>
+  <a class="btn" href="/">Go to the homepage</a>
+  <ul>
+    <li><a href="/tax-trap-calculator.html">60% tax trap</a></li>
+    <li><a href="/childcare-cliff-calculator.html">Childcare cliff</a></li>
+    <li><a href="/child-benefit-calculator.html">Child benefit</a></li>
+    <li><a href="/henry-calculator.html">HENRY calculator</a></li>
+  </ul>
+</main>
 </body>
 </html>

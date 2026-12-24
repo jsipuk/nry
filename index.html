@@ -1,201 +1,508 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en-GB">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Not Rich Yet — Free UK tax tools for high earners | 2026/27</title>
-<meta name="description" content="You earn six figures and somehow keep less of each pound. Free UK calculators for the 60% tax trap, child benefit charge and the £100k childcare cliff. Built for HENRYs (High Earners, Not Rich Yet).">
+<title>Not Rich Yet | Free UK Tax Calculators for High Earners (HENRYs)</title>
+<meta name="description" content="Free UK tax calculators for people earning over £60,000. Check the 60% tax trap, child benefit charge and £100k childcare cliff for 2026/27, and how a pension payment fixes each one.">
 <link rel="canonical" href="https://notrichyet.co.uk/">
 <meta property="og:type" content="website">
-<meta property="og:title" content="Not Rich Yet — Free UK tax tools for high earners">
-<meta property="og:description" content="The 60% trap, the child benefit charge, the £100k childcare cliff. See the damage, and how to claw it back.">
+<meta property="og:site_name" content="Not Rich Yet">
+<meta property="og:locale" content="en_GB">
+<meta property="og:title" content="You earn a fortune. You're not rich yet.">
+<meta property="og:description" content="Free UK tax tools for high earners. See which traps hit you, what they cost, and how to get the money back.">
 <meta property="og:url" content="https://notrichyet.co.uk/">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Lora:wght@400;500;600&family=DM+Sans:opsz,wght@9..40,300;9..40,400;9..40,500&display=swap" rel="stylesheet">
+<meta property="og:image" content="https://notrichyet.co.uk/og-image.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Not Rich Yet. Free UK tax tools for high earners.">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#F7F5F0">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="preload" href="fonts/lora.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="fonts/dm-sans.woff2" as="font" type="font/woff2" crossorigin>
 <style>
+@font-face{font-family:'Lora';src:url('fonts/lora.woff2') format('woff2');font-weight:400 700;font-style:normal;font-display:swap}
+@font-face{font-family:'DM Sans';src:url('fonts/dm-sans.woff2') format('woff2');font-weight:100 1000;font-style:normal;font-display:swap}
 *,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
 :root{
   --cream:#F7F5F0;--cream-dark:#EEEAE2;--surface:#FFFFFF;
   --border:#E2DDD5;--border-light:#EDE9E2;
-  --text:#1A1814;--muted:#7A7570;--faint:#B0AAA4;
-  --amber:#B87514;--red:#B03A2E;--green:#256B4A;
+  --text:#1A1814;--muted:#6E6862;--faint:#6E6862;
+  --amber:#B87514;--amber-dark:#96600F;--amber-bg:#FEF8EE;--amber-border:#F5D89A;
+  --red:#B03A2E;--red-bg:#FEF0EE;--red-border:#F5B4AD;
+  --green:#256B4A;--green-bg:#EEF8F3;--green-border:#9FD4BC;
+  --blue:#1E4D8C;--blue-bg:#EEF3FB;--blue-border:#A0BCE8;
   --serif:'Lora',Georgia,serif;--sans:'DM Sans',-apple-system,sans-serif;
   --radius:10px;--radius-lg:14px;
 }
+html{-webkit-text-size-adjust:100%}
 body{font-family:var(--sans);background:var(--cream);color:var(--text);font-size:15px;line-height:1.6;-webkit-font-smoothing:antialiased}
-.wrap{max-width:820px;margin:0 auto;padding:0 20px}
-a{color:inherit}
+[hidden]{display:none !important}
+a:focus-visible,button:focus-visible,summary:focus-visible,input:focus-visible,select:focus-visible{outline:2px solid var(--text);outline-offset:2px}
+.skip{position:absolute;left:-9999px;top:8px;background:var(--text);color:var(--cream);padding:10px 16px;border-radius:8px;z-index:20}
+.skip:focus{left:12px}
 
-/* NAV */
-nav{display:flex;align-items:center;justify-content:space-between;padding:20px 0;border-bottom:1px solid var(--border)}
-.brand{font-family:var(--serif);font-weight:600;font-size:19px;letter-spacing:-0.4px;text-decoration:none}
+/* SITE NAV */
+.site-nav{display:flex;align-items:center;justify-content:space-between;gap:8px 24px;flex-wrap:wrap;padding:16px 0;border-bottom:1px solid var(--border)}
+.brand{font-family:var(--serif);font-weight:600;font-size:19px;letter-spacing:-0.4px;text-decoration:none;color:var(--text);white-space:nowrap}
 .brand span{color:var(--amber)}
-.nav-links{display:flex;gap:22px;font-size:13px;font-weight:500}
-.nav-links a{color:var(--muted);text-decoration:none;transition:color .15s}
+.nav-links{display:flex;gap:4px 20px;font-size:13px;font-weight:500;flex-wrap:wrap}
+.nav-links a{color:var(--muted);text-decoration:none;padding:4px 0;border-bottom:2px solid transparent;transition:color .15s}
 .nav-links a:hover{color:var(--text)}
+.nav-links a[aria-current]{color:var(--text);border-bottom-color:var(--amber)}
+.year-note{margin-top:14px;padding:10px 14px;border-radius:var(--radius);font-size:13px;line-height:1.5;background:var(--amber-bg);border:1px solid var(--amber-border);color:var(--text)}
+.year-note.stale{background:var(--red-bg);border-color:var(--red-border)}
+@media(max-width:620px){.nav-links{gap:2px 14px}}
 
-/* HERO */
-header{padding:54px 0 40px;text-align:center}
-.eyebrow{display:inline-block;font-size:10px;font-weight:500;letter-spacing:0.1em;text-transform:uppercase;color:var(--muted);background:var(--surface);border:1px solid var(--border);padding:4px 11px;border-radius:5px;margin-bottom:20px}
-h1{font-family:var(--serif);font-weight:600;font-size:50px;letter-spacing:-1.5px;line-height:1.04;margin-bottom:18px}
-.hero-sub{font-size:16px;color:var(--muted);max-width:580px;margin:0 auto 26px;line-height:1.6}
+.wrap{max-width:860px;margin:0 auto;padding:0 20px}
+header{padding:46px 0 30px;text-align:center}
+h1{font-family:var(--serif);font-weight:600;font-size:50px;letter-spacing:-1.5px;line-height:1.05;margin-bottom:16px}
+.hero-sub{font-size:16px;color:var(--muted);max-width:600px;margin:0 auto;line-height:1.6}
 .hero-sub strong{color:var(--text);font-weight:500}
-.hero-btns{display:flex;gap:11px;justify-content:center;flex-wrap:wrap}
-.btn{display:inline-block;padding:13px 22px;border-radius:9px;font-family:var(--sans);font-size:14px;font-weight:500;text-decoration:none;cursor:pointer;transition:opacity .15s,background .15s}
-.btn-primary{background:var(--text);color:var(--cream)}
-.btn-primary:hover{opacity:.88}
-.btn-ghost{background:var(--surface);color:var(--text);border:1px solid var(--border)}
-.btn-ghost:hover{background:var(--cream-dark)}
+h2{font-family:var(--serif);font-size:24px;font-weight:600;letter-spacing:-.4px;line-height:1.2;margin-bottom:14px}
 
-/* SECTION */
-.section{padding:34px 0;border-top:1px solid var(--border)}
-.section-label{font-size:10px;font-weight:500;letter-spacing:.09em;text-transform:uppercase;color:var(--faint);margin-bottom:18px}
+/* QUICK CHECK */
+.check{background:var(--surface);border:1px solid var(--border);border-radius:var(--radius-lg);padding:24px;margin-bottom:34px}
+.check h2{margin-bottom:4px}
+.check-sub{font-size:13.5px;color:var(--muted);margin-bottom:16px}
+.inputs{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;align-items:end}
+.field label{display:block;font-size:13px;font-weight:500;margin-bottom:5px;line-height:1.4}
+.hint{display:block;font-weight:400;font-size:12px;color:var(--faint)}
+.prefix-wrap{position:relative}
+.prefix-wrap::before{content:'£';position:absolute;left:12px;top:50%;transform:translateY(-50%);color:var(--muted);font-size:15px;pointer-events:none}
+.inputs input,.inputs select{width:100%;padding:10px 12px;border:1px solid var(--border);border-radius:8px;background:var(--cream);font-family:var(--sans);font-size:16px;color:var(--text);appearance:none;-webkit-appearance:none;transition:border-color .15s,background .15s}
+.inputs .prefix-wrap input{padding-left:27px}
+.inputs input:focus,.inputs select:focus{border-color:var(--text);background-color:var(--surface)}
+.inputs select{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8'%3E%3Cpath d='M1 1l5 5 5-5' stroke='%236E6862' stroke-width='1.5' fill='none' stroke-linecap='round'/%3E%3C/svg%3E");background-repeat:no-repeat;background-position:right 12px center;padding-right:30px;cursor:pointer}
+.verdict{border-top:1px solid var(--border);margin-top:20px;padding-top:18px}
+.verdict-title{font-family:var(--serif);font-size:27px;font-weight:600;letter-spacing:-.7px;line-height:1.15;margin-bottom:6px}
+.verdict-title.red{color:var(--red)}.verdict-title.amber{color:var(--amber-dark)}.verdict-title.green{color:var(--green)}
+.verdict-desc{font-size:14.5px;color:var(--muted);line-height:1.6}
+.verdict-desc strong{color:var(--text);font-weight:500}
+.hits{margin-top:12px}
+.hit{display:grid;grid-template-columns:1fr auto;gap:2px 16px;padding:12px 0;border-top:1px solid var(--border-light);text-decoration:none;color:var(--text)}
+.hit:hover .hit-go{color:var(--text)}
+.hit-name{font-size:14.5px;font-weight:500}
+.hit-val{font-size:14.5px;font-weight:500;text-align:right;font-variant-numeric:tabular-nums}
+.hit-val.red{color:var(--red)}.hit-val.amber{color:var(--amber-dark)}
+.hit-why{font-size:13px;color:var(--muted);line-height:1.5}
+.hit-go{font-size:13px;font-weight:500;color:var(--muted);text-align:right;text-decoration:underline;white-space:nowrap}
 
-/* TOOL CARDS */
-.tools{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:14px;margin-bottom:14px}
-.tool-wide{display:block}
-.tool{display:flex;flex-direction:column;background:var(--surface);border:1px solid var(--border);border-radius:var(--radius-lg);padding:24px;text-decoration:none;transition:border-color .15s,transform .15s}
+/* TOOLS */
+.section{padding:0 0 34px}
+.tools{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-bottom:14px}
+.tool{display:flex;flex-direction:column;background:var(--surface);border:1px solid var(--border);border-radius:var(--radius-lg);padding:22px;text-decoration:none;color:var(--text);transition:border-color .15s,transform .15s}
 .tool:hover{border-color:var(--text);transform:translateY(-2px)}
-.tool-tag{font-size:10px;font-weight:500;letter-spacing:.06em;text-transform:uppercase;color:var(--amber);margin-bottom:12px}
-.tool-tag.flag{color:var(--green)}
-.tool-title{font-family:var(--serif);font-size:21px;font-weight:600;letter-spacing:-0.4px;margin-bottom:8px;line-height:1.15}
-.tool-desc{font-size:13.5px;color:var(--muted);line-height:1.6;flex:1}
-.tool-go{font-size:13px;font-weight:500;color:var(--text);margin-top:16px}
+.tool-when{font-size:12.5px;font-weight:500;color:var(--amber-dark);margin-bottom:8px}
+.tool h3{font-family:var(--serif);font-size:20px;font-weight:600;letter-spacing:-0.4px;margin-bottom:8px;line-height:1.2}
+.tool p{font-size:14px;color:var(--muted);line-height:1.6;flex:1}
+.tool-go{font-size:13.5px;font-weight:500;margin-top:14px;text-decoration:underline;text-decoration-color:var(--border);text-underline-offset:3px}
+.tool:hover .tool-go{text-decoration-color:var(--text)}
 
-/* TRAPS LIST */
-.traps{display:grid;grid-template-columns:1fr 1fr;gap:10px}
-.trap{background:var(--surface);border:1px solid var(--border);border-radius:var(--radius);padding:16px 18px}
-.trap-name{font-size:14px;font-weight:500;margin-bottom:4px}
-.trap-band{font-size:12px;color:var(--muted)}
-.trap-band b{color:var(--red);font-weight:500}
+/* LINES TABLE */
+.table-card{background:var(--surface);border:1px solid var(--border);border-radius:var(--radius-lg);padding:6px 22px}
+.lines{width:100%;border-collapse:collapse;font-size:14px}
+.lines th{text-align:left;font-size:12.5px;font-weight:500;color:var(--faint);padding:12px 12px 8px 0;border-bottom:1px solid var(--border)}
+.lines td{padding:12px 12px 12px 0;border-bottom:1px solid var(--border-light);vertical-align:top;line-height:1.5}
+.lines tr:last-child td{border-bottom:none}
+.lines td:first-child{font-weight:500;white-space:nowrap;font-variant-numeric:tabular-nums}
+.lines td:nth-child(2){color:var(--muted)}
+.lines a{color:var(--text)}
+.dates{list-style:none;background:var(--surface);border:1px solid var(--border);border-radius:var(--radius-lg);padding:6px 22px}
+.dates li{display:grid;grid-template-columns:130px 1fr;gap:4px 16px;padding:12px 0;border-bottom:1px solid var(--border-light);font-size:14px;line-height:1.55;color:var(--muted)}
+.dates li:last-child{border-bottom:none}
+.dates b{font-weight:500;color:var(--text)}
+.more-link{display:inline-block;margin-top:12px;font-size:14px;font-weight:500;color:var(--text);text-underline-offset:3px}
 
-/* EMAIL */
-.capture{background:var(--surface);border:1px solid var(--border);border-radius:var(--radius-lg);padding:26px 28px;text-align:center}
-.capture h3{font-family:var(--serif);font-size:21px;font-weight:600;margin-bottom:8px}
-.capture p{font-size:13.5px;color:var(--muted);max-width:480px;margin:0 auto 18px;line-height:1.6}
+.capture{background:var(--surface);border:1px solid var(--border);border-radius:var(--radius-lg);padding:26px 28px;text-align:center;margin-bottom:34px}
+.capture p{font-size:14px;color:var(--muted);max-width:480px;margin:0 auto 18px}
 .capture-form{display:flex;gap:9px;max-width:420px;margin:0 auto;flex-wrap:wrap}
-.capture-form input{flex:1;min-width:200px;padding:12px 14px;border:1px solid var(--border);border-radius:8px;background:var(--cream);font-family:var(--sans);font-size:14px;color:var(--text);outline:none}
-.capture-form input:focus{border-color:var(--text);background:var(--surface)}
-.capture-form button{padding:12px 20px;border:none;border-radius:8px;background:var(--amber);color:#fff;font-family:var(--sans);font-size:14px;font-weight:500;cursor:pointer;transition:opacity .15s}
-.capture-form button:hover{opacity:.9}
-.capture-note{font-size:11px;color:var(--faint);margin-top:12px}
+.capture-form input{flex:1;min-width:200px;padding:12px 14px;border:1px solid var(--border);border-radius:8px;background:var(--cream);font-family:var(--sans);font-size:16px;color:var(--text)}
+.capture-form button{padding:12px 20px;border:none;border-radius:8px;background:var(--text);color:var(--cream);font-family:var(--sans);font-size:14px;font-weight:500;cursor:pointer}
+.capture-note{font-size:12px;color:var(--faint);margin-top:12px}
 
-/* FOOTER */
-footer{padding:30px 0 50px;border-top:1px solid var(--border);font-size:12px;color:var(--faint);line-height:1.7;text-align:center}
+footer{padding:26px 0 48px;border-top:1px solid var(--border);font-size:12.5px;color:var(--faint);line-height:1.7;text-align:center}
 footer a{color:var(--muted)}
-.foot-disclaimer{max-width:600px;margin:0 auto 14px;line-height:1.6}
+.foot-disclaimer{max-width:640px;margin:0 auto 12px;line-height:1.6}
+.foot-disclaimer strong{color:var(--text);font-weight:500}
 
+@media(max-width:760px){.tools{grid-template-columns:1fr}.inputs{grid-template-columns:1fr 1fr}}
 @media(max-width:620px){
-  h1{font-size:36px}
-  .tools,.traps{grid-template-columns:1fr}
-  .nav-links{gap:16px}
+  header{padding:32px 0 24px}
+  h1{font-size:36px;letter-spacing:-1px}
+  .hero-sub{font-size:15px}
+  .check{padding:18px 16px}
+  .verdict-title{font-size:23px}
+  .table-card,.dates{padding:4px 16px}
+  .dates li{grid-template-columns:1fr}
+  .lines thead{display:none}
+  .lines tr{display:block;padding:12px 0;border-bottom:1px solid var(--border-light)}
+  .lines tr:last-child{border-bottom:none}
+  .lines td{display:block;padding:0;border:none}
 }
 </style>
 </head>
 <body>
+<a class="skip" href="#main">Skip to content</a>
 <div class="wrap">
 
-  <nav>
+  <nav class="site-nav" aria-label="Main">
     <a href="index.html" class="brand">Not Rich <span>Yet</span></a>
     <div class="nav-links">
-      <a href="#tools">Tools</a>
-      <a href="#traps">The traps</a>
-      <a href="#updates">Updates</a>
+      <a href="tax-trap-calculator.html">60% trap</a>
+      <a href="childcare-cliff-calculator.html">Childcare</a>
+      <a href="child-benefit-calculator.html">Child benefit</a>
+      <a href="henry-calculator.html">HENRY</a>
+      <a href="whats-changing.html">Changes</a>
     </div>
   </nav>
+  <div id="year-note" role="region" aria-label="Tax year deadline" hidden></div>
 
+  <main id="main">
   <header>
-    <span class="eyebrow">UK tax tools · 2026/27</span>
     <h1>You earn a fortune.<br>You're not rich yet.</h1>
-    <p class="hero-sub">Somewhere past £100,000 you started keeping <strong>less</strong> of each extra pound, not more. That isn't bad luck. It's the 60% tax trap, the child benefit charge, and the £100k childcare cliff working exactly as designed. These free tools show you the damage, and the precise moves to claw it back.</p>
-    <div class="hero-btns">
-      <a href="tax-trap-calculator.html" class="btn btn-primary">Find your 60% trap →</a>
-      <a href="henry-calculator.html" class="btn btn-ghost">Open the full HENRY calculator</a>
-    </div>
+    <p class="hero-sub">Over £60,000, HMRC starts taking back child benefit. Over £100,000, you can lose <strong>62p of every extra £1</strong>, and your childcare support too. These free tools show what it costs you, and how to get it back.</p>
   </header>
 
-  <section class="section" id="tools">
-    <div class="section-label">The tools</div>
+  <section class="check" aria-labelledby="check-title">
+    <h2 id="check-title">Which traps hit you?</h2>
+    <p class="check-sub">2026/27 tax year. Nothing you type leaves your device.</p>
+    <div class="inputs">
+      <div class="field"><label for="salary">Your income <span class="hint">after pension payments</span></label><div class="prefix-wrap"><input type="text" inputmode="decimal" autocomplete="off" class="money" id="salary" value="110,000" placeholder="0"></div></div>
+      <div class="field"><label for="kids">Children <span class="hint">on child benefit</span></label><select id="kids"><option value="0">0</option><option value="1">1</option><option value="2" selected>2</option><option value="3">3</option><option value="4">4</option><option value="5">5</option><option value="6">6</option><option value="7">7</option><option value="8">8</option></select></div>
+      <div class="field"><label for="childcare">Childcare help <span class="hint">funded hours or tax-free</span></label><select id="childcare"><option value="yes" selected>Yes</option><option value="no">No</option></select></div>
+      <div class="field"><label for="region">In Scotland? <span class="hint">it has its own bands</span></label><select id="region"><option value="ruk">No</option><option value="scot">Yes</option></select></div>
+    </div>
+    <div class="verdict" role="status" aria-live="polite">
+      <div class="verdict-title" id="verdict-title">Working it out</div>
+      <p class="verdict-desc" id="verdict-desc"></p>
+    </div>
+    <div class="hits" id="hits"></div>
+  </section>
+
+  <section class="section" id="tools" aria-labelledby="tools-title">
+    <h2 id="tools-title">The calculators</h2>
     <div class="tools">
       <a href="tax-trap-calculator.html" class="tool">
-        <div class="tool-tag">Start here</div>
-        <div class="tool-title">The 60% Tax Trap Escape Calculator</div>
-        <div class="tool-desc">Earn over £100,000? See exactly what the personal-allowance taper is costing you, and the precise pension contribution that escapes it. One number in, your whole position out.</div>
-        <div class="tool-go">Open calculator →</div>
+        <div class="tool-when">Earning over £100,000</div>
+        <h3>The 60% tax trap</h3>
+        <p>See the extra tax you pay as your allowance disappears, and the pension payment that gets it back.</p>
+        <div class="tool-go">Check your tax trap</div>
       </a>
       <a href="childcare-cliff-calculator.html" class="tool">
-        <div class="tool-tag">Start here</div>
-        <div class="tool-title">The £100k Childcare Cliff Calculator</div>
-        <div class="tool-desc">A single pound over £100,000 can cost a family every funded childcare hour and all of Tax-Free Childcare. See what's at stake, and the pension move that keeps it.</div>
-        <div class="tool-go">Open calculator →</div>
+        <div class="tool-when">Parents near £100,000</div>
+        <h3>The £100k childcare cliff</h3>
+        <p>£1 over the line can cost thousands in childcare. Find out how much, and the salary where you break even.</p>
+        <div class="tool-go">Check your childcare</div>
       </a>
       <a href="child-benefit-calculator.html" class="tool">
-        <div class="tool-tag">Start here</div>
-        <div class="tool-title">The Child Benefit Charge Calculator</div>
-        <div class="tool-desc">Over £60,000, HMRC claws child benefit back at a marginal rate most parents never see coming. See your charge, your real rate, and the pension move that keeps the benefit.</div>
-        <div class="tool-go">Open calculator →</div>
+        <div class="tool-when">Parents over £60,000</div>
+        <h3>The child benefit charge</h3>
+        <p>See how much you must pay back, which of you pays it, and how to keep more. Matches HMRC's figures.</p>
+        <div class="tool-go">Check your charge</div>
       </a>
     </div>
-    <a href="henry-calculator.html" class="tool tool-wide">
-      <div class="tool-tag flag">The full picture</div>
-      <div class="tool-title">The HENRY Calculator</div>
-      <div class="tool-desc">The deep one. Ten tabs covering marginal rates, child benefit, the childcare cliff, bonus vs pension, pension carry-forward, the annual allowance taper, ISA vs pension and more. Built for variable and commission income too.</div>
-      <div class="tool-go">Open calculator →</div>
+    <a href="henry-calculator.html" class="tool">
+      <div class="tool-when">Bonus, dividends, large pension or variable pay</div>
+      <h3>The HENRY calculator</h3>
+      <p>Everything in one place: take-home pay, bonus or pension, ISA or pension, unused pension allowance, the high-earner allowance taper, and whether you need to send a tax return.</p>
+      <div class="tool-go">Open the full calculator</div>
     </a>
   </section>
 
-  <section class="section" id="traps">
-    <div class="section-label">Why a six-figure salary feels like less than it is</div>
-    <div class="traps">
-      <div class="trap"><div class="trap-name">The 60% tax trap</div><div class="trap-band"><b>£100,000–£125,140</b> · personal allowance withdrawn</div></div>
-      <div class="trap"><div class="trap-name">High Income Child Benefit Charge</div><div class="trap-band"><b>£60,000–£80,000</b> · benefit clawed back</div></div>
-      <div class="trap"><div class="trap-name">The childcare cliff edge</div><div class="trap-band"><b>£100,000</b> · free hours and Tax-Free Childcare lost</div></div>
-      <div class="trap"><div class="trap-name">Pension annual allowance taper</div><div class="trap-band"><b>£260,000+</b> · how much you can pay in shrinks</div></div>
-      <div class="trap"><div class="trap-name">Frozen thresholds</div><div class="trap-band">fiscal drag pulling more in every year to 2028</div></div>
-      <div class="trap"><div class="trap-name">Bonus and commission spikes</div><div class="trap-band">one payment can tip you over a cliff for the year</div></div>
-    </div>
+  <section class="section" id="traps" aria-labelledby="lines-title">
+    <h2 id="lines-title">The lines to know</h2>
+    <div class="table-card"><table class="lines">
+      <thead><tr><th>Adjusted net income</th><th>What happens</th><th>Tool</th></tr></thead>
+      <tbody>
+        <tr><td>£60,000</td><td>Child benefit starts to be taken back, 1% for every £200.</td><td><a href="child-benefit-calculator.html">Child benefit</a></td></tr>
+        <tr><td>£80,000</td><td>All of your child benefit has gone.</td><td><a href="child-benefit-calculator.html">Child benefit</a></td></tr>
+        <tr><td>£100,000</td><td>You lose £1 of tax-free allowance for every £2 you earn. Working-parent childcare support stops.</td><td><a href="tax-trap-calculator.html">Tax trap</a> and <a href="childcare-cliff-calculator.html">childcare</a></td></tr>
+        <tr><td>£125,140</td><td>Your tax-free allowance has gone, and the 45% rate starts (48% in Scotland).</td><td><a href="tax-trap-calculator.html">Tax trap</a></td></tr>
+        <tr><td>£260,000</td><td>The amount you can pay into a pension starts to shrink. This one counts employer payments too.</td><td><a href="henry-calculator.html#tab=taper">Allowance taper</a></td></tr>
+      </tbody>
+    </table></div>
+    <p class="hero-sub" style="margin:12px 0 0;font-size:14px;max-width:none"><strong>Adjusted net income</strong> is your total taxable income, minus pension payments and Gift Aid. That is why paying into a pension works.</p>
   </section>
 
-  <section class="section" id="updates">
-    <div class="capture">
-      <h3>Thresholds move. So do the traps.</h3>
-      <p>Tax years change, allowances get frozen, benefits get tweaked. Leave your email and I'll send the updated tools when the numbers shift. No spam, no sales pitch, just the new figures when they land.</p>
-      <!-- EMAIL PROVIDER SLOT: replace action with your form endpoint (Buttondown, MailerLite, ConvertKit, Formspree) -->
-      <form class="capture-form" id="capture-form" action="REPLACE_WITH_PROVIDER_ENDPOINT" method="post">
-        <input type="email" name="email" placeholder="you@example.com" required aria-label="Email address">
-        <button type="submit">Keep me updated</button>
-      </form>
-      <div class="capture-note" id="capture-note">One email per tax year, roughly. Unsubscribe anytime.</div>
-      <script>
-      // Until a real endpoint is wired in, don't let the form post to a dead URL.
-      (function(){
-        var f = document.getElementById('capture-form');
-        if (f.getAttribute('action').indexOf('REPLACE_WITH') === -1) return;
-        f.addEventListener('submit', function(e){
-          e.preventDefault();
-          document.getElementById('capture-note').textContent =
-            'Sign-up is being set up — check back in a day or two. Nothing was sent.';
-        });
-      })();
-      </script>
-    </div>
+  <section class="section" aria-labelledby="changes-title">
+    <h2 id="changes-title">Coming up</h2>
+    <ul class="dates">
+      <li><b>31 January 2027</b> Tax return and payment for 2025/26 are due.</li>
+      <li><b>5 April 2027</b> Last day for pension payments to count for 2026/27, and to use spare allowance from 2023/24.</li>
+      <li><b>6 April 2027</b> Tax on savings interest and rent goes up by 2 points, and most unused pensions join your estate for inheritance tax.</li>
+    </ul>
+    <a class="more-link" href="whats-changing.html">See every change up to 2031</a>
   </section>
+
+  <section class="capture" id="updates" hidden aria-labelledby="updates-title">
+    <h2 id="updates-title">Thresholds move. So do the traps.</h2>
+    <p>Leave your email and I'll tell you when the numbers change. No spam and no sales pitch.</p>
+    <!-- EMAIL PROVIDER SLOT: replace the action with your form endpoint (Buttondown, MailerLite, Formspree).
+         This section shows itself once you do. Then update the mailing list section of privacy.html. -->
+    <form class="capture-form" id="capture-form" action="REPLACE_WITH_PROVIDER_ENDPOINT" method="post">
+      <input type="email" name="email" placeholder="you@example.com" required autocomplete="email" aria-label="Email address">
+      <button type="submit">Keep me updated</button>
+    </form>
+    <div class="capture-note">About one email per tax year. Unsubscribe at any time.</div>
+  </section>
+  </main>
 
   <footer>
-    <div class="foot-disclaimer"><strong>Not financial advice.</strong> Not Rich Yet provides free educational calculators based on published HMRC rules for the 2026/27 tax year (England, Wales and Northern Ireland). Figures are estimates and may not reflect your circumstances. Always check gov.uk or speak to a qualified, FCA-regulated adviser before acting.</div>
-    Not Rich Yet · For High Earners, Not Rich Yet · <a href="privacy.html">Privacy &amp; cookies</a> · Last reviewed July 2026
+    <div class="foot-disclaimer"><strong>Not financial advice.</strong> Not Rich Yet is a free set of educational calculators based on published rules for the 2026/27 tax year. Figures are estimates. Check gov.uk or speak to an FCA-regulated adviser before acting.</div>
+    Rates checked against gov.uk on 24 December 2026<br>
+    <a href="whats-changing.html">What's changing</a> · <a href="privacy.html">Privacy</a>
   </footer>
 
 </div>
 
+<script>
+// ═══ ENGINE START ═══════════════════════════════════════════════════════════
+// Tax year 2026/27. This block is identical in every page that calculates.
+// Change it in one, change it in all: _tests/run.js fails if they drift apart.
+// Every figure below was read from gov.uk on 24 December 2026.
+const T = {
+  year: '2026/27',
+  year_ends: '2027-04-05',
+  // Income tax (England, Wales, Northern Ireland)
+  pa: 12570, basic_top: 50270, higher_top: 125140,
+  rate_basic: 0.20, rate_higher: 0.40, rate_add: 0.45,
+  pa_taper: 100000, pa_gone: 125140,
+  // Scottish income tax: [band width of taxable income, rate]
+  scot: [[3967, 0.19], [12989, 0.20], [14136, 0.21], [31338, 0.42], [62710, 0.45], [Infinity, 0.48]],
+  // Dividends and savings (same across the UK)
+  div_allowance: 500, div_rates: [0.1075, 0.3575, 0.3935],
+  psa_basic: 1000, psa_higher: 500, sav_starting: 5000,
+  // National Insurance
+  ni_pt: 12570, ni_uel: 50270, ni_basic: 0.08, ni_higher: 0.02, ni_employer: 0.15,
+  // Child benefit. 53 payment weeks in 2026/27, as HMRC's own calculator uses
+  hicbc_start: 60000, hicbc_end: 80000, cb_weeks: 53, cb_eldest_wk: 27.05, cb_add_wk: 17.90,
+  // Childcare
+  cc_limit: 100000, cc_min_earn: 10574.72, cc_weeks: 38, tfc_max: 2000,
+  // Pensions
+  pension_aa: 60000, aa_floor: 10000, aa_threshold: 200000, aa_adjusted: 260000,
+};
+
+function calcPA(ani) {
+  if (ani >= T.pa_gone) return 0;
+  if (ani > T.pa_taper) return Math.max(0, T.pa - Math.floor((ani - T.pa_taper) / 2));
+  return T.pa;
+}
+function calcIT(ani) {
+  const pa = calcPA(ani);
+  // Do not simplify this. The basic-rate band keeps its fixed £37,700 width and sits
+  // on top of whatever allowance remains, so as the allowance tapers away the 40%
+  // threshold moves DOWN with it. That is what taxes the withdrawn allowance at 40%
+  // and produces the true 60% rate between £100,000 and £125,140.
+  const higherStart = pa + (T.basic_top - T.pa);
+  const inBasic  = Math.max(0, Math.min(ani, higherStart)  - pa);
+  const inHigher = Math.max(0, Math.min(ani, T.higher_top) - higherStart);
+  const inAdd    = Math.max(0, ani - T.higher_top);
+  return Math.round(inBasic * T.rate_basic + inHigher * T.rate_higher + inAdd * T.rate_add);
+}
+// Tax on taxable income (after the allowance). Works for both sets of bands.
+function bands(scot) {
+  return scot ? T.scot : [[T.basic_top - T.pa, T.rate_basic], [T.higher_top - (T.basic_top - T.pa), T.rate_higher], [Infinity, T.rate_add]];
+}
+function taxOn(taxable, scot) {
+  let left = Math.max(0, taxable), tax = 0;
+  for (const [width, rate] of bands(scot)) {
+    const slice = Math.min(left, width);
+    tax += slice * rate;
+    left -= slice;
+    if (left <= 0) break;
+  }
+  return tax;
+}
+function incomeTax(ani, scot) {
+  return scot ? Math.round(taxOn(ani - calcPA(ani), true)) : calcIT(ani);
+}
+// Income tax on the next £1. Inside the taper that £1 also exposes 50p of allowance.
+function marginalIT(ani, scot) {
+  const taxable = ani - calcPA(ani);
+  if (taxable < 0) return 0;
+  let edge = 0, rate = 0;
+  for (const [width, r] of bands(scot)) { edge += width; rate = r; if (taxable < edge) break; }
+  return ani >= T.pa_taper && ani < T.pa_gone ? rate * 1.5 : rate;
+}
+// What the loss of the allowance adds to the tax bill
+function taperCost(ani, scot) {
+  return ani <= T.pa_taper ? 0 : Math.round(taxOn(ani - calcPA(ani), scot) - taxOn(ani - T.pa, scot));
+}
+function calcNI(pay) {
+  if (pay <= T.ni_pt) return 0;
+  const low  = (Math.min(pay, T.ni_uel) - T.ni_pt) * T.ni_basic;
+  const high = Math.max(0, pay - T.ni_uel) * T.ni_higher;
+  return Math.round(low + high);
+}
+function marginalNI(pay) { return pay < T.ni_pt ? 0 : pay < T.ni_uel ? T.ni_basic : T.ni_higher; }
+function takeHome(pay, scot) { return pay - incomeTax(pay, scot) - calcNI(pay); }
+
+function cbEntitlement(kids) {
+  return kids > 0 ? T.cb_weeks * (T.cb_eldest_wk + (kids - 1) * T.cb_add_wk) : 0;
+}
+// 1% of the benefit for each whole £200 of adjusted net income above £60,000
+function hicbcPct(ani) {
+  return ani <= T.hicbc_start ? 0 : Math.min(100, Math.floor((ani - T.hicbc_start) / 200));
+}
+function hicbcCharge(ani, kids) { return Math.floor(cbEntitlement(kids) * hicbcPct(ani) / 100); }
+
+// Pension annual allowance. The taper bites only when BOTH tests are met.
+function annualAllowance(threshold, adjusted) {
+  if (threshold <= T.aa_threshold || adjusted <= T.aa_adjusted) return T.pension_aa;
+  return Math.max(T.aa_floor, T.pension_aa - Math.floor((adjusted - T.aa_adjusted) / 2));
+}
+// ═══ ENGINE END ═════════════════════════════════════════════════════════════
+
+const FIELDS = ["salary", "kids", "childcare", "region"];
+
+// ─── PAGE HELPERS ───────────────────────────────────────────────────────────
+const $ = id => document.getElementById(id);
+const fmt = n => (n < 0 ? '−£' : '£') + Math.abs(Math.round(n)).toLocaleString('en-GB');
+const rate = r => (Math.round(r * 1000) / 10).toString().replace(/\.0$/, '') + '%';
+// Reads "115,000", "£115000" or "115k"
+function parseNum(s) {
+  const m = String(s == null ? '' : s).toLowerCase().replace(/[£,\s]/g, '').match(/^(\d*\.?\d+)(k?)/);
+  return m ? +m[1] * (m[2] ? 1000 : 1) : 0;
+}
+const num = id => parseNum($(id).value);
+function tidy(el) {
+  const v = parseNum(el.value);
+  el.value = v ? v.toLocaleString('en-GB', { maximumFractionDigits: 2 }) : '';
+}
+document.querySelectorAll('input.money').forEach(tidy);
+document.addEventListener('focusout', e => { if (e.target.matches && e.target.matches('input.money')) tidy(e.target); });
+
+// Time left to act. Payslips are counted from next month, because this month's
+// payroll has usually closed by the time someone asks for a change.
+function yearClock() {
+  const now = new Date(), end = new Date(T.year_ends + 'T23:59:59');
+  const over = now > end;
+  const days = over ? 0 : Math.max(0, Math.ceil((end - now) / 864e5) - 1);
+  const slips = over ? 0 : Math.max(0, (end.getFullYear() - now.getFullYear()) * 12 + 2 - now.getMonth());
+  return { over, days, slips };
+}
+(function () {
+  const c = yearClock(), el = $('year-note');
+  if (!el) return;
+  if (c.over) {
+    el.className = 'year-note stale';
+    el.innerHTML = '<strong>These are 2026/27 figures.</strong> That tax year ended on 5 April 2027. Use them to look back, not to plan this year.';
+  } else if (c.days <= 120) {
+    el.className = 'year-note';
+    el.innerHTML = '<strong>' + (c.days === 0 ? 'Last day' : c.days + (c.days === 1 ? ' day' : ' days') + ' left') + ' in this tax year.</strong> Pension payments must arrive by 5 April 2027 to count for 2026/27.';
+  } else return;
+  el.hidden = false;
+})();
+
+// ─── SHAREABLE LINKS ────────────────────────────────────────────────────────
+// Numbers travel after the # in the address, which browsers never send to a server.
+function readLink() {
+  const q = new URLSearchParams(location.hash.slice(1));
+  FIELDS.forEach(id => {
+    if (!q.has(id)) return;
+    const el = $(id), v = q.get(id);
+    if (el.tagName === 'SELECT') { if ([...el.options].some(o => o.value === v)) el.value = v; }
+    else if (/^\d{1,9}(\.\d{1,2})?$/.test(v)) { el.value = v; tidy(el); }
+  });
+  // The childcare page asks for a nation, the others for a tax region
+  if (!q.has('nation') && q.get('region') === 'scot' && $('nation')) $('nation').value = 'scot';
+  if (!q.has('region') && q.has('nation') && $('region')) $('region').value = q.get('nation') === 'scot' ? 'scot' : 'ruk';
+  const more = $('more');
+  if (more && [...more.querySelectorAll('input')].some(i => i.value)) more.open = true;
+}
+function linkFor(page) {
+  const q = new URLSearchParams();
+  FIELDS.forEach(id => {
+    const el = $(id), v = el.tagName === 'SELECT' ? el.value : parseNum(el.value);
+    if (v) q.set(id, v);
+  });
+  if (typeof addToLink === 'function') addToLink(q, page);
+  return page + '#' + q.toString();
+}
+if ($('share')) $('share').addEventListener('click', async () => {
+  const url = linkFor(location.href.split('#')[0]), note = $('share-note');
+  try {
+    await navigator.clipboard.writeText(url);
+    note.textContent = 'Link copied. It contains the numbers you typed, so choose who you send it to.';
+  } catch (e) {
+    history.replaceState(null, '', url);
+    note.textContent = 'Copy the link from your address bar. It contains the numbers you typed.';
+  }
+});
+window.addEventListener('hashchange', () => { readLink(); update(); });
+// Moving to another calculator takes your numbers with you
+let touched = location.hash.length > 1;
+document.addEventListener('input', () => { touched = true; });
+document.addEventListener('click', e => {
+  const a = touched && e.target.closest && e.target.closest('a[href*="calculator.html"]');
+  if (!a) return;
+  const [page, hash] = a.getAttribute('href').split('#');
+  const tab = new URLSearchParams(hash || '').get('tab');
+  a.href = linkFor(page) + (tab ? '&tab=' + tab : '');
+}, true);
+
+// ─── SHARED BLOCKS ──────────────────────────────────────────────────────────
+function metric(val, lbl, sub, style = '') {
+  return `<div class="metric"><div class="metric-lbl">${lbl}</div><div class="metric-num" style="${style}">${val}</div><div class="metric-sub">${sub}</div></div>`;
+}
+function scale(marks, max) {
+  return marks.map(([v, lbl]) => `<span style="left:${v / max * 100}%"${v === 0 ? ' class="first"' : ''}>${lbl}</span>`).join('');
+}
+
+
+// ─── QUICK CHECK ────────────────────────────────────────────────────────────
+function update() {
+  const income = num('salary'), scot = $('region').value === 'scot', kids = +$('kids').value, care = $('childcare').value === 'yes';
+  const out = $('verdict-title'), desc = $('verdict-desc');
+  const charge = hicbcCharge(income, kids), trap = taperCost(income, scot), lost = charge + trap;
+  const mr = marginalIT(income, scot) + marginalNI(income);
+  const hits = [];
+  const hit = (page, name, val, cls, why, tab) => hits.push(`<a class="hit" href="${linkFor(page) + (tab ? '&tab=' + tab : '')}"><span class="hit-name">${name}</span><span class="hit-val ${cls}">${val}</span><span class="hit-why">${why}</span><span class="hit-go">See your numbers</span></a>`);
+
+  if (income > T.pa_taper) hit('tax-trap-calculator.html', 'The 60% tax trap', `${fmt(trap)} extra tax`, 'red', income < T.pa_gone ? `You have lost ${fmt(T.pa - calcPA(income))} of your tax-free allowance.` : 'All of your £12,570 tax-free allowance has gone.');
+  if (care && income > T.cc_limit) hit('childcare-cliff-calculator.html', 'The childcare cliff', scot ? 'Up to £2,000 a child' : 'Often over £10,000', 'red', scot ? 'Tax-Free Childcare stops once either parent is over £100,000.' : 'Funded hours and Tax-Free Childcare stop once either parent is over £100,000.');
+  if (charge) hit('child-benefit-calculator.html', 'The child benefit charge', `${fmt(charge)} to pay back`, 'red', `That is ${hicbcPct(income)}% of the ${fmt(cbEntitlement(kids))} you receive this year.`);
+  if (income > T.aa_threshold) hit('henry-calculator.html', 'A smaller pension allowance', 'Check it', 'amber', 'Above £260,000 of adjusted income, the £60,000 you can pay in starts to shrink.', 'taper');
+
+  const next = kids && income <= T.hicbc_start ? [T.hicbc_start, 'the child benefit charge starts'] : income <= T.pa_taper ? [T.pa_taper, care ? 'the tax trap starts and childcare support stops' : 'the 60% tax trap starts'] : null;
+  if (!income) {
+    out.className = 'verdict-title'; out.textContent = 'Type your income to start'; desc.textContent = '';
+  } else if (income > T.pa_taper) {
+    const over = income - T.pa_taper, cost = takeHome(income, scot) - takeHome(T.pa_taper, scot) - (charge - hicbcCharge(T.pa_taper, kids));
+    out.className = 'verdict-title red';
+    out.textContent = `About ${fmt(lost)} a year lost to tax traps`;
+    desc.innerHTML = (over <= T.pension_aa ? `Paying <strong>${fmt(over)}</strong> into your pension would take you back to £100,000. After tax savings it costs you about <strong>${fmt(cost)}</strong>.` : `Getting back under £100,000 would take ${fmt(over)} of pension payments, more than the £60,000 yearly allowance.`) + (income < T.pa_gone ? ` Right now you keep ${fmt(100 - mr * 100)} of each extra £100 you earn.` : '');
+  } else if (charge) {
+    out.className = 'verdict-title amber';
+    out.textContent = `${fmt(charge)} of child benefit to pay back`;
+    desc.innerHTML = `Every £200 you pay into a pension wins back 1% of it. The next line is £100,000, which is ${fmt(T.pa_taper - income)} away.`;
+  } else {
+    out.className = 'verdict-title ' + (next && next[0] - income < 5000 ? 'amber' : 'green');
+    out.textContent = 'No traps at this income';
+    desc.innerHTML = next ? (next[0] === income ? `You are right on the £${(next[0] / 1000)},000 line. Any more, and ${next[1]}.` : `The next line is <strong>${fmt(next[0])}</strong>, where ${next[1]}. You are ${fmt(next[0] - income)} below it.`) : '';
+  }
+  hit('henry-calculator.html', 'Everything together', '', '', 'Add a bonus, pension, dividends or a student loan to get the full picture.');
+  $('hits').innerHTML = hits.join('');
+}
+document.querySelectorAll('.inputs input, .inputs select').forEach(el => el.addEventListener('input', update));
+readLink();
+update();
+
+// The mailing list stays hidden until a real form address is added below
+if (!$('capture-form').getAttribute('action').includes('REPLACE_WITH')) $('updates').hidden = false;
+
+</script>
 <script type="application/ld+json">
 {
-  "@context":"https://schema.org",
-  "@type":"WebSite",
-  "name":"Not Rich Yet",
-  "url":"https://notrichyet.co.uk/",
-  "description":"Free UK tax calculators for high earners: the 60% tax trap, the High Income Child Benefit Charge and the £100,000 childcare cliff."
+  "@context": "https://schema.org",
+  "@type": "WebSite",
+  "name": "Not Rich Yet",
+  "url": "https://notrichyet.co.uk/",
+  "inLanguage": "en-GB",
+  "description": "Free UK tax calculators for high earners: the 60% tax trap, the High Income Child Benefit Charge and the £100,000 childcare cliff."
 }
 </script>
 <script src="suggestions.js" defer></script>
