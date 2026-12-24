@@ -53,6 +53,7 @@ PAGES.forEach(f => {
   ok(!/[—–]/.test(body.replace(/<!--[\s\S]*?-->/g, '')), `${f}: no em or en dashes`);
   ok(/<html lang="en-GB">/.test(h), `${f}: language set`);
   ok((h.match(/<h1[ >]/g) || []).length === 1, `${f}: one h1`);
+  ok(!/href="\/?index\.html/.test(h), `${f}: links to the homepage as /, so it is counted once`);
   ok(!/fonts\.googleapis|sessionStorage|document\.cookie/.test(h), `${f}: no Google Fonts, session storage or cookies`);
   // The visit opt-out is the only thing the site may store, and only the privacy page may set it
   const store = (h.match(/localStorage\.\w+\([^)]*\)/g) || []).map(x => x.replace(/"/g, "'"));
