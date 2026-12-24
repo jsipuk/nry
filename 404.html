@@ -32,5 +32,18 @@ ul{list-style:none;margin-top:22px;display:flex;gap:6px 18px;flex-wrap:wrap;just
     <li><a href="/henry-calculator.html">HENRY calculator</a></li>
   </ul>
 </main>
+<!-- VISITOR COUNT: Cloudflare Web Analytics. No cookies. It reads the page address, so it
+     stays off when a shared link has someone's numbers in the address, and for anyone
+     whose browser asks not to be tracked. -->
+<script>
+if (location.hostname === 'notrichyet.co.uk' && !/[#&](?!tab=)\w+=/.test(location.hash)
+    && !navigator.globalPrivacyControl && navigator.doNotTrack !== '1') {
+  const s = document.createElement('script');
+  s.type = 'module';
+  s.src = 'https://static.cloudflareinsights.com/beacon.min.js';
+  s.dataset.cfBeacon = '{"token": "cd27c966db484b0ba0e031dec292e083", "spa": false}';
+  document.body.appendChild(s);
+}
+</script>
 </body>
 </html>

@@ -398,9 +398,19 @@ function yearClock() {
 })();
 
 // ─── SHAREABLE LINKS ────────────────────────────────────────────────────────
-// Numbers travel after the # in the address, which browsers never send to a server.
+// A shared link holds its numbers after the #, which browsers never send to a server.
+// Moving between calculators does not touch the address at all: the numbers wait in
+// this tab for a moment, and the next page picks them up. Keep it that way, because
+// the visitor counter at the end of each page reads the address.
+const hasNumbers = s => /(^|&)(?!tab=)\w+=/.test(s);
+let incoming = location.hash.slice(1);
+if (window.name.startsWith('nry:')) {
+  history.replaceState({ nry: window.name.slice(4) }, '');
+  window.name = '';
+}
+if (!hasNumbers(incoming) && history.state && history.state.nry) incoming = [incoming, history.state.nry].filter(Boolean).join('&');
 function readLink() {
-  const q = new URLSearchParams(location.hash.slice(1));
+  const q = new URLSearchParams(incoming);
   FIELDS.forEach(id => {
     if (!q.has(id)) return;
     const el = $(id), v = q.get(id);
@@ -428,21 +438,34 @@ if ($('share')) $('share').addEventListener('click', async () => {
     await navigator.clipboard.writeText(url);
     note.textContent = 'Link copied. It contains the numbers you typed, so choose who you send it to.';
   } catch (e) {
-    history.replaceState(null, '', url);
-    note.textContent = 'Copy the link from your address bar. It contains the numbers you typed.';
+    note.innerHTML = 'Copy this link. It contains the numbers you typed. <input type="text" class="share-link" readonly aria-label="Link to these numbers">';
+    const box = note.querySelector('input');
+    box.value = url; box.focus(); box.select();
   }
 });
-window.addEventListener('hashchange', () => { readLink(); update(); });
+window.addEventListener('hashchange', () => {
+  incoming = location.hash.slice(1);
+  readLink(); update();
+  if (hasNumbers(incoming)) history.replaceState({ nry: incoming }, '', location.pathname);
+});
 // Moving to another calculator takes your numbers with you
-let touched = location.hash.length > 1;
+let touched = hasNumbers(incoming);
 document.addEventListener('input', () => { touched = true; });
-document.addEventListener('click', e => {
-  const a = touched && e.target.closest && e.target.closest('a[href*="calculator.html"]');
-  if (!a) return;
-  const [page, hash] = a.getAttribute('href').split('#');
-  const tab = new URLSearchParams(hash || '').get('tab');
-  a.href = linkFor(page) + (tab ? '&tab=' + tab : '');
-}, true);
+function carry(e) {
+  const a = e.target.closest && e.target.closest('a[href*="calculator.html"]');
+  if (!a || !(touched || 'carry' in a.dataset)) return;
+  const href = a.getAttribute('href'), [page, hash] = href.split('#');
+  const tab = new URLSearchParams(hash || '').get('tab'), link = linkFor(page);
+  if (e.type === 'click' && !(e.ctrlKey || e.metaKey || e.shiftKey)) {
+    window.name = 'nry:' + link.split('#')[1];
+    setTimeout(() => { window.name = ''; }, 10000);       // in case the page never opens
+  } else {                                                // a new tab can only be told by its address
+    a.href = link + (tab ? '&tab=' + tab : '');
+    setTimeout(() => a.setAttribute('href', href), 0);
+  }
+}
+document.addEventListener('click', carry, true);
+document.addEventListener('auxclick', carry, true);
 
 // ─── SHARED BLOCKS ──────────────────────────────────────────────────────────
 function metric(val, lbl, sub, style = '') {
@@ -460,7 +483,7 @@ function update() {
   const charge = hicbcCharge(income, kids), trap = taperCost(income, scot), lost = charge + trap;
   const mr = marginalIT(income, scot) + marginalNI(income);
   const hits = [];
-  const hit = (page, name, val, cls, why, tab) => hits.push(`<a class="hit" href="${linkFor(page) + (tab ? '&tab=' + tab : '')}"><span class="hit-name">${name}</span><span class="hit-val ${cls}">${val}</span><span class="hit-why">${why}</span><span class="hit-go">See your numbers</span></a>`);
+  const hit = (page, name, val, cls, why, tab) => hits.push(`<a class="hit" data-carry href="${page + (tab ? '#tab=' + tab : '')}"><span class="hit-name">${name}</span><span class="hit-val ${cls}">${val}</span><span class="hit-why">${why}</span><span class="hit-go">See your numbers</span></a>`);
 
   if (income > T.pa_taper) hit('tax-trap-calculator.html', 'The 60% tax trap', `${fmt(trap)} extra tax`, 'red', income < T.pa_gone ? `You have lost ${fmt(T.pa - calcPA(income))} of your tax-free allowance.` : 'All of your £12,570 tax-free allowance has gone.');
   if (care && income > T.cc_limit) hit('childcare-cliff-calculator.html', 'The childcare cliff', scot ? 'Up to £2,000 a child' : 'Often over £10,000', 'red', scot ? 'Tax-Free Childcare stops once either parent is over £100,000.' : 'Funded hours and Tax-Free Childcare stop once either parent is over £100,000.');
@@ -506,5 +529,18 @@ if (!$('capture-form').getAttribute('action').includes('REPLACE_WITH')) $('updat
 }
 </script>
 <script src="suggestions.js" defer></script>
+<!-- VISITOR COUNT: Cloudflare Web Analytics. No cookies. It reads the page address, so it
+     stays off when a shared link has someone's numbers in the address, and for anyone
+     whose browser asks not to be tracked. -->
+<script>
+if (location.hostname === 'notrichyet.co.uk' && !/[#&](?!tab=)\w+=/.test(location.hash)
+    && !navigator.globalPrivacyControl && navigator.doNotTrack !== '1') {
+  const s = document.createElement('script');
+  s.type = 'module';
+  s.src = 'https://static.cloudflareinsights.com/beacon.min.js';
+  s.dataset.cfBeacon = '{"token": "cd27c966db484b0ba0e031dec292e083", "spa": false}';
+  document.body.appendChild(s);
+}
+</script>
 </body>
 </html>

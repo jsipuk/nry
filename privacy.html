@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Privacy | Not Rich Yet</title>
-<meta name="description" content="What Not Rich Yet does and does not collect. The calculators run in your browser and your figures are never sent anywhere.">
+<meta name="description" content="What Not Rich Yet does and does not collect. The calculators run in your browser, your figures are never sent anywhere, and visits are counted without cookies.">
 <link rel="canonical" href="https://notrichyet.co.uk/privacy.html">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Not Rich Yet">
@@ -107,15 +107,26 @@ main a{color:var(--text);text-underline-offset:2px}
   <main id="main">
   <header>
     <h1>Privacy</h1>
-    <p class="lede">The short version: the numbers you type stay on your device, and this site does not track you.</p>
+    <p class="lede">The short version: the numbers you type stay on your device. Visits are counted without cookies.</p>
   </header>
 
   <h2>Your figures</h2>
   <p>The calculators run in your own browser. Your income, pension and family details are not sent to a server or saved. Close the page and they are gone.</p>
-  <p>If you choose <strong>Copy a link to these numbers</strong>, your figures are written into the link itself, after the # sign. Browsers do not send that part of a link to websites, but anyone you share it with can read it. It may also stay in your browser history if you open it. The same happens when you move from one calculator to another, so that you do not have to type your numbers again.</p>
+  <p>If you choose <strong>Copy a link to these numbers</strong>, your figures are written into the link itself, after the # sign. Browsers do not send that part of a link to websites, but anyone you share it with can read it. It may also stay in your browser history if you open it.</p>
+  <p>When you move from one calculator to another, your numbers are passed along inside the same browser tab so you do not have to type them again. They are gone when you close it.</p>
 
-  <h2>Cookies, analytics and adverts</h2>
-  <p>There are none. The site sets no cookies, runs no analytics and shows no adverts. If that changes, this page will change first, and the site will ask for your consent where the law requires it.</p>
+  <h2 id="visits">Counting visits</h2>
+  <p>This site uses Cloudflare Web Analytics to see how many people visit, which pages they use, which sites they came from, and how fast pages load. The only purpose is to improve the site.</p>
+  <ul>
+    <li>It sets no cookies and stores nothing on your device.</li>
+    <li>It reports the page address, the site you came from, your country, and your type of browser and device.</li>
+    <li>Cloudflare receives your IP address when your browser contacts it, but <a href="https://developers.cloudflare.com/speed/observatory/rum-beacon/">says it discards it</a> and does not store it.</li>
+    <li>It never receives the numbers you type. If you open a shared link that contains numbers, counting is switched off for that page.</li>
+  </ul>
+  <p><strong>To opt out</strong>, turn on Global Privacy Control or Do Not Track in your browser. This site respects both and will not load the counter. Most content blockers stop it too.</p>
+
+  <h2>Cookies and adverts</h2>
+  <p>There are none. If that changes, this page will change first, and the site will ask for your consent where the law requires it.</p>
 
   <h2>Hosting</h2>
   <p>The site is hosted on GitHub Pages. GitHub records visitors' IP addresses for security, as most web hosts do. Their <a href="https://docs.github.com/en/site-policy/privacy-policies/github-general-privacy-statement">privacy statement</a> explains how they use them. Fonts are served from this site, not from a third party.</p>
@@ -127,11 +138,24 @@ main a{color:var(--text);text-underline-offset:2px}
   <p>Neither is running yet, so the site holds no email addresses or messages. This page will say who handles them before either one opens.</p>
 
   <h2>Your rights</h2>
-  <p>UK data protection law lets you ask for a copy of data held about you, or for it to be corrected or deleted. This site holds none. If you have a concern about how a website uses your data, you can contact the <a href="https://ico.org.uk/make-a-complaint/">Information Commissioner's Office</a>.</p>
+  <p>UK data protection law lets you ask for a copy of data held about you, or for it to be corrected or deleted. This site holds nothing that identifies you. If you have a concern about how a website uses your data, you can contact the <a href="https://ico.org.uk/make-a-complaint/">Information Commissioner's Office</a>.</p>
   </main>
 
   <footer>Last updated 24 December 2026<br><a href="index.html">Not Rich Yet</a> · <a href="whats-changing.html">What's changing</a></footer>
 </div>
 <script src="suggestions.js" defer></script>
+<!-- VISITOR COUNT: Cloudflare Web Analytics. No cookies. It reads the page address, so it
+     stays off when a shared link has someone's numbers in the address, and for anyone
+     whose browser asks not to be tracked. -->
+<script>
+if (location.hostname === 'notrichyet.co.uk' && !/[#&](?!tab=)\w+=/.test(location.hash)
+    && !navigator.globalPrivacyControl && navigator.doNotTrack !== '1') {
+  const s = document.createElement('script');
+  s.type = 'module';
+  s.src = 'https://static.cloudflareinsights.com/beacon.min.js';
+  s.dataset.cfBeacon = '{"token": "cd27c966db484b0ba0e031dec292e083", "spa": false}';
+  document.body.appendChild(s);
+}
+</script>
 </body>
 </html>

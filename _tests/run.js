@@ -157,6 +157,37 @@ const server = http.createServer((q, r) => {
   await p.fill('#salary', '70000'); has(await text(p, '#verdict-title'), /£1,191/, 'home: charge at £70,000');
   await p.locator('.hit').first().click(); await p.waitForLoadState(); has(await text(p, '#hero'), /£1,191/, 'home: link opens the tool with your numbers');
 
+  // Visitor count. The real address is served from local files, and the counter is a stand-in
+  // that records everything a script on the page could read about the address.
+  const live = async (url, { init, from } = {}) => {
+    const ctx = await browser.newContext(), q = await ctx.newPage(), hits = [];
+    if (init) await ctx.addInitScript(init);
+    await ctx.route('**/*', route => {
+      const u = new URL(route.request().url());
+      if (u.host === 'static.cloudflareinsights.com') { hits.push(1); return route.fulfill({ contentType: 'text/javascript', body: `window.__seen = () => JSON.stringify([location.href, document.referrer, performance.getEntries().map(e => e.name), document.querySelector('script[data-cf-beacon]').dataset.cfBeacon]);` }); }
+      if (u.host !== 'notrichyet.co.uk') return route.abort();
+      const file = path.join(ROOT, u.pathname === '/' ? 'index.html' : u.pathname);
+      return fs.existsSync(file) ? route.fulfill({ body: fs.readFileSync(file), contentType: types[path.extname(file)] || 'text/plain' }) : route.fulfill({ status: 404, body: '' });
+    });
+    q.on('pageerror', e => errors.push(`live ${url}: ${e.message}`));
+    await q.goto('https://notrichyet.co.uk/' + url); return { q, hits };
+  };
+  const seen = q => q.waitForFunction(() => window.__seen).then(() => q.evaluate(() => window.__seen()));
+  await pool(PAGES.map(f => async () => { const { q, hits } = await live(f); await seen(q).catch(() => {}); eq(hits.length, 1, `${f}: counted once`); await q.context().close(); }));
+  for (const u of ['tax-trap-calculator.html#salary=123456', 'henry-calculator.html#tab=bonus&salary=123456', 'index.html#kids=2']) { const { q, hits } = await live(u); await q.waitForTimeout(150); eq(hits.length, 0, `not counted with numbers in the address: ${u}`); await q.context().close(); }
+  { const { q, hits } = await live('henry-calculator.html#tab=carry'); await seen(q); eq(hits.length, 1, 'a tab link is still counted'); await q.context().close(); }
+  for (const init of ["Object.defineProperty(navigator, 'globalPrivacyControl', { value: true })", "Object.defineProperty(navigator, 'doNotTrack', { value: '1' })"]) { const { q, hits } = await live('index.html', { init }); await q.waitForTimeout(150); eq(hits.length, 0, 'opt-out is respected'); await q.context().close(); }
+  {
+    const { q, hits } = await live('index.html'), clean = async name => ok(!/123456|987654/.test(await seen(q)), name);
+    await q.fill('#salary', '123456'); await clean('counter cannot see numbers typed on the homepage');
+    await q.locator('.hit').first().click(); await q.waitForURL('**/tax-trap-calculator.html'); eq(await q.inputValue('#salary'), '123,456', 'numbers arrive without touching the address'); await clean('counter cannot see numbers carried to a tool');
+    await q.reload(); eq(await q.inputValue('#salary'), '123,456', 'numbers survive a reload'); await clean('or after a reload');
+    await q.click('.nav-links a[href^="henry"]'); await q.waitForURL('**/henry-calculator.html'); eq(await q.inputValue('#salary'), '123,456', 'and carry on to HENRY'); await clean('counter cannot see numbers carried to HENRY');
+    await q.evaluate(() => { navigator.clipboard.writeText = () => Promise.reject(); }); await q.click('#share'); has(await q.inputValue('.share-link'), /salary=123456/, 'share falls back to a box to copy from'); await clean('and keeps the address clean');
+    await q.evaluate(() => { location.hash = 'salary=987654'; }); await q.waitForFunction(() => !location.hash); eq(await q.inputValue('#salary'), '987,654', 'a link pasted into an open page works'); ok(!/987654/.test(await q.evaluate(() => location.href)), 'and is cleared from the address');
+    eq(await q.evaluate(() => window.name), '', 'nothing is left behind in the tab name'); eq(hits.length, 4, 'every page in the journey was counted'); await q.context().close();
+  }
+
   // Dates
   p = await open('tax-trap-calculator.html', { date: '2026-08-01T12:00:00Z' }); ok(await p.locator('#year-note').isHidden(), 'dates: no countdown in August');
   p = await open('tax-trap-calculator.html', { date: '2027-04-05T12:00:00+01:00' }); has(await text(p, '#year-note'), /Last day/, 'dates: last day');
