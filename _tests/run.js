@@ -53,6 +53,10 @@ PAGES.forEach(f => {
   ok(!/[—–]/.test(body.replace(/<!--[\s\S]*?-->/g, '')), `${f}: no em or en dashes`);
   ok(/<html lang="en-GB">/.test(h), `${f}: language set`);
   ok((h.match(/<h1[ >]/g) || []).length === 1, `${f}: one h1`);
+  // Ko-fi is a plain link in a new tab: no widget, script or image, and no referrer
+  const kofi = (h.match(/<[^>]*ko-fi\.com[^>]*>/g) || []).filter(x => !/^<a href="https:\/\/help\.ko-fi\.com\/[^"]*">$/.test(x)), TIP = '<a href="https://ko-fi.com/R3B72CGZL7" target="_blank" rel="noopener noreferrer">';
+  if (f !== '404.html') ok(kofi.length === (/calculator/.test(f) ? 2 : 1) && kofi.every(x => x === TIP), `${f}: Ko-fi links are plain links`, kofi.join(' '));
+  ok(!/REPLACE_WITH|PARTNER_URL|capture-form/.test(h), `${f}: no unfinished placeholders`);
   ok(!/href="\/?index\.html/.test(h), `${f}: links to the homepage as /, so it is counted once`);
   ok(!/fonts\.googleapis|sessionStorage|document\.cookie/.test(h), `${f}: no Google Fonts, session storage or cookies`);
   // The visit opt-out is the only thing the site may store, and only the privacy page may set it
@@ -157,7 +161,6 @@ const server = http.createServer((q, r) => {
 
   // Homepage check
   p = await open('index.html'); has(await text(p, '.check'), /£4,382[\s\S]*£3,800/, 'home: £110,000 with 2 children');
-  ok(await p.locator('#updates').isHidden() === /action="[^"]*REPLACE_WITH/.test(read('index.html')), 'home: sign-up is hidden until it has an address');
   await p.fill('#salary', '55000'); has(await text(p, '#verdict-title'), /No traps/, 'home: clear at £55,000');
   await p.fill('#salary', '70000'); has(await text(p, '#verdict-title'), /£1,191/, 'home: charge at £70,000');
   await p.locator('.hit').first().click(); await p.waitForLoadState(); has(await text(p, '#hero'), /£1,191/, 'home: link opens the tool with your numbers');
@@ -202,6 +205,18 @@ const server = http.createServer((q, r) => {
     await q.evaluate(() => { location.hash = 'salary=987654'; }); await q.waitForFunction(() => !location.hash); eq(await q.inputValue('#salary'), '987,654', 'a link pasted into an open page works'); ok(!/987654/.test(await q.evaluate(() => location.href)), 'and is cleared from the address');
     eq(await q.evaluate(() => window.name), '', 'nothing is left behind in the tab name'); eq(hits.length, 4, 'every page in the journey was counted'); await q.context().close();
   }
+
+  // The tip link sits after the results, contacts nobody until clicked, and leaves the page as it was
+  await pool(PAGES.filter(f => /calculator/.test(f)).map(f => async () => {
+    const ctx = await browser.newContext({ viewport: { width: 390, height: 844 } }), q = await ctx.newPage(), out = []; q.setDefaultTimeout(5000);
+    await ctx.route('https://ko-fi.com/**', route => { out.push(route.request().headers().referer || ''); return route.fulfill({ contentType: 'text/html', body: 'Ko-fi' }); });
+    await q.goto(base + f); await q.fill('#salary', '123456');
+    eq(out.length, 0, `${f}: nothing loads from Ko-fi by itself`);
+    for (const width of [390, 1280]) { await q.setViewportSize({ width, height: 844 }); const b = await q.locator('#support').boundingBox(); ok(b.height < 190 && b.width > 300, `${f}: tip box is compact at ${width}px`, JSON.stringify(b)); }
+    const [tab] = await Promise.all([ctx.waitForEvent('page'), q.click('#support a')]); await tab.waitForLoadState();
+    eq(tab.url(), 'https://ko-fi.com/R3B72CGZL7', `${f}: tip link opens Ko-fi`); eq(out[0], '', `${f}: Ko-fi is not told where the visitor came from`);
+    eq(await q.inputValue('#salary'), '123,456', `${f}: numbers are still there after clicking it`); await ctx.close();
+  }));
 
   // Dates
   p = await open('tax-trap-calculator.html', { date: '2026-08-01T12:00:00Z' }); ok(await p.locator('#year-note').isHidden(), 'dates: no countdown in August');

@@ -116,12 +116,6 @@ h2{font-family:var(--serif);font-size:24px;font-weight:600;letter-spacing:-.4px;
 .dates b{font-weight:500;color:var(--text)}
 .more-link{display:inline-block;margin-top:12px;font-size:14px;font-weight:500;color:var(--text);text-underline-offset:3px}
 
-.capture{background:var(--surface);border:1px solid var(--border);border-radius:var(--radius-lg);padding:26px 28px;text-align:center;margin-bottom:34px}
-.capture p{font-size:14px;color:var(--muted);max-width:480px;margin:0 auto 18px}
-.capture-form{display:flex;gap:9px;max-width:420px;margin:0 auto;flex-wrap:wrap}
-.capture-form input{flex:1;min-width:200px;padding:12px 14px;border:1px solid var(--border);border-radius:8px;background:var(--cream);font-family:var(--sans);font-size:16px;color:var(--text)}
-.capture-form button{padding:12px 20px;border:none;border-radius:8px;background:var(--text);color:var(--cream);font-family:var(--sans);font-size:14px;font-weight:500;cursor:pointer}
-.capture-note{font-size:12px;color:var(--faint);margin-top:12px}
 
 footer{padding:26px 0 48px;border-top:1px solid var(--border);font-size:12.5px;color:var(--faint);line-height:1.7;text-align:center}
 footer a{color:var(--muted)}
@@ -236,24 +230,12 @@ footer a{color:var(--muted)}
     </ul>
     <a class="more-link" href="whats-changing.html">See every change up to 2031</a>
   </section>
-
-  <section class="capture" id="updates" hidden aria-labelledby="updates-title">
-    <h2 id="updates-title">Thresholds move. So do the traps.</h2>
-    <p>Leave your email and I'll tell you when the numbers change. No spam and no sales pitch.</p>
-    <!-- EMAIL PROVIDER SLOT: replace the action with your form endpoint (Buttondown, MailerLite, Formspree).
-         This section shows itself once you do. Then update the mailing list section of privacy.html. -->
-    <form class="capture-form" id="capture-form" action="REPLACE_WITH_PROVIDER_ENDPOINT" method="post">
-      <input type="email" name="email" placeholder="you@example.com" required autocomplete="email" aria-label="Email address">
-      <button type="submit">Keep me updated</button>
-    </form>
-    <div class="capture-note">About one email per tax year. Unsubscribe at any time.</div>
-  </section>
   </main>
 
   <footer>
     <div class="foot-disclaimer"><strong>Not financial advice.</strong> Not Rich Yet is a free set of educational calculators based on published rules for the 2026/27 tax year. Figures are estimates. Check gov.uk or speak to an FCA-regulated adviser before acting.</div>
     Rates checked against gov.uk on 24 December 2026<br>
-    <a href="whats-changing.html">What's changing</a> · <a href="privacy.html">Privacy</a>
+    <a href="whats-changing.html">What's changing</a> · <a href="privacy.html">Privacy</a> · <a href="https://ko-fi.com/R3B72CGZL7" target="_blank" rel="noopener noreferrer">Support this site</a>
   </footer>
 
 </div>
@@ -515,7 +497,6 @@ readLink();
 update();
 
 // The mailing list stays hidden until a real form address is added below
-if (!$('capture-form').getAttribute('action').includes('REPLACE_WITH')) $('updates').hidden = false;
 
 </script>
 <script type="application/ld+json">
