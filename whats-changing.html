@@ -81,6 +81,10 @@ td{padding:10px 10px 10px 0;border-bottom:1px solid var(--border-light);font-var
 tr:last-child td{border-bottom:none}
 td.r,th.r{text-align:right}
 td:last-child,th:last-child{padding-right:0}
+.optout{display:flex;align-items:center;justify-content:space-between;gap:10px 18px;flex-wrap:wrap;background:var(--surface);border:1px solid var(--border);border-radius:var(--radius);padding:14px 18px;margin:0 0 12px}
+.optout p{margin:0;font-weight:500}
+.optout button{font-family:var(--sans);font-size:14px;font-weight:500;color:var(--cream);background:var(--text);border:none;border-radius:8px;padding:10px 16px;cursor:pointer}
+.optout button:hover{opacity:.88}
 .disclaimer{font-size:12.5px;color:var(--muted);line-height:1.6;background:var(--surface);border:1px solid var(--border);border-radius:var(--radius);padding:14px 18px;margin:26px 0}
 .disclaimer strong{color:var(--text);font-weight:500}
 footer{padding:8px 0 48px;font-size:12.5px;color:var(--faint);line-height:1.7;text-align:center}
@@ -178,10 +182,13 @@ main a{color:var(--text);text-underline-offset:2px}
 </script>
 <script src="suggestions.js" defer></script>
 <!-- VISITOR COUNT: Cloudflare Web Analytics. No cookies. It reads the page address, so it
-     stays off when a shared link has someone's numbers in the address, and for anyone
-     whose browser asks not to be tracked. -->
+     stays off when a shared link has someone's numbers in the address, for anyone whose
+     browser asks not to be tracked, and for anyone who opted out on the privacy page.
+     That opt-out is the only thing this site ever stores. -->
 <script>
-if (location.hostname === 'notrichyet.co.uk' && !/[#&](?!tab=)\w+=/.test(location.hash)
+let countOff = false;
+try { countOff = localStorage.getItem('nry-count') === 'off'; } catch (e) {}
+if (!countOff && location.hostname === 'notrichyet.co.uk' && !/[#&](?!tab=)\w+=/.test(location.hash)
     && !navigator.globalPrivacyControl && navigator.doNotTrack !== '1') {
   const s = document.createElement('script');
   s.type = 'module';

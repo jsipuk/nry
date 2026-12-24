@@ -53,7 +53,11 @@ PAGES.forEach(f => {
   ok(!/[—–]/.test(body.replace(/<!--[\s\S]*?-->/g, '')), `${f}: no em or en dashes`);
   ok(/<html lang="en-GB">/.test(h), `${f}: language set`);
   ok((h.match(/<h1[ >]/g) || []).length === 1, `${f}: one h1`);
-  ok(!/fonts\.googleapis|localStorage|sessionStorage|document\.cookie/.test(h), `${f}: no Google Fonts, storage or cookies`);
+  ok(!/fonts\.googleapis|sessionStorage|document\.cookie/.test(h), `${f}: no Google Fonts, session storage or cookies`);
+  // The visit opt-out is the only thing the site may store, and only the privacy page may set it
+  const store = (h.match(/localStorage\.\w+\([^)]*\)/g) || []).map(x => x.replace(/"/g, "'"));
+  const allowed = ["localStorage.getItem('nry-count')", ...(f === 'privacy.html' ? ['localStorage.getItem(KEY)', 'localStorage.removeItem(KEY)', "localStorage.setItem(KEY, 'off')"] : [])];
+  ok(store.every(x => allowed.includes(x)) && (h.match(/localStorage/g) || []).length === store.length, `${f}: stores nothing but the visit opt-out`, store.join(' '));
   const ids = [...h.matchAll(/ id="([^"$]+)"/g)].map(m => m[1]);
   ok(new Set(ids).size === ids.length, `${f}: ids are unique`, ids.filter((x, i) => ids.indexOf(x) !== i).join(', '));
   [...h.replace(/<!--[\s\S]*?-->/g, '').matchAll(/(?:href|src)="([^"$]+)"/g)].map(m => m[1]).filter(u => !/^(https?:|#|mailto:|data:)/.test(u)).forEach(u => {
@@ -77,7 +81,7 @@ const server = http.createServer((q, r) => {
   const base = `http://localhost:${server.address().port}/`, browser = await chromium.launch();
   const errors = [];
   const open = async (url, { w = 1280, date = '2026-12-24T12:00:00Z' } = {}) => {
-    const ctx = await browser.newContext({ viewport: { width: w, height: 800 }, timezoneId: 'Europe/London' }), p = await ctx.newPage();
+    const ctx = await browser.newContext({ viewport: { width: w, height: 800 }, timezoneId: 'Europe/London' }), p = await ctx.newPage(); p.setDefaultTimeout(5000);
     await p.clock.setFixedTime(new Date(date));
     p.on('pageerror', e => errors.push(`${url}: ${e.message}`)); p.on('console', m => { if (m.type() === 'error') errors.push(`${url}: ${m.text()}`); });
     await p.goto(base + url); return p;
@@ -160,7 +164,7 @@ const server = http.createServer((q, r) => {
   // Visitor count. The real address is served from local files, and the counter is a stand-in
   // that records everything a script on the page could read about the address.
   const live = async (url, { init, from } = {}) => {
-    const ctx = await browser.newContext(), q = await ctx.newPage(), hits = [];
+    const ctx = await browser.newContext(), q = await ctx.newPage(), hits = []; q.setDefaultTimeout(5000);
     if (init) await ctx.addInitScript(init);
     await ctx.route('**/*', route => {
       const u = new URL(route.request().url());
@@ -177,6 +181,16 @@ const server = http.createServer((q, r) => {
   for (const u of ['tax-trap-calculator.html#salary=123456', 'henry-calculator.html#tab=bonus&salary=123456', 'index.html#kids=2']) { const { q, hits } = await live(u); await q.waitForTimeout(150); eq(hits.length, 0, `not counted with numbers in the address: ${u}`); await q.context().close(); }
   { const { q, hits } = await live('henry-calculator.html#tab=carry'); await seen(q); eq(hits.length, 1, 'a tab link is still counted'); await q.context().close(); }
   for (const init of ["Object.defineProperty(navigator, 'globalPrivacyControl', { value: true })", "Object.defineProperty(navigator, 'doNotTrack', { value: '1' })"]) { const { q, hits } = await live('index.html', { init }); await q.waitForTimeout(150); eq(hits.length, 0, 'opt-out is respected'); await q.context().close(); }
+  {
+    const { q, hits } = await live('privacy.html'); await seen(q); eq(hits.length, 1, 'opt-out: counted by default');
+    eq(await q.evaluate(() => localStorage.length), 0, 'opt-out: nothing stored until asked');
+    await q.click('#count-btn'); has(await text(q, '#count-state'), /not counted/, 'opt-out: button confirms');
+    for (const f of PAGES) { await q.goto('https://notrichyet.co.uk/' + f); await q.waitForTimeout(40); }
+    eq(hits.length, 1, 'opt-out: no page counts after opting out'); eq(await q.evaluate(() => JSON.stringify({ ...localStorage })), '{"nry-count":"off"}', 'opt-out: only the choice is stored');
+    await q.goto('https://notrichyet.co.uk/privacy.html'); has(await text(q, '#count-state'), /not counted/, 'opt-out: remembered');
+    await q.click('#count-btn'); await q.goto('https://notrichyet.co.uk/index.html'); await seen(q); eq(hits.length, 2, 'opt-out: can be turned back on'); eq(await q.evaluate(() => localStorage.length), 0, 'opt-out: choice removed'); await q.context().close();
+  }
+  { const { q, hits } = await live('privacy.html', { init: "Object.defineProperty(window, 'localStorage', { get() { throw new Error('blocked'); } })" }); await seen(q); await q.click('#count-btn'); has(await text(q, '#count-state'), /would not save/, 'opt-out: says so when storage is blocked'); await q.context().close(); }
   {
     const { q, hits } = await live('index.html'), clean = async name => ok(!/123456|987654/.test(await seen(q)), name);
     await q.fill('#salary', '123456'); await clean('counter cannot see numbers typed on the homepage');

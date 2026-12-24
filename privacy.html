@@ -81,6 +81,10 @@ td{padding:10px 10px 10px 0;border-bottom:1px solid var(--border-light);font-var
 tr:last-child td{border-bottom:none}
 td.r,th.r{text-align:right}
 td:last-child,th:last-child{padding-right:0}
+.optout{display:flex;align-items:center;justify-content:space-between;gap:10px 18px;flex-wrap:wrap;background:var(--surface);border:1px solid var(--border);border-radius:var(--radius);padding:14px 18px;margin:0 0 12px}
+.optout p{margin:0;font-weight:500}
+.optout button{font-family:var(--sans);font-size:14px;font-weight:500;color:var(--cream);background:var(--text);border:none;border-radius:8px;padding:10px 16px;cursor:pointer}
+.optout button:hover{opacity:.88}
 .disclaimer{font-size:12.5px;color:var(--muted);line-height:1.6;background:var(--surface);border:1px solid var(--border);border-radius:var(--radius);padding:14px 18px;margin:26px 0}
 .disclaimer strong{color:var(--text);font-weight:500}
 footer{padding:8px 0 48px;font-size:12.5px;color:var(--faint);line-height:1.7;text-align:center}
@@ -118,12 +122,16 @@ main a{color:var(--text);text-underline-offset:2px}
   <h2 id="visits">Counting visits</h2>
   <p>This site uses Cloudflare Web Analytics to see how many people visit, which pages they use, which sites they came from, and how fast pages load. The only purpose is to improve the site.</p>
   <ul>
-    <li>It sets no cookies and stores nothing on your device.</li>
+    <li>It sets no cookies and stores nothing on your device, unless you press the opt-out button below.</li>
     <li>It reports the page address, the site you came from, your country, and your type of browser and device.</li>
     <li>Cloudflare receives your IP address when your browser contacts it, but <a href="https://developers.cloudflare.com/speed/observatory/rum-beacon/">says it discards it</a> and does not store it.</li>
     <li>It never receives the numbers you type. If you open a shared link that contains numbers, counting is switched off for that page.</li>
   </ul>
-  <p><strong>To opt out</strong>, turn on Global Privacy Control or Do Not Track in your browser. This site respects both and will not load the counter. Most content blockers stop it too.</p>
+  <div class="optout">
+    <p id="count-state" role="status">Visits from this browser are counted.</p>
+    <button type="button" id="count-btn">Do not count my visits</button>
+  </div>
+  <p>The button saves one setting in this browser so the site remembers your choice. It covers this browser only, and clearing your browsing data removes it. The site also respects Global Privacy Control and Do Not Track if your browser has them on.</p>
 
   <h2>Cookies and adverts</h2>
   <p>There are none. If that changes, this page will change first, and the site will ask for your consent where the law requires it.</p>
@@ -143,12 +151,36 @@ main a{color:var(--text);text-underline-offset:2px}
 
   <footer>Last updated 24 December 2026<br><a href="index.html">Not Rich Yet</a> · <a href="whats-changing.html">What's changing</a></footer>
 </div>
+<script>
+{
+  const state = document.getElementById('count-state'), btn = document.getElementById('count-btn'), KEY = 'nry-count';
+  const isOff = () => { try { return localStorage.getItem(KEY) === 'off'; } catch (e) { return false; } };
+  const show = () => {
+    const off = isOff();
+    state.textContent = off ? 'Visits from this browser are not counted.' : 'Visits from this browser are counted.';
+    btn.textContent = off ? 'Count my visits again' : 'Do not count my visits';
+  };
+  if (navigator.globalPrivacyControl || navigator.doNotTrack === '1') {
+    state.textContent = 'Your browser asks not to be tracked, so your visits are not counted.';
+    btn.hidden = true;
+  } else {
+    show();
+    btn.addEventListener('click', () => {
+      try { if (isOff()) localStorage.removeItem(KEY); else localStorage.setItem(KEY, 'off'); show(); }
+      catch (e) { state.textContent = 'Your browser would not save that choice. Turn on Global Privacy Control or use a content blocker instead.'; }
+    });
+  }
+}
+</script>
 <script src="suggestions.js" defer></script>
 <!-- VISITOR COUNT: Cloudflare Web Analytics. No cookies. It reads the page address, so it
-     stays off when a shared link has someone's numbers in the address, and for anyone
-     whose browser asks not to be tracked. -->
+     stays off when a shared link has someone's numbers in the address, for anyone whose
+     browser asks not to be tracked, and for anyone who opted out on the privacy page.
+     That opt-out is the only thing this site ever stores. -->
 <script>
-if (location.hostname === 'notrichyet.co.uk' && !/[#&](?!tab=)\w+=/.test(location.hash)
+let countOff = false;
+try { countOff = localStorage.getItem('nry-count') === 'off'; } catch (e) {}
+if (!countOff && location.hostname === 'notrichyet.co.uk' && !/[#&](?!tab=)\w+=/.test(location.hash)
     && !navigator.globalPrivacyControl && navigator.doNotTrack !== '1') {
   const s = document.createElement('script');
   s.type = 'module';
